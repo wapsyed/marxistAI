@@ -2657,6 +2657,16 @@ pre,
     font-size: 10.5px;
     padding: 7px 10px;
   }
+  .skill-steps {
+    padding: 14px 16px 12px;
+  }
+  .skill-steps ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .skill-manual {
+    padding: 0 14px;
+  }
   .home-about {
     padding: 20px 16px 18px;
   }
@@ -3075,6 +3085,109 @@ pre,
   display: flex;
   flex-direction: column;
   gap: 10px;
+  scroll-margin-top: 90px;
+}
+
+.skill-steps {
+  margin: 0 0 8px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 20px 14px;
+}
+
+.skill-steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+
+.skill-step {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.skill-step-num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.skill-step strong {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.skill-step p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.skill-steps-note {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.skill-manual {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 20px;
+}
+
+.skill-manual > summary {
+  cursor: pointer;
+  padding: 16px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  list-style: none;
+}
+
+.skill-manual > summary::-webkit-details-marker {
+  display: none;
+}
+
+.skill-manual > summary::before {
+  content: '▸';
+  color: var(--red);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.skill-manual[open] > summary::before {
+  content: '▾';
+}
+
+.skill-manual-body {
+  padding-bottom: 22px;
+}
+
+.skill-manual-body .skill-install-panel {
+  margin-top: 4px;
 }
 
 .prompt-head {
@@ -3632,6 +3745,19 @@ pre,
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
+  }
+}
+
+@media (max-width: 760px) {
+  .skill-steps {
+    padding: 14px 16px 12px;
+  }
+  .skill-steps ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .skill-manual {
+    padding: 0 14px;
   }
 }
 

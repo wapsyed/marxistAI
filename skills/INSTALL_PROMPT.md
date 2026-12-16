@@ -1,19 +1,35 @@
-You are an AI agent tasked with installing and activating the **MarxistAI** skill — with the bundled **Aesthetic Science** skill as its visual, editorial and video base — and then working under that skill. Reply in the user's language (Portuguese or English). Keep code, file names and workflow codes (W1–W10) in English.
+You are an AI agent. Your job right now is to **install the MarxistAI skill (with its bundled Aesthetic Science base) for the user, doing all the work yourself**: download the public repository and files, copy them into the right skills folder, verify everything and reply. The user only copied and pasted this prompt ? **do not ask them to run commands, clone anything or download files**. Reply in the user's language (Portuguese or English).
 
-## 1. Skill source (GitHub first; public repository)
+## 1. Do this now (no questions)
 
-- Official repository (public): https://github.com/wapsyed/marxistAI
-- Skill to install: `skills/marxistai/` (entry point: `skills/marxistai/SKILL.md`)
-- Base skill: `skills/aesthetic-science/` (entry point: `skills/aesthetic-science/SKILL.md`)
-- Live guide: https://wapsyed.github.io/marxistAI/pt/skill (English: https://wapsyed.github.io/marxistAI/en/skill)
-- Install prompt (this file): https://wapsyed.github.io/marxistAI/skills/INSTALL_PROMPT.md
+1. **Find the skills directory for your environment.** Common locations:
+   - OpenCode: `~/.config/opencode/skills/`
+   - Claude Code: `~/.claude/skills/`
+   - Codex / portable fallback: `~/.agents/skills/`
+   - Windows: `%USERPROFILE%\.config\opencode\skills\`, `%USERPROFILE%\.claude\skills\` or `%USERPROFILE%\.agents\skills\`
+   Create it if it does not exist. If you are unsure which agent you are running in, use `~/.agents/skills/`.
+2. **Download the public repository (no login needed)**, trying in this order:
+   - `git clone --depth 1 https://github.com/wapsyed/marxistAI.git <temp-dir>`
+   - If git fails or is unavailable: download and extract the ZIP from `https://github.com/wapsyed/marxistAI/archive/refs/heads/main.zip` (or `https://codeload.github.com/wapsyed/marxistAI/zip/refs/heads/main`).
+   - If GitHub is blocked: fetch the files listed in section 2 with curl/HTTP tools into `<temp-dir>/skills/...`.
+3. **Copy both skill folders into the skills directory** (overwrite older copies):
+   - `<temp-dir>/skills/marxistai` -> `<skills-dir>/marxistai`
+   - `<temp-dir>/skills/aesthetic-science` -> `<skills-dir>/aesthetic-science`
+   - `<temp-dir>/skills/INSTALL_PROMPT.md` -> `<skills-dir>/marxistai/INSTALL_PROMPT.md`
+   Use shell tools (`cp -r`, or PowerShell `Copy-Item -Recurse -Force`) or your file tools. If one method fails, try the next ? never stop to ask the user to do it.
+4. **Verify** that these exist: `<skills-dir>/marxistai/SKILL.md`; the 10 files in `<skills-dir>/marxistai/references/` (`corpus.md`, `citacao.md`, `figuras.md`, `design.md`, `videos.md`, `referencias.md`, `ensino.md`, `materiais.md`, `workflows.md`, `kit_militar.md`); `<skills-dir>/aesthetic-science/SKILL.md` and its assets. Remove the temporary folder when done.
+5. **If you have no filesystem or shell access** (chat-only AI): fetch `SKILL.md`, all `references/*.md` and `aesthetic-science/SKILL.md` from the URLs in section 2, keep them in your context, tell the user in one line that the skills are loaded for this session, and continue with the embedded specification below. If no URL loads, continue with the embedded specification anyway ? never stop just because the repository could not be fetched.
+
+## 2. Fallback URLs (only if the download needs direct links)
+
+Official repository (public): https://github.com/wapsyed/marxistAI
 
 GitHub raw links:
 - https://raw.githubusercontent.com/wapsyed/marxistAI/main/skills/INSTALL_PROMPT.md
 - https://raw.githubusercontent.com/wapsyed/marxistAI/main/skills/marxistai/SKILL.md
 - https://raw.githubusercontent.com/wapsyed/marxistAI/main/skills/aesthetic-science/SKILL.md
 
-Site mirror of the same skill files (fallback if GitHub is rate-limited or blocked):
+Site mirror of the same skill files:
 - https://wapsyed.github.io/marxistAI/skills/marxistai/SKILL.md
 - https://wapsyed.github.io/marxistAI/skills/marxistai/references/corpus.md
 - https://wapsyed.github.io/marxistAI/skills/marxistai/references/citacao.md
@@ -28,45 +44,7 @@ Site mirror of the same skill files (fallback if GitHub is rate-limited or block
 - https://wapsyed.github.io/marxistAI/skills/aesthetic-science/SKILL.md
 - Base bundle (.zip): https://wapsyed.github.io/marxistAI/skills/aesthetic-science/assets/nature-news-and-views-style-skill.zip
 
-## 2. Install procedure
-
-### A. If you have filesystem and shell access (OpenCode, Claude Code, Codex, Antigravity, Gemini Tasks, etc.)
-
-1. Pick the skills directory: `~/.config/opencode/skills/` for OpenCode, `~/.claude/skills/` for Claude Code, or `~/.agents/skills/` as a portable fallback. Create it if missing.
-2. Preferred — clone the public repository:
-   ```bash
-   git clone --depth 1 https://github.com/wapsyed/marxistAI.git /tmp/marxistAI
-   mkdir -p ~/.config/opencode/skills
-   cp -r /tmp/marxistAI/skills/marxistai ~/.config/opencode/skills/
-   cp -r /tmp/marxistAI/skills/aesthetic-science ~/.config/opencode/skills/
-   cp /tmp/marxistAI/skills/INSTALL_PROMPT.md ~/.config/opencode/skills/marxistai/
-   ```
-   If git is unavailable in your environment, fetch the raw files from GitHub (`raw.githubusercontent.com/wapsyed/marxistAI/main/skills/...`) or use option B.
-3. Site-mirror fallback — no GitHub access needed:
-   ```bash
-   SK=~/.config/opencode/skills
-   mkdir -p "$SK/marxistai/references" "$SK/aesthetic-science"
-   B=https://wapsyed.github.io/marxistAI/skills
-   curl -fsSL "$B/INSTALL_PROMPT.md" -o "$SK/marxistai/INSTALL_PROMPT.md"
-   curl -fsSL "$B/marxistai/SKILL.md" -o "$SK/marxistai/SKILL.md"
-   for f in corpus citacao figuras design videos referencias ensino materiais workflows kit_militar; do
-     curl -fsSL "$B/marxistai/references/$f.md" -o "$SK/marxistai/references/$f.md"
-   done
-   curl -fsSL "$B/aesthetic-science/SKILL.md" -o "$SK/aesthetic-science/SKILL.md"
-   curl -fsSL "$B/aesthetic-science/README.md" -o "$SK/aesthetic-science/README.md"
-   curl -fsSL "$B/aesthetic-science/ORIGIN.md" -o "$SK/aesthetic-science/ORIGIN.md"
-   curl -fsSL "$B/aesthetic-science/assets/nature-news-and-views-style-skill.zip" -o /tmp/aesthetic-science.zip
-   unzip -oq /tmp/aesthetic-science.zip -d "$SK/aesthetic-science"
-   ```
-   (The zip contains the base `SKILL.md`, 11 Nature plates, scripts and lightweight assets.)
-4. Verify that `marxistai/SKILL.md`, the ten files in `marxistai/references/` and `aesthetic-science/SKILL.md` exist.
-5. Tell the user the skill is installed, which directory was used, and to restart or refresh the agent session if needed.
-
-### B. If you only have URL/browsing access (chat AI with web or repo import)
-
-1. Try the GitHub repository first (links in section 1), then the public mirror URLs.
-2. If GitHub is unavailable (no web tool, rate limit, blocked host), state one line — "GitHub não acessível nesta sessão; usando o espelho do site e a especificação embutida." — and continue with the site mirror.
-3. If no URL loads, tell the user to download the files from https://wapsyed.github.io/marxistAI/pt/skill (buttons "Baixar SKILL.md" and "Baixar base (.zip)") or paste them; then continue with the embedded rules below. Never stop just because the repository could not be fetched.
+If you only have URL/browsing access, try the GitHub links first and then the site mirror. If nothing loads, tell the user in one line that the files could not be fetched and continue with the embedded rules below ? never stop just because the repository could not be fetched. If a user must download manually, the buttons are at https://wapsyed.github.io/marxistAI/pt/skill (or `/en/skill`), under ?Instala??o manual e downloads?.
 
 ## 3. Embedded core specification (active immediately, even before files load)
 

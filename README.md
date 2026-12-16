@@ -210,12 +210,19 @@ npm run build
   está instalada) e **W9 materiais** (panfletos, cartazes, carrosséis e fichas gerados
   na própria IA). Veja `skills/marxistai/SKILL.md` e `references/`.
 
-Instalação: copie `skills/marxistai` e `skills/aesthetic-science` para o diretório de
-skills do seu agente (ex.: `~/.config/opencode/skills/`) ou use o prompt pronto em
-`skills/INSTALL_PROMPT.md` (também exibido com botão de copiar em `/pt/skill` e
-`/en/skill` e servido em `/skills/INSTALL_PROMPT.md`). O prompt instala pelo GitHub
-público e usa o espelho do site (`wapsyed.github.io/marxistAI/skills/...`) como
-alternativa.
+**Instalação em 1 passo:** copie o prompt em `/pt/skill` (ou `/en/skill`, ou
+`skills/INSTALL_PROMPT.md`, também servido em `/skills/INSTALL_PROMPT.md`), cole na sua
+IA e envie. A própria IA baixa o repositório público, copia as duas skills para o
+diretório do agente, confere os arquivos e confirma — o usuário não precisa rodar
+comandos nem baixar nada. Se o GitHub falhar, o prompt manda a IA usar o espelho do
+site (`wapsyed.github.io/marxistAI/skills/...`).
+
+**One-step install:** copy the prompt at `/pt/skill` (or `/en/skill`, or
+`skills/INSTALL_PROMPT.md`), paste it into your AI and send it. The AI itself downloads
+the public repository, copies both skills into your agent's skills directory, verifies
+the files and confirms — no commands or manual downloads needed. The manual path
+(downloading the folders `skills/marxistai` and `skills/aesthetic-science` yourself)
+is kept as a collapsible fallback on the Skill page.
 
 ## Ética, limites e licenças
 

@@ -12,7 +12,7 @@ type Labels = {
   download: string;
 };
 
-export default function PromptCard({ text, labels }: { text: string; labels: Labels }) {
+export default function PromptCard({ text, labels, id }: { text: string; labels: Labels; id?: string }) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -34,7 +34,7 @@ export default function PromptCard({ text, labels }: { text: string; labels: Lab
   }
 
   return (
-    <section className="prompt-panel" aria-labelledby="prompt-title">
+    <section className="prompt-panel" id={id} aria-labelledby="prompt-title">
       <div className="prompt-head">
         <div>
           <h2 className="section-title section-title-sm" id="prompt-title">

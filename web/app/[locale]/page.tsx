@@ -231,9 +231,9 @@ export default async function HomePage({ params }: Props) {
               <Link className="btn btn-crimson" href={localeHref(locale, '/skill')}>
                 {dict.home.skillCta} <IconArrow />
               </Link>
-              <a className="btn btn-outline-light" href={assetPath('/skills/marxistai/SKILL.md')} download>
+              <Link className="btn btn-outline-light" href={localeHref(locale, '/skill#install-prompt')}>
                 {dict.home.skillSecondary}
-              </a>
+              </Link>
             </div>
           </div>
           <div className="skill-install">
