@@ -9,6 +9,28 @@ skills do projeto.
 **Espelho (Vercel):** https://marxistai.vercel.app
 **Repositório:** https://github.com/wapsyed/marxistAI (público — faça fork e publique o seu)
 
+## Origem e experiência · Origin and experience
+
+**Português.** Este projeto foi pensado e muitos destes materiais foram testados nas
+ruas e nas redes sociais durante a virada histórica contra Bolsonaro nas eleições
+brasileiras de 2026. A experiência mostrou que essas abordagens funcionam muito bem:
+linguagem direta, dados verificáveis, figuras claras e materiais prontos para circular.
+Tudo aqui é baseado em experiência concreta. A IA marxista foi concebida por
+**Wasim A. Prates-Syed**, mas só foi possível com a colaboração de pesquisadores e
+militantes de esquerda — marxistas ou não — com o mesmo objetivo: derrotar a
+extrema-direita e suscitar mais debates sobre o papel do trabalhador no governo e do
+governo para o trabalhador.
+
+**English.** This project was conceived and many of these materials were tested in the
+streets and on social media during the historic turn against Bolsonaro in the 2026
+Brazilian elections. The experience showed that these approaches work very well:
+direct language, verifiable data, clear figures and materials ready to circulate.
+Everything here is grounded in concrete experience. The Marxist AI was conceived by
+**Wasim A. Prates-Syed**, but it was only possible with the collaboration of
+researchers and left-wing militants — Marxist or not — with the same goal: defeating
+the far right and opening more debate about the role of the worker in government and
+of government for the worker.
+
 ## Escopo do corpus
 
 | Idioma | Coleção | Página inicial |

@@ -6,6 +6,7 @@ import { IconArrow } from '@/components/Icons';
 import { getAuthorTotals, getCorpusStats, getFeaturedWorks } from '@/lib/queries';
 import { getDict, localeHref, resolveLocale } from '@/lib/i18n';
 import { assetPath } from '@/lib/paths';
+
 import {
   AUTHOR_COLORS,
   authorSlug,
@@ -49,6 +50,7 @@ export default async function HomePage({ params }: Props) {
     <>
       <div className="wrap">
         <section className="hero">
+          <p className="hero-kicker">{dict.home.heroKicker}</p>
           <h1 className="hero-title">
             Marx, Engels
             <br />
@@ -92,6 +94,53 @@ export default async function HomePage({ params }: Props) {
             <span className="kpi-num">{stats.languages}</span>
             <span className="kpi-label">{dict.home.kpiLanguages}</span>
           </div>
+        </section>
+
+        <section className="section home-about" aria-labelledby="about-title">
+          <div className="home-about-grid">
+            <div className="home-about-main">
+              <h2 className="section-title section-title-sm" id="about-title">
+                {dict.home.aboutTitle}
+              </h2>
+              {dict.home.aboutParagraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <dl className="home-credits">
+              <div>
+                <dt>{dict.home.aboutCreditLabel}</dt>
+                <dd>{dict.home.aboutCreditName}</dd>
+              </div>
+              <div>
+                <dt>{dict.home.aboutCollabLabel}</dt>
+                <dd>{dict.home.aboutCollabText}</dd>
+              </div>
+              <div>
+                <dt>{dict.home.aboutGoalLabel}</dt>
+                <dd>{dict.home.aboutGoalText}</dd>
+              </div>
+            </dl>
+          </div>
+          {locale === 'pt' && (
+            <figure className="home-figure">
+              <a
+                href={assetPath('/figures/kit-para-militar.jpg')}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={dict.home.figureAlt}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={assetPath('/figures/kit-para-militar.jpg')}
+                  alt={dict.home.figureAlt}
+                  width={2000}
+                  height={1125}
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>{dict.home.figureCaption}</figcaption>
+            </figure>
+          )}
         </section>
 
         <section className="section">

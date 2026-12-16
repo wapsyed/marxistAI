@@ -103,7 +103,8 @@ const pt = {
   },
   home: {
     metaLine: 'Arquivo marxista · PT + EN',
-    lede: 'Marx, Engels e Lenin em português e inglês. Busque o corpus, leia na íntegra e explore as figuras.',
+    heroKicker: 'Kit brasileiro contra a extrema-direita — agora baseado nas experiências eleitorais de 2026',
+    lede: 'Um kit de IA marxista para pesquisar, argumentar e produzir materiais — testado nas ruas e nas redes na virada histórica contra Bolsonaro em 2026. Marx, Engels e Lenin em português e inglês, com dados e figuras para o debate.',
     ctaStats: 'Estatísticas',
     ctaReferences: 'Referências',
     kpiDocuments: 'documentos',
@@ -126,6 +127,21 @@ const pt = {
     refsText: 'Busque em todos os textos do banco e explore por autor, fonte, idioma e ano.',
     refsStamp: 'Catálogo completo',
     refsCta: 'Abrir referências',
+    aboutTitle: 'Experiência concreta',
+    aboutParagraphs: [
+      'Este projeto foi pensado e muitos destes materiais foram testados nas ruas e nas redes sociais durante a virada histórica contra Bolsonaro nas eleições brasileiras de 2026. A experiência mostrou que essas abordagens funcionam: linguagem direta, dados verificáveis, figuras claras e materiais prontos para circular.',
+      'Tudo aqui parte de experiência concreta. A IA marxista foi concebida por Wasim A. Prates-Syed, mas só foi possível com a colaboração de pesquisadores e militantes de esquerda — marxistas ou não — com o mesmo objetivo: derrotar a extrema-direita e abrir mais debates sobre o papel do trabalhador no governo e do governo para o trabalhador.',
+    ],
+    aboutCreditLabel: 'Concepção',
+    aboutCreditName: 'Wasim A. Prates-Syed',
+    aboutCollabLabel: 'Colaboração',
+    aboutCollabText: 'Pesquisadores e militantes de esquerda, marxistas ou não',
+    aboutGoalLabel: 'Objetivo',
+    aboutGoalText: 'Derrotar a extrema-direita e debater o papel do trabalhador no governo — e do governo para o trabalhador.',
+    figureAlt:
+      'Fluxo em três passos: 1. O tema surge (conta de água e posto de saúde); 2. IA + Acervo Auditável (acervo clássico e dados oficiais alimentam “Criar Kit para Militar”); 3. Kit para Militar na Rua e nas Redes (dossiê auditável, vídeo 9:16 e carrossel, panfleto, cartaz, abordagem e plano de ação).',
+    figureCaption:
+      'Do tema ao kit: um problema cotidiano vira pauta; a IA cruza o acervo clássico e os dados oficiais; e saem dossiê auditável, vídeo 9:16, carrossel, panfleto, cartaz e plano de ação para a rua e as redes.',
   },
   search: {
     title: 'Buscar no arquivo',
@@ -553,7 +569,8 @@ const en: Dict = {
   },
   home: {
     metaLine: 'Marxist archive · PT + EN',
-    lede: 'Marx, Engels and Lenin in Portuguese and English. Search the corpus, read full texts and explore the figures.',
+    heroKicker: 'A Brazilian kit against the far right — now grounded in the 2026 election experience',
+    lede: 'A Marxist AI kit to research, argue and produce materials — tested in the streets and on social media during the historic turn against Bolsonaro in 2026. Marx, Engels and Lenin in Portuguese and English, with data and figures for the debate.',
     ctaStats: 'Statistics',
     ctaReferences: 'References',
     kpiDocuments: 'documents',
@@ -576,6 +593,21 @@ const en: Dict = {
     refsText: 'Search every text in the database and browse by author, source, language and year.',
     refsStamp: 'Full catalogue',
     refsCta: 'Open references',
+    aboutTitle: 'Concrete experience',
+    aboutParagraphs: [
+      'This project was conceived and many of these materials were tested in the streets and on social media during the historic turn against Bolsonaro in the 2026 Brazilian elections. The experience showed that these approaches work: direct language, verifiable data, clear figures and materials ready to circulate.',
+      'Everything here comes from concrete experience. The Marxist AI was conceived by Wasim A. Prates-Syed, but it was only possible with the collaboration of researchers and left-wing militants — Marxist or not — with the same goal: defeating the far right and opening more debate about the role of the worker in government and of government for the worker.',
+    ],
+    aboutCreditLabel: 'Conceived by',
+    aboutCreditName: 'Wasim A. Prates-Syed',
+    aboutCollabLabel: 'Collaboration',
+    aboutCollabText: 'Researchers and left-wing militants, Marxist or not',
+    aboutGoalLabel: 'Goal',
+    aboutGoalText: 'Defeat the far right and debate the role of the worker in government — and of government for the worker.',
+    figureAlt:
+      'Three-step flow: 1. The topic emerges (water bill and health clinic); 2. AI + Auditable Archive (classic archive and official data feed “Create Kit to Organise”); 3. Kit to Organise in the Streets and on Social Media (auditable dossier, 9:16 video and carousel, pamphlet, poster, outreach and action plan).',
+    figureCaption:
+      'From topic to kit: an everyday problem becomes an issue; the AI cross-checks the classic archive and official data; out come an auditable dossier, 9:16 video, carousel, pamphlet, poster and action plan for the streets and social media.',
   },
   search: {
     title: 'Search the archive',
