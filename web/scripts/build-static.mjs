@@ -11,7 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { createIndex, close } from 'pagefind';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = path.resolve(__dirname, '..');
@@ -161,18 +161,25 @@ function flattenLocaleRsc(dir) {
 flattenLocaleRsc(OUT_DIR);
 writeFileSync(path.join(OUT_DIR, '.nojekyll'), '', 'utf8');
 
-// Run Pagefind on the exported site.
+// Run Pagefind on the exported site (via its Node API, cross-platform).
 const t1 = Date.now();
-const res = spawnSync('npx pagefind --site out --quiet --max-fragments 32', {
-  cwd: WEB_ROOT,
-  stdio: 'inherit',
-  shell: process.platform === 'win32',
-});
-if (res.status !== 0) {
-  console.error('[build-static] Pagefind failed.');
-  process.exit(res.status ?? 1);
-}
 const pfDir = path.join(OUT_DIR, 'pagefind');
+try {
+  const created = await createIndex({ maxFragments: 32, verbose: false });
+  if (created.errors?.length) throw new Error(created.errors.join('; '));
+  const index = created.index;
+  if (!index) throw new Error('Pagefind did not return an index');
+  const indexed = await index.addDirectory({ path: 'out', glob: '**/*.html' });
+  if (indexed.errors?.length) throw new Error(indexed.errors.join('; '));
+  const written = await index.writeFiles({ outputPath: 'out/pagefind' });
+  if (written.errors?.length) throw new Error(written.errors.join('; '));
+  await index.deleteIndex();
+  await close();
+  console.log(`[build-static] Pagefind indexed ${indexed.page_count} pages → ${path.relative(WEB_ROOT, written.outputPath || pfDir)}`);
+} catch (err) {
+  console.error('[build-static] Pagefind failed:', err);
+  process.exit(1);
+}
 let pfBytes = 0;
 let pfFiles = 0;
 function walk(dir) {
