@@ -21,6 +21,8 @@ militantes de esquerda — marxistas ou não — com o mesmo objetivo: derrotar 
 extrema-direita e suscitar mais debates sobre o papel do trabalhador no governo e do
 governo para o trabalhador.
 
+![Do tema ao kit: 1. O tema surge (conta de água e posto de saúde); 2. IA + Acervo Auditável (acervo clássico e dados oficiais); 3. Kit para Militar na Rua e nas Redes (dossiê auditável, vídeo 9:16 e carrossel, panfleto, cartaz, abordagem e plano de ação).](web/public/figures/kit-para-militar.jpg)
+
 **English.** This project was conceived and many of these materials were tested in the
 streets and on social media during the historic turn against Bolsonaro in the 2026
 Brazilian elections. The experience showed that these approaches work very well:
@@ -30,6 +32,8 @@ Everything here is grounded in concrete experience. The Marxist AI was conceived
 researchers and left-wing militants — Marxist or not — with the same goal: defeating
 the far right and opening more debate about the role of the worker in government and
 of government for the worker.
+
+![From topic to kit: 1. An issue emerges (water bill and health clinic); 2. AI + Auditable Archive (classic archive and official data); 3. Organizing Kit for Streets & Social Media (auditable dossier, 9:16 video and carousel, pamphlet, poster, outreach and action plan).](web/public/figures/kit-para-militar-en.jpg)
 
 ## Escopo do corpus
 

@@ -32,6 +32,7 @@ const MARXIST_REFS = [
   'materiais.md',
   'referencias.md',
   'workflows.md',
+  'kit_militar.md',
 ];
 
 export default async function SkillPage({ params }: Props) {

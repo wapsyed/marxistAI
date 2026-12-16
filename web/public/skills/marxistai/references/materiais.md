@@ -5,85 +5,141 @@ the skill is installed**, using this skill + the `aesthetic-science` base. They 
 built by a page on the MarxistAI site; the site's **Examples** gallery only shows
 finished pieces generated this way.
 
-Every piece must be grounded in verified corpus passages: search (W1), read the exact row
-(W2), quote verbatim, keep credits (`source_info`, marxists.org URL) and label
-translations. Never invent quotations or statistics.
+## Core Editorial & Sourcing Rule (Script vs. Final Piece)
+
+- **Grounding in the script, lean copy on the page:** Verify every concept against the
+  corpus (W1/W2) and every statistic against official/press sources, and **list the
+  book citations and data sources in the approval script** sent to the user.
+- **Keep final carousels, videos, and street pamphlets lean and engaging:** Do **NOT**
+  paste heavy book quotations or name-drop Marx/Engels/Lenin inside carousels, videos,
+  or popular pamphlets (unless the user explicitly requests an academic edition or a
+  dedicated quote poster). Use **conversational, Socratic storytelling** rooted in
+  everyday worker experience:
+  - Concrete analogies & mental tests (*"Imagina que você trabalha numa grande
+    empresa..."*, *"Pensa comigo: quando você contrata um encanador..."*, *"Faz o teste
+    mental: se os trabalhadores faltam hoje..."*, *"Não estamos falando da padaria da
+    esquina..."*, *"Fica a pergunta para você pensar..."*).
+  - For empirical street pamphlets and charts, keep concise `FONTES` cleanly in the
+    bottom footer.
 
 ## Shared design rules
 
-- **Palette:** red + earth tokens (`references/design.md`): `#FFFDF9` warm white,
-  `#F6EFE6` sand, `#EADCCB` clay, `#241C18` espresso ink, `#6B5D53` muted, `#B3261E`
-  primary red, `#8A1C1C` oxblood, `#C8583E` terracotta, `#C28E3C` ochre, `#6E7B4B` olive,
-  `#5A4636` umber.
-- **Type:** Barlow Condensed 700/800 for display (uppercase), Source Serif 4 for quote
-  bodies, Inter for text/labels, JetBrains Mono for ids, years and small labels.
-- **One language per piece** (PT or EN) unless the user asks for a bilingual edition.
-- **Short copy:** headline + one-line call + 1–4 quotes + "Para ler / To read" + credits.
-- **Mandatory credits** on back cover/footer: source works, "Marxists Internet Archive",
-  site link (wapsyed.github.io/marxistAI), and a note that translations may be copyrighted.
-- No watermark, no logo over the piece, no AI-generated imagery claiming to be historical.
-- Deliver: print-ready **PDF** (A5/A4/A3 exact page size) + preview **PNG** + standalone
-  HTML source. Render with headless Chrome (`--print-to-pdf`, `--screenshot`), with
-  `@page { size: …; margin: 0 }` and print CSS.
+- **Palette:** MarxistAI red + earth tokens (`references/design.md`): `#B3261E` primary
+  crimson red (poster cover & back cover ground), `#8A1C1C` deep oxblood (action panels),
+  `#FAD6CA` warm blush (two-tone headline emphasis & mono chrome on red), `#F6DDD6` soft
+  warm cream (regular body text on red), `#FFFFFF` pure white (bold emphasis on red,
+  headline lead, divider rule), `#FFFDF9` warm ivory (inner data pages & contrast cards),
+  `#F6EFE6` sand, `#E3D7C8` hairline dividers, `#241C18` espresso ink, `#3A2E27` soft ink,
+  `#5A4C43` muted, `#C8583E` terracotta, `#C28E3C` ochre, `#6E7B4B` olive.
+- **No Brazilian flag graphics:** Never place Brazilian flag triangles or
+  green/yellow/blue flag stripes on MarxistAI pamphlets or posters.
+- **Typography (Poster × Pamphlet Fusion):**
+  - **Display Headlines:** `Anton` / `Barlow Condensed` 800, ALL CAPS, `line-height: 1.05`
+    (prevents Portuguese uppercase accent collision), two-tone emphasis (`#FFFFFF` +
+    `#FAD6CA` on crimson; `#241C18` + `#B3261E` on ivory).
+  - **Editorial Italic Lead:** `Lora` / `Source Serif 4` Bold Italic (`11.8–13 pt` on A5),
+    placed right below a short solid divider bar (`4.5 px × 54 px`).
+  - **Body Copy:** `Inter` (`10.2–11.5 pt` on A5). **On crimson red backgrounds**, use
+    soft warm cream (`#F6DDD6`) for regular body text and **pure bright white (`#FFFFFF`,
+    weight `800`) for bold words** so key numbers and phrases pop cleanly.
+  - **Sub-elements & Meta Chrome Legibility Floor:** `Roboto Mono` / `JetBrains Mono`
+    uppercase with connecting hairline (`@handle ──── TAG`). Never use microscopic text:
+    keep top/bottom bars, source footers, and sub-labels **`>= 9 pt` on A5**, and chart
+    axis/value labels **`12.5–14.5 pt`** in Matplotlib figures.
+- **Editable Vector PDF Output:** Export charts as **SVG** (`svg.fonttype = "none"`) and
+  compile via WeasyPrint so every text block, headline, chart bar, and axis label stays
+  100% vector-editable in Canva, Illustrator, Figma, or Acrobat.
+- No watermark, no logo over the piece, no AI-generated imagery claiming to be historical,
+  and no em/en dashes in social/pamphlet copy.
 
-## 1. Folded A5 pamphlet (4 pages on 2 A4 landscape sheets)
+## 1. Street Pamphlet & Poster Structure (Default W9 Pamphlet/Poster Template)
 
-- **Imposition:** sheet 1 (outside): back cover (left) + front cover (right); sheet 2
-  (inside): inner-left + inner-right. Print A4 landscape, double-sided, flip on short
-  edge, fold in half → A5 booklet.
-- **Pages:**
-  1. **Cover:** theme kicker, big title, one-line call, one short verified quote,
-     author/work, "Marxists Internet Archive" mark subtle in the footer.
-  2. **Inner left:** 2 verified excerpts, each with a short heading and author/work/year.
-  3. **Inner right:** 1–2 excerpts + **"Para ler"** with 3 works from the corpus (title,
-     author, year, site link).
-  4. **Back cover:** credits/sources, QR code to a work on the site, optional free footer
-     (organization, date, venue, contact — max 160 characters).
-- **Variants:** *Editorial* (sand/cream cover with red kicker and large ink title; light
-  interior) and *Red* (red cover with white Barlow Condensed; cream interior).
-- Excerpts: 60–450 characters, verbatim; up to 6 candidates, pick 1–4.
+Fuses the bold **MarxistAI crimson poster aesthetic** (full-bleed red cover/back cover,
+chunky condensed uppercase display, short white rule, serif italic lead, legible mono
+chrome) with the **Socratic street-outreach organization** (direct worker hooks, numbered
+red circular chart badges, period-banded data charts, and crisp action steps):
+
+- **Front / Cover Page (Page 1 — Full-Bleed Crimson `#B3261E`):**
+  - Legible mono top bar (`>= 9.5 pt`): `@handle` + thin horizontal rule + topic tag.
+  - Massive stacked ALL-CAPS display Socratic question (`Anton` ~`40 pt`, `line-height:
+    1.05`) with the punchline line in warm blush (`#FAD6CA`).
+  - Short crisp white bar (`4.5 px × 54 px`) + editorial italic serif lead (`Lora` italic
+    `13 pt`, `#FFFDF9`).
+  - 2 concise conversational paragraphs (`Inter` `11.2 pt`, `#F6DDD6` regular, **`#FFFFFF`
+    bold** for key figures/impacts).
+  - High-contrast warm ivory (`#FFFDF9`) callout box near the bottom with a bold closing
+    Socratic question in primary red (`#B3261E`).
+  - Legible mono bottom bar (`9 pt`) with `VIRE A PÁGINA` and `WAPSYED.GITHUB.IO/MARXISTAI`.
+- **Inner Data / Chart Pages (Pages 2–3 in a 4-page pamphlet, or back of a 2-page flyer — Warm Ivory `#FFFDF9`):**
+  - Legible mono top bar + two-tone ALL-CAPS section headline (`#241C18` + `#B3261E`) +
+    short crimson divider bar (`4 px × 48 px`).
+  - Vector **SVG** Matplotlib bar/line charts introduced by **numbered red circular badges
+    (`1`, `2`, `3`)**, with **period header bands** above the plot (e.g., `ESTATAL` in
+    olive `#6E7B4B` vs `PRIVATIZADA` in primary red `#B3261E`), exact value labels above
+    every bar/point, and large bold ticks (`12.5–14.5 pt`).
+  - Clean horizontal-rule editorial stat rows (`align-items: flex-start`, big `Anton`
+    crimson number on the left + `10.2 pt` `Inter` explanation on the right) when pairing a
+    chart with 3 key breakdowns.
+  - Legible `FONTES` footer (`>= 9 pt`) and bold condensed closing slogan + page number.
+- **Back Cover (Page 4 in a 4-page pamphlet — Full-Bleed Crimson `#B3261E`):**
+  - Mirrors Page 1 for visual symmetry: mono top bar, stacked ALL-CAPS Socratic headline
+    (`FAZ O TESTE: QUEM GANHA COM ISSO?`), short white bar, italic serif lead.
+  - Two side-by-side high-contrast warm ivory (`#FFFDF9`) stat cards contrasting profit/price
+    against public impact.
+  - Conversational punchline paragraph (`#F6DDD6` regular + **`#FFFFFF` bold**) + dark
+    oxblood (`#8A1C1C`) `O QUE VOCÊ PODE FAZER AGORA` action box (`#F6DDD6` + `#FFFFFF`
+    bold items) + mono bottom bar.
+- **Imposition options:** 4 sequential A5 pages (default for editable PDF / screen reading
+  / booklet printing) or 2-up A4 landscape sheets for direct duplex cutting/folding.
 
 ## 2. Poster A3/A4 (portrait or landscape)
 
-- One verified excerpt + author + work + year + site/credit line; optional QR code to
-  `https://wapsyed.github.io/marxistAI/{pt|en}/obra/{id}`.
-- **3 typographic templates (no portraits):**
-  1. **Editorial light** — warm white/sand canvas, oversized Source Serif quote, red
-     rules, Barlow Condensed author line.
-  2. **Red field** — `#B3261E` background, white Barlow Condensed headline/quote, cream
-     footer strip with credits and QR.
-  3. **Split block** — top 2/3 quote on sand, bottom 1/3 espresso panel with author,
-     work, QR and site link.
-- QR content follows the piece's language; keep a 12 mm quiet zone; verify it opens
-  `/obra/{id}`.
+- Follows the exact same crimson poster aesthetic: full-bleed `#B3261E` (or warm ivory
+  `#FFFDF9` for data-heavy posters), massive `Anton` two-tone ALL-CAPS headline, short
+  divider bar, `Lora` italic lead, 1 focal vector SVG chart or punchy stat pair, `#FFFFFF`
+  bold emphasis on red, and `>= 9 pt` legible `FONTES` footer (zero flag motifs).
 
-## 3. Carousel 4:5 (6 slides)
+## 3. Carousel 4:5 (6 slides) — Mandatory Script Approval & Register Choice
 
-- 1080 × 1350 px per slide, same palette; slide 1 cover (title + one-line hook), slides
-  2–5 one idea each with a verified quote + source, slide 6 recap + reading call-to-action
-  + credits. Short caption for posting; keep slide text legible on mobile (≥ 28 px body).
-- Deliver 6 PNGs + a combined PDF or zip.
+- **Step 1 — Register choice (clickable options):** Before drafting the carousel script,
+  ask the user via clickable options which tone/register they want:
+  - **Mais didático / socrático (padrão para trabalhadores):** lean, conversational
+    progression using everyday analogies and mental tests (no heavy book quotes inside
+    the slides; sources/citations listed only in the approval script).
+  - **Mais acadêmico / documental:** analytical framing with explicit citations when
+    requested.
+- **Step 2 — Send script first and wait for approval:** Present the complete slide-by-slide
+  script (including a compact `Fontes / Referências` block at the bottom of the script for
+  verification) and wait for explicit approval BEFORE rendering PNGs or PDFs.
+- **Step 3 — Render:** 1080 × 1350 px (or 2× HD) per slide, red + earth palette, crisp
+  mobile legibility (`>= 28 px` body), zero book-quote clutter.
 
 ## 4. One-page study sheet (A4 portrait)
 
-- 1 page: title, 1-paragraph framing (original synthesis, no long verbatim copying),
-  3–5 verified quotes with citations, a 3–5 step reading path, 3 quiz questions with an
-  answer key in a footer column, sources and site link.
-- Print-safe margins ≥ 14 mm, text ≥ 9.5 pt, no orphan headings.
+- 1 page: title, concise framing, 3–5 verified key points/passages, reading path, 3 quiz
+  questions with an answer key in a footer column, sources and site link.
 
 ## 5. Animated vertical explainer (9:16)
 
-- Follow `references/videos.md` and `aesthetic-science` Workflow 5. When ffmpeg/TTS are
-  not available, deliver a self-contained HTML5/Canvas stage (1080 × 1920 aspect) with
-  timed scenes, verbatim PT/EN captions (44 px primary + 24 px secondary), optional
-  browser speech synthesis, and a poster PNG. Never fake narration or claim audio exists
-  when it does not.
+- **Mandatory script first:** Always present the act-by-act narration + visual + SFX
+  script (in the lean, conversational, Socratic style with concrete analogies and zero
+  heavy book quotes on screen; sources listed only in the script notes) and wait for
+  explicit user approval before generating TTS, illustrations, or video frames.
+
+## 6. Graphical Abstracts & Editorial Workflow Illustrations (16:9, 4K PNG, PT & EN)
+
+- **Two supported visual modes:**
+  1. **Warm-Ivory Editorial Narrative (default for public communication):** ink-and-watercolor editorial style on `#FFFDF9`, warm earth + MarxistAI crimson (`#B3261E`) accents, 3-stage flow (everyday issue → AI + auditable archive → organizing kit in streets & social media).
+  2. **Conceptual Scientific Style (*Nature News & Views* override):** pure white `#FFFFFF` background, **zero human characters**, clean lettered panels (`a`, `b`, `c`), conceptual icons/diagrams/curves only, inheriting `aesthetic-science`.
+- **High-resolution delivery:** Always deliver as a lossless **4K UHD PNG (`3840 × 2160 px`, 300 DPI)** using Lanczos upscaling + subtle unsharp mask (`radius=1.1, percent=65, threshold=2`), visually verified so every PT or EN label is 100% spotless with zero brand watermarks.
+- **Bilingual parity:** Support 1-click translation between Portuguese (`PT-BR`) and English (`EN`) while preserving exact layout, icons, and illustration style.
 
 ## Checklist before delivering
 
-- [ ] Every quote found verbatim in a `documents` row; citations have author, title, year/n.d., id and URL.
-- [ ] One language per piece; credits and "Marxists Internet Archive" present.
-- [ ] Page sizes exact (A5/A4/A3/1080×1350); PDFs generated; preview PNGs captured.
-- [ ] QR (if used) points to the right work and language.
-- [ ] Red + earth tokens only; typography consistent; no watermark.
-- [ ] Files named kebab-case under `web/public/examples/<slug>/` when published in the gallery.
+- [ ] Script approved by the user before rendering (mandatory for carousels and videos).
+- [ ] Sources/citations verified in the script; final slides/videos/pamphlets kept lean,
+      Socratic, and free of unrequested book quotes.
+- [ ] Crimson poster cover/back cover (`#B3261E`, `#F6DDD6` body + `#FFFFFF` bold) + warm
+      ivory data pages (`#FFFDF9`), zero Brazilian flag motifs, no sub-element below `9 pt`.
+- [ ] Charts embedded as editable vector SVGs (`svg.fonttype = "none"`), compiled to
+      editable PDF, and visually inspected via contact sheet PNG.

@@ -45,18 +45,19 @@ export default async function HomePage({ params }: Props) {
   const mainAuthors = (['marx', 'engels', 'marx-engels', 'lenin'] as const).filter((a) =>
     authorMap.has(a),
   );
+  const figureHref = assetPath(
+    locale === 'en' ? '/figures/kit-para-militar-en.jpg' : '/figures/kit-para-militar.jpg',
+  );
 
   return (
     <>
       <div className="wrap">
         <section className="hero">
-          <p className="hero-kicker">{dict.home.heroKicker}</p>
-          <h1 className="hero-title">
-            Marx, Engels
+          <h1 className="hero-title hero-title-ai">
+            MarxistAI,
             <br />
-            <span className="amp">&amp;</span> <span className="accent">Lenin</span>
+            <span className="accent">an AI for the working class</span>
           </h1>
-          <p className="hero-lede">{dict.home.lede}</p>
           <SearchForm locale={locale} />
           <div className="hero-links">
             <Link
@@ -121,26 +122,19 @@ export default async function HomePage({ params }: Props) {
               </div>
             </dl>
           </div>
-          {locale === 'pt' && (
-            <figure className="home-figure">
-              <a
-                href={assetPath('/figures/kit-para-militar.jpg')}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={dict.home.figureAlt}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={assetPath('/figures/kit-para-militar.jpg')}
-                  alt={dict.home.figureAlt}
-                  width={2000}
-                  height={1125}
-                  loading="lazy"
-                />
-              </a>
-              <figcaption>{dict.home.figureCaption}</figcaption>
-            </figure>
-          )}
+          <figure className="home-figure">
+            <a href={figureHref} target="_blank" rel="noreferrer" aria-label={dict.home.figureAlt}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={figureHref}
+                alt={dict.home.figureAlt}
+                width={2000}
+                height={1125}
+                loading="lazy"
+              />
+            </a>
+            <figcaption>{dict.home.figureCaption}</figcaption>
+          </figure>
         </section>
 
         <section className="section">
