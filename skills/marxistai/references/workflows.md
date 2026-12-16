@@ -1,4 +1,4 @@
-# Workflows W1–W7 — step by step
+# Workflows W1–W9 — step by step
 
 Every workflow ends with the universal checks from `SKILL.md`: facts from the corpus,
 citations verified, PT + EN parity, short copy, red + earth tokens.
@@ -76,4 +76,27 @@ citations verified, PT + EN parity, short copy, red + earth tokens.
 3. **Skill sync:** after editing `skills/`, run `node scripts/sync-skills.mjs` in `web/`
    to refresh `web/public/skills/` (the public downloads served at `/skills/...`).
 4. **Publish:** `npx tsc --noEmit`, `npm run build`, `vercel --prod`; smoke-test
-   `/`, `/pt`, `/en`, search, reader, references, stats, skill page and downloads.
+   `/`, `/pt`, `/en`, search, reader, references, stats, examples, skill page and downloads.
+
+## W8 — Interactive teaching (in the user's AI)
+
+1. Ask level (beginner / intermediate / advanced) and goal; pick mode: Explain from zero,
+   Socratic, or Study plan / quiz.
+2. Search and read the corpus first (`W1` + `W2`).
+3. One concept per reply, 3–6 short paragraphs; end with one verification question.
+4. Mini-quiz every ~3 exchanges; correct with the exact supporting passage.
+5. Link every reading (author, title, year, id, `/obra/{id}`). See `../ensino.md`.
+
+## W9 — Printable & shareable materials (in the user's AI)
+
+1. Pick the piece: folded A5 pamphlet, A3/A4 poster, 4:5 carousel, one-page study sheet
+   or vertical HTML5 explainer. One language per piece.
+2. Select up to 6 verified excerpts (60–450 chars), choose 1–4 for the pamphlet and 1 for
+   the poster; add "Para ler" works from the corpus.
+3. Apply the templates in `../materiais.md` (red + earth tokens, Barlow Condensed +
+   Source Serif 4 + Inter), credit marxists.org and keep QR links in the piece language.
+4. Render with headless Chrome (`--print-to-pdf`, `--screenshot`); deliver PDF + preview
+   PNG + standalone HTML; verify every quote and credit with the checklist at the end of
+   `../materiais.md`.
+5. Optional: publish finished pieces to the site's Examples gallery under
+   `web/public/examples/<slug>/` and add an entry to `web/lib/examples.ts`.

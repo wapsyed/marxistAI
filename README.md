@@ -107,9 +107,12 @@ Barlow Condensed (títulos), Inter (texto), JetBrains Mono (dados) e Source
 Serif 4 (leitura).
 
 Páginas (em ambos os idiomas): home, busca full-text com filtros, leitor
-(`/obra/[id]`), referências, estatísticas com 5 figuras no estilo Nature e
-`/skill` (guia de instalação e uso das skills, com downloads públicos em
-`/skills/...`). O dicionário da interface fica em `web/lib/i18n.ts`.
+(`/obra/[id]`), referências, estatísticas com 5 figuras no estilo Nature,
+`/exemplos` + `/examples` (galeria de peças feitas com a skill: panfleto A5,
+cartaz A3, figura 600 DPI, carrossel 4:5, ficha de estudo e animação 9:16) e
+`/skill` (guia de instalação e uso das skills, com o prompt copiável e
+downloads públicos em `/skills/...`). O dicionário da interface fica em
+`web/lib/i18n.ts`.
 
 ### Arquitetura
 
@@ -131,15 +134,16 @@ Páginas (em ambos os idiomas): home, busca full-text com filtros, leitor
 - **`skills/marxistai/`** — skill nova do arquivo: pesquisa e citação no corpus,
   síntese comparativa, 5 figuras estilo Gapminder/Banco Mundial em estética
   Nature, design editorial PT/EN, vídeos explicativos 9:16 e 16:9, referências
-  de coletivos/organizações e publicação. Veja `skills/marxistai/SKILL.md` e
+  de coletivos/organizações, publicação, **W8 ensino interativo** (na IA onde a
+  skill está instalada) e **W9 materiais** (panfletos, cartazes, carrosséis e
+  fichas gerados na própria IA). Veja `skills/marxistai/SKILL.md` e
   `references/`.
 
 Instalação: copie `skills/marxistai` e `skills/aesthetic-science` para o
 diretório de skills do seu agente (ex.: `~/.config/opencode/skills/`) ou use o
 prompt pronto em `skills/INSTALL_PROMPT.md` (também exibido com botão de copiar
 em `/pt/skill` e `/en/skill` e servido em `/skills/INSTALL_PROMPT.md`). O prompt
-tenta instalar pelo GitHub (repositório privado, exige autenticação) e usa o
-espelho público do site como alternativa.
+instala pelo GitHub público e usa o espelho do site como alternativa.
 
 ### Rodando o site localmente
 

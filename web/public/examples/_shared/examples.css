@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,600&display=swap');
+
+:root {
+  --bg: #fffdf9;
+  --white: #ffffff;
+  --sand: #f6efe6;
+  --clay: #eadccb;
+  --line: #e3d7c8;
+  --ink: #241c18;
+  --ink-soft: #3a2e27;
+  --muted: #6b5d53;
+  --red: #b3261e;
+  --red-dk: #8a1c1c;
+  --terra: #c8583e;
+  --ochre: #c28e3c;
+  --olive: #6e7b4b;
+  --umber: #5a4636;
+  --coffee: #2b1d18;
+  --font-sans: 'Inter', 'Liberation Sans', Arial, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: #e9dfd2;
+}
+
+.sheet {
+  background: #fff;
+  margin: 10mm auto;
+  box-shadow: 0 12px 34px rgba(43, 29, 24, 0.18);
+  display: flex;
+  overflow: hidden;
+}
+
+@page { margin: 0; }
+
+@media print {
+  body { background: #fff; }
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+  }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+}

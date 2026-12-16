@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ficha de estudo — Como ler O Capital</title>
+<link rel="stylesheet" href="../_shared/examples.css">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  body { background: #e9dfd2; }
+  .sheet { width: 210mm; height: 297mm; margin: 10mm auto; display: block; background: var(--bg); padding: 13mm 14mm 11mm; position: relative; overflow: hidden; }
+  @media print { .sheet { margin: 0; } }
+  .topline { height: 1.2mm; background: var(--red); margin-bottom: 5mm; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; border-bottom: .35mm solid var(--ink); padding-bottom: 4.5mm; margin-bottom: 5mm; }
+  .kicker { font-family: var(--font-mono); font-size: 6.6pt; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--red-dk); margin: 0 0 2mm; }
+  h1 { font-family: var(--font-display); font-weight: 800; font-size: 40pt; line-height: .9; letter-spacing: .012em; text-transform: uppercase; margin: 0 0 2.4mm; }
+  .sub { font-family: var(--font-serif); font-style: italic; font-size: 12.5pt; color: var(--ink-soft); margin: 0; }
+  .badge { flex-shrink: 0; border: .35mm solid var(--red); color: var(--red-dk); border-radius: 1.6mm; padding: 2.4mm 3.4mm; font-family: var(--font-mono); font-size: 6.6pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.5; text-align: right; }
+  .cols { display: grid; grid-template-columns: 1.62fr 1fr; gap: 8mm; }
+  .step { display: grid; grid-template-columns: 7mm 1fr; gap: 2.5mm; margin-bottom: 4.2mm; }
+  .step .n { font-family: var(--font-display); font-weight: 800; font-size: 18pt; line-height: .95; color: var(--red); }
+  .step h3 { font-family: var(--font-display); font-weight: 800; font-size: 15pt; line-height: 1; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 1.4mm; }
+  .step p { font-size: 8.7pt; line-height: 1.46; color: var(--ink-soft); margin: 0 0 1.6mm; }
+  .step blockquote { margin: 0; padding: 2.2mm 3mm; background: var(--sand); border-radius: 1.4mm; }
+  .step blockquote p { font-family: var(--font-serif); font-size: 9.6pt; line-height: 1.42; color: var(--ink); margin: 0 0 1.2mm; }
+  .step cite { font-style: normal; font-family: var(--font-mono); font-size: 6pt; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .side { display: flex; flex-direction: column; gap: 4mm; }
+  .box { background: var(--sand); border-radius: 2mm; padding: 4mm 4.2mm; }
+  .box h3 { font-family: var(--font-display); font-weight: 800; font-size: 14.5pt; line-height: 1; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 2.4mm; }
+  .box ol { margin: 0; padding: 0; list-style: none; counter-reset: item; display: flex; flex-direction: column; gap: 2mm; }
+  .box li { counter-increment: item; font-size: 7.9pt; line-height: 1.36; color: var(--ink-soft); padding-left: 6.5mm; position: relative; }
+  .box li::before { content: "0" counter(item); position: absolute; left: 0; top: .1mm; font-family: var(--font-mono); font-weight: 700; font-size: 6.6pt; color: var(--red-dk); }
+  .box li strong { display: block; font-size: 8.2pt; color: var(--ink); }
+  .box li em { display: block; font-style: normal; font-family: var(--font-mono); font-size: 6.1pt; color: var(--red-dk); letter-spacing: .01em; margin-top: .5mm; }
+  .quiz { background: var(--coffee); color: #fff; }
+  .quiz h3 { color: #fff; }
+  .quiz ol { gap: 2.2mm; }
+  .quiz li { color: rgba(255,255,255,.86); font-size: 7.9pt; }
+  .quiz li::before { color: #f0a48e; }
+  .quiz .key { margin-top: 2.6mm; padding-top: 2.2mm; border-top: .3mm solid rgba(255,255,255,.25); font-family: var(--font-mono); font-size: 6.4pt; letter-spacing: .03em; line-height: 1.55; color: #f0b7a3; text-transform: uppercase; }
+  .footer { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; border-top: .3mm solid var(--line); padding-top: 2.6mm; font-size: 6.4pt; line-height: 1.45; color: var(--muted); }
+  .footer strong { display: block; font-family: var(--font-mono); font-size: 6.6pt; letter-spacing: .07em; text-transform: uppercase; color: var(--ink); margin-bottom: .8mm; }
+  .footer .url { font-family: var(--font-mono); font-size: 7pt; font-weight: 700; color: var(--red-dk); white-space: nowrap; }
+</style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="topline"></div>
+    <header class="head">
+      <div>
+        <p class="kicker">Ficha de estudo · MarxistAI</p>
+        <h1>Como ler O Capital</h1>
+        <p class="sub">Quatro passos para entrar no Livro I — com trechos verificados do acervo.</p>
+      </div>
+      <div class="badge">Karl Marx<br>Livro I · 1867</div>
+    </header>
+
+    <div class="cols">
+      <div>
+        <div class="step">
+          <div class="n">01</div>
+          <div>
+            <h3>Comece pela mercadoria</h3>
+            <p>O Livro I abre analisando a forma mais simples da riqueza capitalista: a mercadoria, unidade de valor de uso e valor.</p>
+            <blockquote>
+              <p>A riqueza das sociedades nas quais domina o modo de produção capitalista aparece como um «imenso acumulamento de mercadorias», sendo a mercadoria singular a sua forma elementar.</p>
+              <cite>Karl Marx · O Capital, Livro I, cap. 1 · 1867 · obra #1069</cite>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="n">02</div>
+          <div>
+            <h3>Pergunte o que se vende</h3>
+            <p>No capitalismo, quem trabalha não vende “trabalho”: vende a própria força de trabalho, por um tempo determinado.</p>
+            <blockquote>
+              <p>A força de trabalho é pois uma mercadoria que o seu proprietário, o operário assalariado, vende ao capital. Porque a vende ele? Para viver.</p>
+              <cite>Karl Marx · Trabalho Assalariado e Capital · 1849 · obra #5</cite>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="n">03</div>
+          <div>
+            <h3>Separe trabalho pago e não pago</h3>
+            <p>A jornada de trabalho se divide em duas partes: uma que repõe o salário e outra que não é paga — é aí que nasce a mais-valia.</p>
+            <blockquote>
+              <p>Ainda que só se pague uma parte do trabalho diário do operário, enquanto a outra parte fica sem remuneração, e ainda que este trabalho não remunerado ou sobre-trabalho seja precisamente o fundo de que se forma a mais-valia ou lucro, fica parecendo que todo o trabalho é trabalho pago.</p>
+              <cite>Karl Marx · Salário, Preço e Lucro · 1865 · obra #1008</cite>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="n">04</div>
+          <div>
+            <h3>Volte ao texto completo</h3>
+            <p>Leia cada capítulo na íntegra e confira o contexto das passagens. Use a busca do arquivo para localizar conceitos, autores e anos.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="box">
+          <h3>Para ler</h3>
+          <ol>
+            <li><strong>O Capital, Livro I — cap. 1: A mercadoria</strong>Karl Marx · 1867 · obra #1069<em>marxistai.vercel.app/pt/obra/1069</em></li>
+            <li><strong>Trabalho Assalariado e Capital</strong>Karl Marx · 1849 · obra #5<em>marxistai.vercel.app/pt/obra/5</em></li>
+            <li><strong>Salário, Preço e Lucro</strong>Karl Marx · 1865 · obra #1008<em>marxistai.vercel.app/pt/obra/1008</em></li>
+            <li><strong>Anti-Dühring, cap. VII</strong>Friedrich Engels · 1877 · obra #1051<em>marxistai.vercel.app/pt/obra/1051</em></li>
+          </ol>
+        </div>
+
+        <div class="box quiz">
+          <h3>Quiz rápido</h3>
+          <ol>
+            <li>Qual é a forma elementar da riqueza nas sociedades capitalistas?</li>
+            <li>O que o operário assalariado vende ao capital?</li>
+            <li>O que forma a mais-valia ou lucro?</li>
+          </ol>
+          <p class="key">Respostas: 1. A mercadoria · 2. Sua força de trabalho · 3. O trabalho não remunerado (sobre-trabalho)</p>
+        </div>
+
+        <div class="box">
+          <h3>Como usar</h3>
+          <ol>
+            <li>Leia um trecho por dia e escreva uma frase com suas palavras.</li>
+            <li>Anote uma dúvida e leve à IA com a skill marxistai (W8) para estudar no ritmo socrático.</li>
+            <li>Volte ao texto completo antes de concluir.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <div>
+        <strong>Fontes e créditos</strong>
+        MARX, Karl. O Capital, Livro I (1867), obra #1069 · Trabalho Assalariado e Capital (1849), obra #5 · Salário, Preço e Lucro (1865), obra #1008 · ENGELS, Friedrich. Anti-Dühring (1877), obra #1051. Textos: Marxists Internet Archive (marxists.org). Trechos reproduzidos para fins educacionais; traduções podem ter direitos reservados.
+      </div>
+      <div style="text-align:right">
+        <strong>MarxistAI · Ficha de estudo</strong>
+        <span class="url">marxistai.vercel.app</span>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

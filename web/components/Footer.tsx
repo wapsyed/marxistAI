@@ -9,6 +9,7 @@ export default function Footer({ locale }: { locale: Locale }) {
     { path: '/busca', label: dict.nav.search },
     { path: '/referencias', label: dict.nav.references },
     { path: '/estatisticas', label: dict.nav.stats },
+    { path: locale === 'pt' ? '/exemplos' : '/examples', label: dict.nav.examples },
     { path: '/skill', label: dict.nav.skill },
   ];
   return (

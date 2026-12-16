@@ -20,6 +20,8 @@ const MARXIST_REFS = [
   'figuras.md',
   'design.md',
   'videos.md',
+  'ensino.md',
+  'materiais.md',
   'referencias.md',
   'workflows.md',
 ];

@@ -58,8 +58,14 @@ export default async function HomePage({ params }: Props) {
           <p className="hero-lede">{dict.home.lede}</p>
           <SearchForm locale={locale} />
           <div className="hero-links">
-            <Link className="btn btn-primary" href={localeHref(locale, '/skill')}>
-              {dict.nav.skill} <IconArrow />
+            <Link
+              className="btn btn-primary"
+              href={localeHref(locale, locale === 'pt' ? '/exemplos' : '/examples')}
+            >
+              {dict.nav.examples} <IconArrow />
+            </Link>
+            <Link className="btn" href={localeHref(locale, '/skill')}>
+              {dict.nav.skill}
             </Link>
             <Link className="btn" href={localeHref(locale, '/estatisticas')}>
               {dict.home.ctaStats}

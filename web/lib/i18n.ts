@@ -42,6 +42,7 @@ const pt = {
     search: 'Busca',
     references: 'Referências',
     stats: 'Estatísticas',
+    examples: 'Exemplos',
     skill: 'Skill',
   },
   common: {
@@ -127,7 +128,7 @@ const pt = {
   },
   search: {
     title: 'Buscar no arquivo',
-    lede: 'Busca full-text em português e inglês. Acentos são ignorados.',
+    lede: 'Encontre palavras ou trechos em português e inglês. Acentos não atrapalham: “revolucao” acha “revolução”.',
     titleAttr: 'Busca no corpus',
     filters: {
       author: 'Autor',
@@ -259,7 +260,7 @@ const pt = {
     lede: 'Duas skills: a nova marxistai e a base aesthetic-science.',
     promptTitle: 'Prompt de instalação',
     promptDesc:
-      'Copie e cole em qualquer IA com acesso à web ou terminal. Ela tenta o GitHub (repo privado) e usa o espelho público se necessário.',
+      'Copie e cole em qualquer IA com acesso à web ou terminal. Ela instala a skill pelo GitHub público e usa o espelho do site como reserva.',
     promptCopy: 'Copiar prompt',
     promptCopied: 'Copiado!',
     promptShow: 'Ver prompt completo',
@@ -294,6 +295,8 @@ const pt = {
       { code: 'W5', title: 'Design editorial PT/EN', desc: 'Tokens, componentes e copy curta.' },
       { code: 'W6', title: 'Vídeos', desc: 'Explicativos 9:16 e 16:9, legendas PT/EN, narração e trilha.' },
       { code: 'W7', title: 'Referências e publicação', desc: 'Textos de coletivos/organizações e deploy.' },
+      { code: 'W8', title: 'Ensino interativo', desc: 'Na sua IA: explicar do zero, socrático e plano de estudo com quiz.' },
+      { code: 'W9', title: 'Panfletos, cartazes e carrosséis', desc: 'Materiais prontos para imprimir ou postar, feitos na sua IA.' },
     ],
     promptsTitle: 'Prompts de exemplo',
     prompts: [
@@ -307,7 +310,17 @@ const pt = {
     filesTitle: 'Estrutura',
     filesNote: 'Arquivos públicos em /skills/ para download.',
     tree:
-      'skills/\n  aesthetic-science/   base visual, editorial e de vídeo\n  marxistai/           skill nova\n    SKILL.md\n    references/        corpus · citação · figuras · design\n                       vídeos · referências · workflows',
+      'skills/\n  aesthetic-science/   base visual, editorial e de vídeo\n  marxistai/           skill nova\n    SKILL.md\n    references/        corpus · citação · figuras · design\n                       vídeos · ensino · materiais · workflows',
+  },
+  examples: {
+    titleAttr: 'Exemplos',
+    title: 'Feitos com a skill.',
+    lede: 'Peças de verdade montadas com trechos do acervo. Baixe os arquivos ou copie o prompt para fazer as suas na sua IA.',
+    promptLabel: 'Prompt',
+    previewLabel: 'Abrir prévia',
+    ctaTitle: 'Quer fazer as suas?',
+    ctaText: 'Copie o prompt de instalação, cole na sua IA e peça o formato que quiser.',
+    ctaButton: 'Ver prompt de instalação',
   },
 };
 
@@ -321,6 +334,7 @@ const en: Dict = {
     search: 'Search',
     references: 'References',
     stats: 'Statistics',
+    examples: 'Examples',
     skill: 'Skill',
   },
   common: {
@@ -406,7 +420,7 @@ const en: Dict = {
   },
   search: {
     title: 'Search the archive',
-    lede: 'Full-text search in Portuguese and English. Accents are ignored.',
+    lede: 'Find words or passages in Portuguese and English. Accents do not get in the way: “revolucao” finds “revolução”.',
     titleAttr: 'Search',
     filters: {
       author: 'Author',
@@ -538,7 +552,7 @@ const en: Dict = {
     lede: 'Two skills: the new marxistai and the aesthetic-science base.',
     promptTitle: 'Install prompt',
     promptDesc:
-      'Copy and paste into any AI with web or terminal access. It tries GitHub (private repo) and falls back to the public mirror if needed.',
+      'Copy and paste into any AI with web or terminal access. It installs the skill from the public GitHub repo and falls back to the site mirror if needed.',
     promptCopy: 'Copy prompt',
     promptCopied: 'Copied!',
     promptShow: 'Show full prompt',
@@ -573,6 +587,8 @@ const en: Dict = {
       { code: 'W5', title: 'PT/EN editorial design', desc: 'Tokens, components and short copy.' },
       { code: 'W6', title: 'Videos', desc: '9:16 and 16:9 explainers, PT/EN captions, narration and music.' },
       { code: 'W7', title: 'References & publishing', desc: 'Collectives/organizations texts and deploy.' },
+      { code: 'W8', title: 'Interactive teaching', desc: 'In your AI: explain from zero, Socratic mode and a study plan with quizzes.' },
+      { code: 'W9', title: 'Pamphlets, posters & carousels', desc: 'Print-ready or social pieces, made inside your AI.' },
     ],
     promptsTitle: 'Example prompts',
     prompts: [
@@ -586,7 +602,17 @@ const en: Dict = {
     filesTitle: 'Structure',
     filesNote: 'Public files under /skills/ for download.',
     tree:
-      'skills/\n  aesthetic-science/   visual, editorial and video base\n  marxistai/           new skill\n    SKILL.md\n    references/        corpus · citation · figures · design\n                       video · references · workflows',
+      'skills/\n  aesthetic-science/   visual, editorial and video base\n  marxistai/           new skill\n    SKILL.md\n    references/        corpus · citation · figures · design\n                       video · teaching · materials · workflows',
+  },
+  examples: {
+    titleAttr: 'Examples',
+    title: 'Made with the skill.',
+    lede: 'Real pieces built from archive excerpts. Download the files or copy the prompt to make your own in your AI.',
+    promptLabel: 'Prompt',
+    previewLabel: 'Open preview',
+    ctaTitle: 'Want to make your own?',
+    ctaText: 'Copy the install prompt, paste it into your AI and ask for any format.',
+    ctaButton: 'See the install prompt',
   },
 };
 

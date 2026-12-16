@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Panfleto A5 — Trabalho e mais-valia</title>
+<link rel="stylesheet" href="../_shared/examples.css">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  .sheet { width: 297mm; height: 210mm; }
+  .page { width: 148.5mm; height: 210mm; padding: 12mm 11mm 10mm; position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+  .mono { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+  .foot { position: absolute; left: 11mm; right: 11mm; bottom: 5.5mm; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 6.2pt; letter-spacing: .07em; text-transform: uppercase; color: #8a7c70; border-top: .3mm solid rgba(36, 28, 24, .14); padding-top: 2mm; }
+
+  /* Cover */
+  .cover { background: var(--sand); }
+  .cover .tag { display: inline-flex; align-items: center; gap: 2.2mm; font-family: var(--font-mono); font-size: 6.8pt; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--red-dk); }
+  .cover .tag i { display: inline-block; width: 2.2mm; height: 6.5mm; background: var(--red); }
+  .cover h1 { font-family: var(--font-display); font-weight: 800; font-size: 54pt; line-height: .86; letter-spacing: .012em; text-transform: uppercase; margin: 7mm 0 4mm; color: var(--ink); }
+  .cover h1 em { font-style: normal; color: var(--red); }
+  .cover .call { font-family: var(--font-serif); font-style: italic; font-size: 16.5pt; line-height: 1.25; color: var(--ink-soft); margin: 0 0 6mm; max-width: 112mm; }
+  .cover .rule { height: .35mm; background: var(--ink); opacity: .85; margin-bottom: 5mm; }
+  .cover blockquote { margin: 0; padding: 0; }
+  .cover .qmark { font-family: var(--font-serif); font-size: 34pt; line-height: .6; color: var(--red); display: block; margin-bottom: 2mm; }
+  .cover blockquote p { font-family: var(--font-serif); font-size: 14.5pt; line-height: 1.38; margin: 0 0 3mm; color: var(--ink); }
+  .cover cite { font-style: normal; font-family: var(--font-mono); font-size: 6.8pt; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .cover .bottom { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 7mm; }
+  .cover .brandline { display: flex; align-items: center; gap: 2.4mm; font-family: var(--font-display); font-weight: 800; font-size: 13pt; letter-spacing: .04em; text-transform: uppercase; }
+  .cover .brandline i { display: inline-block; width: 2mm; height: 6mm; background: var(--red); }
+  .cover .site { font-family: var(--font-mono); font-size: 7pt; color: var(--muted); }
+
+  /* Back cover */
+  .back { background: var(--coffee); color: #fff; }
+  .back .kicker { font-family: var(--font-mono); font-size: 6.8pt; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: #f0a48e; margin: 0 0 2.5mm; }
+  .back h2 { font-family: var(--font-display); font-weight: 800; font-size: 28pt; line-height: .95; text-transform: uppercase; margin: 0 0 5mm; color: #fff; }
+  .back ol { list-style: none; margin: 0 0 5mm; padding: 0; counter-reset: item; }
+  .back li { counter-increment: item; display: flex; gap: 3mm; padding: 2.4mm 0; border-top: .3mm solid rgba(255,255,255,.16); }
+  .back li::before { content: "0" counter(item); font-family: var(--font-mono); font-size: 7pt; font-weight: 700; color: #f0a48e; padding-top: .6mm; }
+  .back li strong { display: block; font-family: var(--font-serif); font-size: 11pt; font-weight: 600; line-height: 1.2; color: #fff; }
+  .back li span { display: block; font-size: 7.6pt; color: rgba(255,255,255,.68); margin-top: .8mm; }
+  .back .qrbox { margin-top: auto; background: var(--bg); color: var(--ink); border-radius: 2mm; padding: 4mm 4.5mm; display: flex; align-items: center; gap: 4mm; margin-bottom: 8mm; }
+  .back .qrbox img { width: 23mm; height: 23mm; display: block; }
+  .back .qrbox strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 15pt; line-height: 1; text-transform: uppercase; margin-bottom: 1.4mm; }
+  .back .qrbox span { display: block; font-size: 7.8pt; line-height: 1.45; color: var(--muted); }
+  .back .qrbox code { display: block; font-family: var(--font-mono); font-size: 7pt; color: var(--red-dk); margin-top: 1.2mm; }
+  .back .credits { font-size: 6.9pt; line-height: 1.5; color: rgba(255,255,255,.6); margin: 0 0 7mm; }
+  .back .foot { color: rgba(255,255,255,.55); border-top-color: rgba(255,255,255,.18); }
+
+  /* Inner pages */
+  .inner .overline { font-family: var(--font-mono); font-size: 6.8pt; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--red-dk); margin: 0 0 2mm; display: flex; align-items: center; gap: 2mm; }
+  .inner .overline::after { content: ""; height: .3mm; flex: 1; background: var(--red); opacity: .5; }
+  .inner h2 { font-family: var(--font-display); font-weight: 800; font-size: 26pt; line-height: .95; text-transform: uppercase; margin: 0 0 5mm; color: var(--ink); }
+  .excerpt { margin: 0 0 6.5mm; }
+  .excerpt h3 { display: flex; align-items: baseline; gap: 2mm; font-family: var(--font-sans); font-size: 8.8pt; font-weight: 700; color: var(--ink); margin: 0 0 2mm; text-transform: uppercase; letter-spacing: .04em; }
+  .excerpt h3 b { font-family: var(--font-mono); font-size: 7pt; color: var(--red); letter-spacing: .04em; }
+  .excerpt blockquote { margin: 0; padding-left: 4mm; border-left: .65mm solid var(--red); }
+  .excerpt p { font-family: var(--font-serif); font-size: 12.2pt; line-height: 1.46; color: var(--ink); margin: 0 0 2.2mm; }
+  .excerpt cite { font-style: normal; font-family: var(--font-mono); font-size: 6.5pt; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .reading { margin-top: auto; margin-bottom: 9mm; background: var(--sand); border-radius: 2mm; padding: 4mm 4.5mm; }
+  .reading h3 { font-family: var(--font-display); font-weight: 800; font-size: 16pt; text-transform: uppercase; line-height: 1; margin: 0 0 2.6mm; color: var(--ink); }
+  .reading ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2.2mm; }
+  .reading li { display: flex; gap: 2.6mm; align-items: baseline; font-size: 8.3pt; line-height: 1.35; color: var(--ink-soft); }
+  .reading li b { font-family: var(--font-mono); font-size: 6.8pt; color: var(--red-dk); }
+  .reading li span { display: block; font-weight: 600; color: var(--ink); }
+  .reading li em { font-style: normal; color: var(--muted); font-family: var(--font-mono); font-size: 6.4pt; }
+  .pull { margin: 0 0 4mm; }
+  .pull blockquote { margin: 0; }
+  .pull p { font-family: var(--font-serif); font-size: 12.6pt; line-height: 1.46; margin: 0 0 2mm; }
+  .pull cite { font-style: normal; font-family: var(--font-mono); font-size: 6.5pt; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .note { font-size: 7.6pt; line-height: 1.5; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- Sheet 1 (outside): back cover | front cover -->
+<section class="sheet">
+  <div class="page back">
+    <p class="kicker">Para continuar lendo</p>
+    <h2>Leia os textos completos</h2>
+    <ol>
+      <li><div><strong>Trabalho Assalariado e Capital</strong><span>Karl Marx · 1849 · obra #5</span></div></li>
+      <li><div><strong>Salário, Preço e Lucro</strong><span>Karl Marx · 1865 · obra #1008</span></div></li>
+      <li><div><strong>Anti-Dühring (cap. VII)</strong><span>Friedrich Engels · 1877 · obra #1051</span></div></li>
+    </ol>
+    <div class="qrbox">
+      <img src="qr-obra5.png" alt="QR para a obra Trabalho Assalariado e Capital no MarxistAI">
+      <div>
+        <strong>Aponte a câmera</strong>
+        <span>Leia Trabalho Assalariado e Capital na íntegra, em português, no MarxistAI.</span>
+        <code>marxistai.vercel.app/pt/obra/5</code>
+      </div>
+    </div>
+    <p class="credits">Fontes: Marxists Internet Archive (marxists.org). Trechos reproduzidos para fins educacionais; as traduções podem ter direitos reservados. Os números de obra correspondem ao acervo do MarxistAI.</p>
+    <div class="foot"><span>MarxistAI · Caderno de leitura</span><span>contracapa</span></div>
+  </div>
+
+  <div class="page cover">
+    <div class="tag"><i></i>Caderno de leitura · 01</div>
+    <h1>Trabalho e<br><em>mais-valia</em></h1>
+    <p class="call">O que você vende quando trabalha?</p>
+    <div class="rule"></div>
+    <blockquote>
+      <span class="qmark">“</span>
+      <p>A força de trabalho é pois uma mercadoria que o seu proprietário, o operário assalariado, vende ao capital. Porque a vende ele? Para viver.</p>
+      <cite>Karl Marx · Trabalho Assalariado e Capital, 1849 · obra #5</cite>
+    </blockquote>
+    <div class="bottom">
+      <div class="brandline"><i></i>MarxistAI</div>
+      <span class="site">marxistai.vercel.app</span>
+    </div>
+    <div class="foot"><span>Marx, Engels &amp; Lenin · PT</span><span>capa</span></div>
+  </div>
+</section>
+
+<!-- Sheet 2 (inside): inner left | inner right -->
+<section class="sheet">
+  <div class="page inner">
+    <p class="overline">Duas ideias para começar</p>
+    <h2>O que está em jogo</h2>
+
+    <div class="excerpt">
+      <h3><b>01</b> A força de trabalho é uma mercadoria</h3>
+      <blockquote>
+        <p>A força de trabalho é pois uma mercadoria que o seu proprietário, o operário assalariado, vende ao capital. Porque a vende ele? Para viver.</p>
+        <cite>Karl Marx · Trabalho Assalariado e Capital, 1849 · obra #5</cite>
+      </blockquote>
+    </div>
+
+    <div class="excerpt">
+      <h3><b>02</b> O tempo que não é pago</h3>
+      <blockquote>
+        <p>Ainda que só se pague uma parte do trabalho diário do operário, enquanto a outra parte fica sem remuneração, e ainda que este trabalho não remunerado ou sobre-trabalho seja precisamente o fundo de que se forma a mais-valia ou lucro, fica parecendo que todo o trabalho é trabalho pago.</p>
+        <cite>Karl Marx · Salário, Preço e Lucro, 1865 · obra #1008</cite>
+      </blockquote>
+    </div>
+
+    <p class="note">As citações são reproduzidas como estão no acervo; os números (#) indicam a obra no MarxistAI, onde você lê o texto completo e confere o contexto.</p>
+    <div class="foot"><span>MarxistAI · Caderno de leitura</span><span>2</span></div>
+  </div>
+
+  <div class="page inner">
+    <p class="overline">Por que isso importa</p>
+    <h2>O núcleo da crítica</h2>
+
+    <div class="pull">
+      <blockquote>
+        <p>Demonstrando, assim, como nasce a mais-valia e a única maneira pela qual a mais-valia pode nascer, sob o império das leis que regem a troca das mercadorias, Marx pôs a nu o mecanismo do atual regime capitalista de produção e do regime de apropriação fundado sobre ele, desvendando o núcleo central em torno do qual gira toda a ordem social atual.</p>
+        <cite>Friedrich Engels · Anti-Dühring, 1877 · obra #1051</cite>
+      </blockquote>
+    </div>
+
+    <div class="reading">
+      <h3>Para ler</h3>
+      <ol>
+        <li><b>01</b><div><span>O Capital, Livro I — cap. 1: A mercadoria</span><em>Karl Marx · 1867 · obra #1069 · /pt/obra/1069</em></div></li>
+        <li><b>02</b><div><span>Trabalho Assalariado e Capital</span><em>Karl Marx · 1849 · obra #5 · /pt/obra/5</em></div></li>
+        <li><b>03</b><div><span>Salário, Preço e Lucro</span><em>Karl Marx · 1865 · obra #1008 · /pt/obra/1008</em></div></li>
+      </ol>
+    </div>
+
+    <p class="note">MarxistAI · Arquivo Marx, Engels &amp; Lenin em português e inglês. Textos completos, busca e fontes em marxistai.vercel.app.</p>
+    <div class="foot"><span>Fontes: Marxists Internet Archive</span><span>3</span></div>
+  </div>
+</section>
+
+</body>
+</html>

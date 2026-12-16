@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vídeo 9:16 — O Manifesto em 30 segundos</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family+JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap');
+  :root { --bg:#fffdf9; --sand:#f6efe6; --ink:#241c18; --muted:#6b5d53; --red:#b3261e; --red-dk:#8a1c1c; --terra:#c8583e; --ochre:#c28e3c; --olive:#6e7b4b; --coffee:#2b1d18; --serif:'Source Serif 4', Georgia, serif; --sans:'Inter', Arial, sans-serif; --disp:'Barlow Condensed', 'Arial Narrow', sans-serif; --mono:'JetBrains Mono', monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: #17110e; font-family: var(--sans); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 18px; }
+  .frame { width: min(92vw, calc((100vh - 110px) * 0.5625)); aspect-ratio: 9 / 16; position: relative; container-type: size; overflow: hidden; border-radius: 18px; background: var(--bg); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  body.poster-mode { padding: 0; background: #b3261e; }
+  body.poster-mode .frame { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+  body.poster-mode .controls { display: none; }
+
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 9cqw 8cqw 11cqw; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .scene.active { opacity: 1; visibility: visible; }
+  .scene .brandfoot { position: absolute; left: 8cqw; right: 8cqw; bottom: 5.4cqw; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 2.25cqw; letter-spacing: .08em; text-transform: uppercase; opacity: .62; }
+
+  .s1 { background: var(--red); color: #fffdf9; padding-top: 12cqw; }
+  .s1 .kick { font-family: var(--mono); font-size: 2.7cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #ffd9cc; margin: 0 0 4cqw; }
+  .s1 h1 { font-family: var(--disp); font-weight: 800; font-size: 17.2cqw; line-height: .84; letter-spacing: .012em; text-transform: uppercase; margin: 0 0 5cqw; }
+  .s1 h1 em { font-style: normal; color: #ffd9cc; }
+  .s1 .line { width: 16cqw; height: .8cqw; background: #fffdf9; margin: 0 0 5cqw; }
+  .s1 p { font-family: var(--serif); font-style: italic; font-size: 4.6cqw; line-height: 1.3; color: #fff3ec; margin: 0; max-width: 80cqw; }
+  .s1 .who { margin-top: auto; padding-bottom: 10cqw; font-family: var(--disp); font-weight: 700; font-size: 4.4cqw; letter-spacing: .04em; text-transform: uppercase; }
+  .s1 .brandfoot { color: rgba(255,255,255,.85); }
+
+  .s2 { background: var(--sand); padding-top: 16cqw; }
+  .s2 .bigmark { font-family: var(--serif); font-size: 30cqw; line-height: .55; color: var(--red); height: 13cqw; }
+  .s2 h2 { font-family: var(--disp); font-weight: 800; font-size: 14.4cqw; line-height: .9; text-transform: uppercase; letter-spacing: .012em; margin: 0 0 5cqw; }
+  .s2 h2 em { font-style: normal; color: var(--red); }
+  .s2 .attr { font-family: var(--mono); font-size: 2.5cqw; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; line-height: 1.6; }
+  .s2 .attr b { display: block; font-family: var(--disp); font-size: 4cqw; font-weight: 700; letter-spacing: .04em; color: var(--ink); margin-bottom: .8cqw; }
+
+  .s3 { background: var(--coffee); color: #fffdf9; padding-top: 15cqw; overflow: hidden; }
+  .s3 .bars { position: absolute; left: 8cqw; right: 8cqw; bottom: 0; height: 55cqw; display: flex; align-items: flex-end; gap: 2.6cqw; opacity: .92; }
+  .s3 .bars i { display: block; flex: 1; background: var(--terra); border-radius: 1.2cqw 1.2cqw 0 0; height: 30%; }
+  .s3 .bars i:nth-child(2) { background: var(--ochre); height: 54%; }
+  .s3 .bars i:nth-child(3) { background: var(--red); height: 82%; }
+  .s3 .bars i:nth-child(4) { background: var(--terra); height: 46%; }
+  .s3 .bars i:nth-child(5) { background: var(--olive); height: 66%; }
+  .s3 .bars i:nth-child(6) { background: var(--red); height: 38%; }
+  .scene.s3.active .bars i { animation: grow 1.3s cubic-bezier(.16,1,.3,1) both; transform-origin: bottom; }
+  .scene.s3.active .bars i:nth-child(2) { animation-delay: .12s; } .scene.s3.active .bars i:nth-child(3) { animation-delay: .24s; } .scene.s3.active .bars i:nth-child(4) { animation-delay: .36s; } .scene.s3.active .bars i:nth-child(5) { animation-delay: .48s; } .scene.s3.active .bars i:nth-child(6) { animation-delay: .6s; }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .s3 .eyebrow { position: relative; z-index: 1; font-family: var(--mono); font-size: 2.6cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #f0a48e; margin: 0 0 3.4cqw; }
+  .s3 h2 { position: relative; z-index: 1; font-family: var(--disp); font-weight: 800; font-size: 16cqw; line-height: .86; text-transform: uppercase; letter-spacing: .01em; margin: 0 0 4cqw; }
+  .s3 h2 em { font-style: normal; color: #f0a48e; }
+  .s3 .attr { position: relative; z-index: 1; font-family: var(--mono); font-size: 2.4cqw; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.75); margin: 0; line-height: 1.6; }
+  .s3 .attr b { display: block; font-family: var(--disp); font-size: 3.8cqw; font-weight: 700; color: #fff; letter-spacing: .04em; }
+  .s3 .brandfoot { color: rgba(255,255,255,.8); }
+
+  .s4 { background: var(--bg); padding-top: 13cqw; }
+  .s4 .eyebrow { font-family: var(--mono); font-size: 2.6cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red-dk); margin: 0 0 3cqw; }
+  .s4 h2 { font-family: var(--disp); font-weight: 800; font-size: 12.6cqw; line-height: .9; text-transform: uppercase; letter-spacing: .012em; margin: 0 0 3.4cqw; }
+  .s4 .sub { font-family: var(--serif); font-size: 4.1cqw; line-height: 1.4; color: var(--ink-soft); margin: 0 0 6.5cqw; max-width: 82cqw; }
+  .s4 .job { display: flex; flex-direction: column; gap: 3.6cqw; margin-bottom: 4.4cqw; }
+  .s4 .row { display: flex; flex-direction: column; gap: 1.6cqw; }
+  .s4 .row .lab { display: flex; justify-content: space-between; font-size: 2.9cqw; font-weight: 600; color: var(--ink); }
+  .s4 .row .lab span { font-family: var(--mono); font-size: 2.5cqw; color: var(--muted); }
+  .s4 .track { height: 6.4cqw; background: #f0e7db; border-radius: 1.2cqw; overflow: hidden; }
+  .s4 .fill { height: 100%; border-radius: 1.2cqw; width: 0; }
+  .scene.s4.active .fill.paid { animation: fill1 1.4s .3s cubic-bezier(.16,1,.3,1) forwards; }
+  .scene.s4.active .fill.unpaid { animation: fill2 1.5s 1.2s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes fill1 { to { width: 46%; } }
+  @keyframes fill2 { to { width: 58%; } }
+  .fill.paid { background: var(--olive); }
+  .fill.unpaid { background: var(--red); }
+  .s4 .attr { font-family: var(--mono); font-size: 2.3cqw; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); line-height: 1.6; margin: 0; }
+  .s4 .attr b { display: block; font-family: var(--disp); font-size: 3.6cqw; font-weight: 700; letter-spacing: .04em; color: var(--ink); }
+  .s4 .note { margin-top: 1.2cqw; font-size: 2.2cqw; color: var(--muted); }
+  .s4 .brandfoot { color: var(--muted); }
+
+  .s5 { background: var(--red); color: #fffdf9; padding-top: 15cqw; }
+  .s5 .eyebrow { font-family: var(--mono); font-size: 2.7cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #ffd9cc; margin: 0 0 3.2cqw; }
+  .s5 h2 { font-family: var(--disp); font-weight: 800; font-size: 15cqw; line-height: .86; text-transform: uppercase; letter-spacing: .012em; margin: 0 0 5cqw; }
+  .s5 .card { background: var(--bg); color: var(--ink); border-radius: 2.8cqw; padding: 5.4cqw 5.6cqw; display: flex; flex-direction: column; gap: 1.8cqw; }
+  .s5 .card strong { font-family: var(--disp); font-weight: 800; font-size: 5.1cqw; line-height: .98; text-transform: uppercase; letter-spacing: .02em; }
+  .s5 .card span { font-family: var(--mono); font-size: 2.8cqw; color: var(--red-dk); font-weight: 700; }
+  .s5 .card em { font-style: normal; font-family: var(--serif); font-size: 3.5cqw; line-height: 1.4; color: var(--ink-soft); }
+  .s5 .works { margin-top: 5.4cqw; display: flex; flex-direction: column; gap: 2.6cqw; }
+  .s5 .works div { border-top: .32cqw solid rgba(255,255,255,.32); padding-top: 2.4cqw; font-size: 3.1cqw; line-height: 1.4; color: #fff3ec; }
+  .s5 .works b { font-weight: 700; color: #fff; }
+  .s5 .works em { font-style: normal; font-family: var(--mono); font-size: 2.3cqw; color: #ffd9cc; display: block; margin-top: .7cqw; letter-spacing: .03em; }
+  .s5 .brandfoot { color: rgba(255,255,255,.82); }
+
+  .pill { position: absolute; top: 4.2cqw; left: 50%; transform: translateX(-50%); width: 86cqw; background: var(--bg); border: .55cqw solid var(--coffee); border-radius: 4cqw; padding: 2.6cqw 3.4cqw 2.8cqw; text-align: center; z-index: 5; opacity: 0; transition: opacity .2s; box-shadow: 0 .8cqw 0 rgba(43,29,24,.18); }
+  .pill.show { opacity: 1; }
+  .pill .pt { font-family: var(--sans); font-weight: 800; font-size: 4.07cqw; line-height: 1.17; color: var(--ink); }
+  .pill .pt em { font-style: normal; color: var(--red); }
+  .pill .en { font-family: var(--sans); font-weight: 600; font-size: 2.22cqw; line-height: 1.25; color: var(--muted); margin-top: .8cqw; }
+
+  .hud { position: absolute; left: 8cqw; right: 8cqw; top: 9.8cqw; display: flex; align-items: center; gap: 2.4cqw; z-index: 6; font-family: var(--mono); font-size: 2.15cqw; color: rgba(255,255,255,.85); mix-blend-mode: difference; }
+  .hud .prog { flex: 1; height: .55cqw; background: rgba(255,255,255,.3); border-radius: 99px; overflow: hidden; }
+  .hud .prog i { display: block; height: 100%; width: 0%; background: #fff; }
+
+  .controls { display: flex; align-items: center; gap: 10px; color: #fffdf9; font-family: var(--sans); font-size: 14px; flex-wrap: wrap; justify-content: center; }
+  .controls button { font: inherit; font-weight: 600; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fffdf9; padding: 9px 14px; border-radius: 8px; cursor: pointer; }
+  .controls button:hover { background: rgba(255,255,255,.12); }
+  .controls button.primary { background: var(--red); border-color: var(--red); }
+  .controls label { display: inline-flex; align-items: center; gap: 6px; opacity: .88; cursor: pointer; }
+  .controls .meta { font-family: var(--mono); font-size: 11px; opacity: .65; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+  <div class="frame" id="frame">
+    <div class="hud"><span>MarxistAI</span><div class="prog"><i id="prog"></i></div><span id="clock">00:00</span></div>
+
+    <div class="pill" id="pill">
+      <div class="pt" id="capPt"></div>
+      <div class="en" id="capEn"></div>
+    </div>
+
+    <section class="scene s1" data-scene="1">
+      <p class="kick">Marx &amp; Engels · 1848</p>
+      <h1>O Manifesto<br>em <em>30 segundos</em></h1>
+      <div class="line"></div>
+      <p>Uma leitura em cinco cenas, com trechos verificados do acervo.</p>
+      <div class="who">Manifesto do Partido Comunista</div>
+      <div class="brandfoot"><span>MarxistAI</span><span>marxistai.vercel.app</span></div>
+    </section>
+
+    <section class="scene s2" data-scene="2">
+      <div class="bigmark">“</div>
+      <h2>Um <em>espectro</em> ronda a Europa.</h2>
+      <p class="attr"><b>Manifesto do Partido Comunista · 1848</b>Marx &amp; Engels · obra #905</p>
+      <div class="brandfoot"><span>MarxistAI</span><span>01 / 04</span></div>
+    </section>
+
+    <section class="scene s3" data-scene="3">
+      <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="eyebrow">A ideia central</p>
+      <h2>Luta de <em>classes</em></h2>
+      <p class="attr"><b>Manifesto do Partido Comunista · 1848</b>“A história de toda a sociedade até aqui é a história de lutas de classes.” · obra #905</p>
+      <div class="brandfoot"><span>MarxistAI</span><span>02 / 04</span></div>
+    </section>
+
+    <section class="scene s4" data-scene="4">
+      <p class="eyebrow">O que você vende quando trabalha?</p>
+      <h2>A jornada de trabalho</h2>
+      <p class="sub">Uma parte do dia repõe o salário. A outra não é paga — e forma a mais-valia.</p>
+      <div class="job">
+        <div class="row">
+          <div class="lab">Trabalho pago <span>repõe o salário</span></div>
+          <div class="track"><div class="fill paid"></div></div>
+        </div>
+        <div class="row">
+          <div class="lab">Trabalho não pago <span>mais-valia</span></div>
+          <div class="track"><div class="fill unpaid"></div></div>
+        </div>
+      </div>
+      <p class="attr"><b>Karl Marx · Salário, Preço e Lucro, 1865 · obra #1008</b>Trabalho Assalariado e Capital, 1849 · obra #5</p>
+      <p class="note">Esquema ilustrativo, sem proporção fixa.</p>
+      <div class="brandfoot"><span>MarxistAI</span><span>03 / 04</span></div>
+    </section>
+
+    <section class="scene s5" data-scene="5">
+      <p class="eyebrow">Continue lendo</p>
+      <h2>O texto completo está no arquivo.</h2>
+      <div class="card">
+        <strong>Leia o Manifesto Comunista</strong>
+        <span>marxistai.vercel.app/pt/obra/905</span>
+        <em>Texto integral, busca por conceito e outras obras de Marx, Engels e Lenin em português e inglês.</em>
+      </div>
+      <div class="works">
+        <div><b>O Capital, Livro I — cap. 1</b> · 1867<em>obra #1069</em></div>
+        <div><b>Trabalho Assalariado e Capital</b> · 1849<em>obra #5</em></div>
+        <div><b>Salário, Preço e Lucro</b> · 1865<em>obra #1008</em></div>
+      </div>
+      <div class="brandfoot"><span>Fonte: Marxists Internet Archive</span><span>04 / 04</span></div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <button type="button" class="primary" id="play">Reproduzir</button>
+    <button type="button" id="restart">Recomeçar</button>
+    <label><input type="checkbox" id="narrate"> Narrar (voz do navegador)</label>
+    <span class="meta">HTML5 · Canvas/CSS · 1080×1920 · 30 s</span>
+  </div>
+
+<script>
+(function () {
+  const DURATION = 30000;
+  const sceneFor = (t) => (t < 4500 ? 1 : t < 10000 ? 2 : t < 15600 ? 3 : t < 22000 ? 4 : 5);
+  const beats = [
+    { from: 4500, to: 10000, pt: 'Um <em>espectro</em> ronda a Europa.', en: 'A spectre is haunting Europe.' },
+    { from: 10000, to: 12800, pt: 'A história de toda a sociedade', en: 'The history of all society' },
+    { from: 12800, to: 15600, pt: 'é a história de <em>lutas de classes</em>.', en: 'is the history of class struggles.' },
+    { from: 15600, to: 22000, pt: 'O que você vende quando trabalha?', en: 'What do you sell when you work?' },
+  ];
+  const scenes = [...document.querySelectorAll('.scene')];
+  const pill = document.getElementById('pill');
+  const capPt = document.getElementById('capPt');
+  const capEn = document.getElementById('capEn');
+  const prog = document.getElementById('prog');
+  const clock = document.getElementById('clock');
+  const playBtn = document.getElementById('play');
+  const restartBtn = document.getElementById('restart');
+  const narrate = document.getElementById('narrate');
+  const params = new URLSearchParams(location.search);
+  if (params.get('poster') === '1') {
+    document.body.classList.add('poster-mode');
+    scenes.forEach((s) => s.classList.toggle('active', s.dataset.scene === (params.get('scene') || '1')));
+    return;
+  }
+
+  let start = performance.now();
+  let elapsed = 0;
+  let playing = true;
+  let currentScene = 0;
+  let lastBeat = -1;
+  let raf = 0;
+
+  function setScene(n) {
+    if (n === currentScene) return;
+    currentScene = n;
+    scenes.forEach((s) => s.classList.toggle('active', s.dataset.scene === String(n)));
+    // retrigger CSS animations inside the newly active scene
+    const active = scenes[n - 1];
+    active.querySelectorAll('.fill, .bars i').forEach((el) => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+  }
+
+  function setBeat(t) {
+    const idx = beats.findIndex((b) => t >= b.from && t < b.to);
+    if (idx === lastBeat) return;
+    lastBeat = idx;
+    if (idx === -1) { pill.classList.remove('show'); return; }
+    const b = beats[idx];
+    capPt.innerHTML = b.pt;
+    capEn.textContent = b.en;
+    pill.classList.add('show');
+    if (narrate.checked && playing && 'speechSynthesis' in window) {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(b.pt.replace(/<[^>]+>/g, ''));
+      u.lang = 'pt-BR'; u.rate = 1.06;
+      speechSynthesis.speak(u);
+    }
+  }
+
+  function fmt(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return '00:' + String(s).padStart(2, '0'); }
+
+  function frame(now) {
+    if (playing) elapsed = now - start;
+    if (elapsed >= DURATION) { elapsed = DURATION; playing = false; playBtn.textContent = 'Reproduzir'; speechSynthesis && speechSynthesis.cancel(); }
+    const t = elapsed;
+    setScene(sceneFor(t));
+    setBeat(t);
+    prog.style.width = Math.min(100, (t / DURATION) * 100) + '%';
+    clock.textContent = fmt(t);
+    if (playing) raf = requestAnimationFrame(frame);
+  }
+
+  function play() {
+    if (elapsed >= DURATION) elapsed = 0;
+    playing = true; start = performance.now() - elapsed;
+    playBtn.textContent = 'Pausar';
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(frame);
+  }
+  function pause() {
+    playing = false; playBtn.textContent = 'Reproduzir';
+    speechSynthesis && speechSynthesis.cancel();
+    cancelAnimationFrame(raf);
+  }
+  playBtn.addEventListener('click', () => (playing ? pause() : play()));
+  restartBtn.addEventListener('click', () => {
+    pause(); elapsed = 0; currentScene = 0; lastBeat = -1; pill.classList.remove('show');
+    scenes.forEach((s) => s.classList.remove('active'));
+    play();
+  });
+  narrate.addEventListener('change', () => { speechSynthesis && speechSynthesis.cancel(); lastBeat = -1; });
+  // Start playing on load (muted captions; narration is opt-in).
+  play();
+})();
+</script>
+</body>
+</html>

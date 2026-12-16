@@ -59,6 +59,8 @@ workflows below (SQL, the site, or the archive's own pages).
 | `W5` | **Bilingual site design (PT/EN)** — pages, tokens, concise copy | `references/design.md` |
 | `W6` | **Animated explainer videos** — 9:16 and 16:9, PT/EN captions | `references/videos.md` |
 | `W7` | **References & publishing** — collectives/organizations texts, sync, deploy | `references/referencias.md` |
+| `W8` | **Interactive teaching** — explain from zero, Socratic mode, study plan & quizzes (in the user's AI, not on the site) | `references/ensino.md` |
+| `W9` | **Printable & shareable materials** — folded A5 pamphlet, A3/A4 poster, 4:5 carousel, one-page study sheet, vertical explainer (generated in the user's AI) | `references/materiais.md` |
 
 ## Universal rules
 
@@ -80,11 +82,13 @@ workflows below (SQL, the site, or the archive's own pages).
 
 ## Files in this skill
 
-- `../INSTALL_PROMPT.md` — copy-paste prompt for any AI to install/load this skill from GitHub (private repo) with the public site mirror as fallback.
+- `../INSTALL_PROMPT.md` — copy-paste prompt for any AI to install/load this skill from GitHub (public repo) with the site mirror as fallback.
 - `references/corpus.md` — schema, collections, authors, search SQL (SQLite + Postgres), routes.
 - `references/citacao.md` — citation formats and verification rules.
 - `references/figuras.md` — the 5 figures, data queries, encodings, captions, palette.
 - `references/design.md` — tokens, typography, components, bilingual copy, accessibility.
 - `references/videos.md` — animated explainers (9:16 & 16:9), captions, narration, QA.
 - `references/referencias.md` — ingest English reference texts from collectives/organizations.
-- `references/workflows.md` — step-by-step checklists for W1–W7.
+- `references/ensino.md` — W8 interactive teaching playbooks (modes, rhythm, rules).
+- `references/materiais.md` — W9 pamphlets, posters, carousels, study sheets and vertical explainer specs.
+- `references/workflows.md` — step-by-step checklists for W1–W9.

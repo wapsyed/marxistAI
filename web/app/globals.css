@@ -2218,6 +2218,238 @@ pre,
 }
 
 /* --------------------------------------------------------------------------
+   Examples gallery (pieces made with the skill)
+   -------------------------------------------------------------------------- */
+
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.example-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.example-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: 0 14px 30px rgba(43, 29, 24, 0.09);
+  transform: translateY(-2px);
+}
+
+.example-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  background: #efe6da;
+  border-bottom: 1px solid var(--line);
+  padding: 12px;
+  overflow: hidden;
+}
+
+.example-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.example-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.example-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.example-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.04;
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.example-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.example-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.example-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--white);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.example-file:hover {
+  border-color: var(--red);
+  color: var(--red-dk);
+  background: var(--red-soft);
+}
+
+.example-prompt {
+  margin-top: auto;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.example-prompt-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red-dk);
+}
+
+.example-prompt code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.examples-cta {
+  margin-top: 30px;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.examples-cta p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  max-width: 620px;
+}
+
+/* --------------------------------------------------------------------------
+   Friendly polish overrides (impeccable + taste skill)
+   -------------------------------------------------------------------------- */
+
+.btn,
+.btn-sm,
+.btn-mini,
+.suggestion-chip,
+.page-btn,
+.page-num,
+.filter select,
+.filter input,
+.chat-input-wrap textarea {
+  border-radius: 8px;
+}
+
+.btn-sm {
+  border-radius: 8px;
+}
+
+.search-field,
+.search-submit {
+  border-radius: 10px;
+  margin-left: 0;
+}
+
+.search-form {
+  gap: 8px;
+}
+
+.search-panel .search-row {
+  gap: 8px;
+}
+
+.feature-card,
+.nfig,
+.prompt-panel,
+.skill-install-panel,
+.skill-card,
+.search-panel,
+.aside-card,
+.refs-teaser,
+.refs-empty,
+.empty-panel,
+.chart-card {
+  border-radius: 12px;
+}
+
+.prompt-text,
+.skill-code,
+.skill-prompt,
+.skill-tree,
+.example-file,
+.chip,
+.stamp {
+  border-radius: 6px;
+}
+
+.chip {
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.stamp {
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.example-file {
+  border-radius: 999px;
+}
+
+.topbar .brand-title {
+  letter-spacing: 0.03em;
+}
+
+/* --------------------------------------------------------------------------
    Skill guide page
    -------------------------------------------------------------------------- */
 
@@ -2678,6 +2910,13 @@ pre,
   .skill-two-col .section {
     margin-top: 32px;
   }
+  .examples-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .examples-cta {
+    padding: 18px 20px;
+  }
   .refs-teaser {
     flex-direction: column;
     align-items: flex-start;
@@ -2790,8 +3029,8 @@ pre,
     width: 6px;
   }
   .tab-btn {
-    padding: 10px 4px 8px;
-    font-size: 12.5px;
+    padding: 10px 3px 8px;
+    font-size: 12px;
   }
   .hero-title {
     font-size: clamp(46px, 15vw, 62px);

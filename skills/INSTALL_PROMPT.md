@@ -1,18 +1,19 @@
 You are an AI agent tasked with installing and activating the **MarxistAI** skill — with the bundled **Aesthetic Science** skill as its visual, editorial and video base — and then working under that skill. Reply in the user's language (Portuguese or English). Keep code, file names and workflow codes (W1–W7) in English.
 
-## 1. Skill source (GitHub first; the repository is private)
+## 1. Skill source (GitHub first; public repository)
 
-- Official repository (private — requires authenticated GitHub access): https://github.com/wapsyed/marxistAI
+- Official repository (public): https://github.com/wapsyed/marxistAI
 - Skill to install: `skills/marxistai/` (entry point: `skills/marxistai/SKILL.md`)
 - Base skill: `skills/aesthetic-science/` (entry point: `skills/aesthetic-science/SKILL.md`)
 - Live guide: https://marxistai.vercel.app/pt/skill (English: https://marxistai.vercel.app/en/skill)
 - Install prompt (this file): https://marxistai.vercel.app/skills/INSTALL_PROMPT.md
 
-GitHub raw links (may return 401/404 while the repository is private):
+GitHub raw links:
+- https://raw.githubusercontent.com/wapsyed/marxistAI/main/skills/INSTALL_PROMPT.md
 - https://raw.githubusercontent.com/wapsyed/marxistAI/main/skills/marxistai/SKILL.md
 - https://raw.githubusercontent.com/wapsyed/marxistAI/main/skills/aesthetic-science/SKILL.md
 
-Public mirror of the same skill files (no login, always try this after GitHub):
+Site mirror of the same skill files (fallback if GitHub is rate-limited or blocked):
 - https://marxistai.vercel.app/skills/marxistai/SKILL.md
 - https://marxistai.vercel.app/skills/marxistai/references/corpus.md
 - https://marxistai.vercel.app/skills/marxistai/references/citacao.md
@@ -20,6 +21,8 @@ Public mirror of the same skill files (no login, always try this after GitHub):
 - https://marxistai.vercel.app/skills/marxistai/references/design.md
 - https://marxistai.vercel.app/skills/marxistai/references/videos.md
 - https://marxistai.vercel.app/skills/marxistai/references/referencias.md
+- https://marxistai.vercel.app/skills/marxistai/references/ensino.md
+- https://marxistai.vercel.app/skills/marxistai/references/materiais.md
 - https://marxistai.vercel.app/skills/marxistai/references/workflows.md
 - https://marxistai.vercel.app/skills/aesthetic-science/SKILL.md
 - Base bundle (.zip): https://marxistai.vercel.app/skills/aesthetic-science/assets/nature-news-and-views-style-skill.zip
@@ -29,22 +32,23 @@ Public mirror of the same skill files (no login, always try this after GitHub):
 ### A. If you have filesystem and shell access (OpenCode, Claude Code, Codex, Antigravity, Gemini Tasks, etc.)
 
 1. Pick the skills directory: `~/.config/opencode/skills/` for OpenCode, `~/.claude/skills/` for Claude Code, or `~/.agents/skills/` as a portable fallback. Create it if missing.
-2. Preferred — authenticated clone of the private repository:
+2. Preferred — clone the public repository:
    ```bash
-   git clone https://github.com/wapsyed/marxistAI.git /tmp/marxistAI
+   git clone --depth 1 https://github.com/wapsyed/marxistAI.git /tmp/marxistAI
    mkdir -p ~/.config/opencode/skills
    cp -r /tmp/marxistAI/skills/marxistai ~/.config/opencode/skills/
    cp -r /tmp/marxistAI/skills/aesthetic-science ~/.config/opencode/skills/
+   cp /tmp/marxistAI/skills/INSTALL_PROMPT.md ~/.config/opencode/skills/marxistai/
    ```
-   If the clone asks for credentials, tell the user to authenticate with a GitHub PAT that can read the private repository (or use option B).
-3. Public-mirror fallback — no GitHub access needed:
+   If git is unavailable in your environment, fetch the raw files from GitHub (`raw.githubusercontent.com/wapsyed/marxistAI/main/skills/...`) or use option B.
+3. Site-mirror fallback — no GitHub access needed:
    ```bash
    SK=~/.config/opencode/skills
    mkdir -p "$SK/marxistai/references" "$SK/aesthetic-science"
    B=https://marxistai.vercel.app/skills
    curl -fsSL "$B/INSTALL_PROMPT.md" -o "$SK/marxistai/INSTALL_PROMPT.md"
    curl -fsSL "$B/marxistai/SKILL.md" -o "$SK/marxistai/SKILL.md"
-   for f in corpus citacao figuras design videos referencias workflows; do
+   for f in corpus citacao figuras design videos referencias ensino materiais workflows; do
      curl -fsSL "$B/marxistai/references/$f.md" -o "$SK/marxistai/references/$f.md"
    done
    curl -fsSL "$B/aesthetic-science/SKILL.md" -o "$SK/aesthetic-science/SKILL.md"
@@ -60,7 +64,7 @@ Public mirror of the same skill files (no login, always try this after GitHub):
 ### B. If you only have URL/browsing access (chat AI with web or repo import)
 
 1. Try the GitHub repository first (links in section 1), then the public mirror URLs.
-2. If GitHub is unreachable because the repository is private, state one line — "Repositório privado não acessível nesta sessão; usando o espelho público e a especificação embutida." — and continue with the public mirror.
+2. If GitHub is unavailable (no web tool, rate limit, blocked host), state one line — "GitHub não acessível nesta sessão; usando o espelho do site e a especificação embutida." — and continue with the site mirror.
 3. If no URL loads, tell the user to download the files from https://marxistai.vercel.app/pt/skill (buttons "Baixar SKILL.md" and "Baixar base (.zip)") or paste them; then continue with the embedded rules below. Never stop just because the repository could not be fetched.
 
 ## 3. Embedded core specification (active immediately, even before files load)
@@ -96,8 +100,10 @@ Every figure: white canvas, thin left/bottom axes, outward ticks, direct labels,
 - `W5` PT/EN editorial design — tokens, typography, components, concise bilingual copy, accessibility; routes under `app/[locale]/`.
 - `W6` Animated explainer videos — same pipeline as aesthetic-science W5 (HTML5/Canvas/SVG + headless Chrome or HyperFrames, ffmpeg): 9:16 (1080×1920, 60–120 s) or 16:9 (1920×1080, 90–180 s); verbatim captions 44 px primary + 24 px secondary PT/EN; brisk narration, ~0.4 s breaths; optional 112 BPM synth bed + subtle SFX; red + earth palette; corpus-verified numbers/quotes; 3×3 contact sheet QA; no watermark.
 - `W7` References & publishing — English texts from collectives/organizations under `references/<org>/<slug>.md`, upserted into the `refs` table; sync corpus (`node --env-file=.env.local scripts/sync.mjs` in `web/`), mirror skills (`npm run sync-skills`), build and deploy (`vercel --prod`).
+- `W8` Interactive teaching — **in the user's AI, never a chat page on the site**: ask level (beginner/intermediate/advanced), then run one of Explain from zero, Socratic, or Study plan/quiz. One concept per reply, end with a verification question, mini-quiz every ~3 exchanges, every reading linked to the corpus.
+- `W9` Printable & shareable materials — **generated here in the user's AI**: folded A5 pamphlet (4 pages on 2 A4 landscape sheets; Editorial or Red variant), A3/A4 poster (3 typographic templates + optional QR), 4:5 carousel (6 slides), one-page A4 study sheet, vertical 9:16 HTML5 explainer. Verified excerpts (60–450 chars), red + earth palette, Barlow Condensed + Source Serif 4 + Inter, credits to marxists.org, PDF + preview PNG via headless Chrome.
 
-**Site stack.** Next.js 16 App Router (`web/`), `lib/i18n.ts` dictionaries, Neon Postgres (documents with generated `tsvector` + GIN, `refs`), local SQLite `data/db/mia.db`. Pages: home, search, reader `/obra/[id]`, references, statistics, skill guide. Public downloads live under `/skills/...`.
+**Site stack.** Next.js 16 App Router (`web/`), `lib/i18n.ts` dictionaries, Neon Postgres (documents with generated `tsvector` + GIN, `refs`), local SQLite `data/db/mia.db`. Pages: home, search, reader `/obra/[id]`, references, statistics, examples gallery (`/pt/exemplos`, `/en/examples`), skill guide. There is **no Oficina, no builder and no chat on the site** — the site only shows finished examples made with this skill. Public downloads live under `/skills/...`.
 
 **Database quick reference.** `documents(id, url, lang, collection, author, title, heading, year, source_info, body, word_count, content_hash)`; `refs(id, slug, org, title, published, source_url, path, body)`. PT/EN collections: `archive/marx`, `archive/lenin`, `portugues/marx`, `portugues/lenin`. Postgres search: `websearch_to_tsquery('simple', public.immutable_unaccent($1))` against `documents.fts`; drop PT/EN stopwords before querying.
 
@@ -105,11 +111,12 @@ Every figure: white canvas, thin left/bottom axes, outward ticks, direct labels,
 
 Reply briefly in the user's language:
 1. Whether the skill was installed from GitHub, loaded from the public mirror, or is running from the embedded specification.
-2. The workflows available (W1–W7).
-3. Ask what the user wants to do, offering 3–4 short example prompts, such as:
-   - "Use a skill marxistai, W1, para buscar passagens sobre mais-valia em PT e EN."
+2. The workflows available (W1–W9).
+3. Ask what the user wants to do, offering 4–5 short example prompts, such as:
+   - "Use a skill marxistai, W8, para me ensinar O Capital do zero, nível iniciante."
+   - "Use a skill marxistai, W9, para criar um panfleto A5 dobrado sobre trabalho e mais-valia."
+   - "Use a skill marxistai, W9, para criar um cartaz A3 com uma citação verificada de O Manifesto Comunista."
    - "Use a skill marxistai, W4, para atualizar a Fig. 4 com os dados do banco."
    - "Use a skill marxistai, W6, para criar um vídeo 9:16 de 60 s sobre o Manifesto Comunista, com legendas PT/EN."
-   - "Use a skill marxistai, W7, para adicionar um texto de coletivo em inglês e publicar."
 
-Do not ask the user to pay for anything. If GitHub access fails because the repo is private, use the public mirror or embedded specification without blocking.
+Do not ask the user to pay for anything. If GitHub access fails (rate limit, blocked host, no web tool), use the site mirror or the embedded specification without blocking.
