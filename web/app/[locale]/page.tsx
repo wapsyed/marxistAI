@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SearchForm from '@/components/SearchForm';
-import { HomeFigure } from '@/components/NatureFigures';
+import { HomeSocialPreview } from '@/components/SocialFigures';
 import { IconArrow } from '@/components/Icons';
 import { getAuthorTotals, getCorpusStats, getFeaturedWorks } from '@/lib/queries';
 import { getDict, localeHref, resolveLocale } from '@/lib/i18n';
@@ -102,7 +102,7 @@ export default async function HomePage({ params }: Props) {
               {dict.home.figLink} <IconArrow />
             </Link>
           </div>
-          <HomeFigure stats={stats} locale={locale} dict={dict} />
+          <HomeSocialPreview locale={locale} />
         </section>
 
         <section className="section">

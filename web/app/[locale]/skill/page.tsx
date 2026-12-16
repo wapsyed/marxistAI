@@ -3,6 +3,15 @@ import { getDict, resolveLocale } from '@/lib/i18n';
 import { INSTALL_PROMPT } from '@/lib/install-prompt';
 import PromptCard from '@/components/PromptCard';
 import { IconExternal } from '@/components/Icons';
+import {
+  AuthorsFigure,
+  BubbleFigure,
+  DecadesFigure,
+  HistogramFigure,
+  LanguageTimelineFigure,
+} from '@/components/NatureFigures';
+import { getCorpusStats, getDecadeLang } from '@/lib/queries';
+import { getBubbleStats, getHistogramData } from '@/lib/charts-data';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,7 +37,14 @@ const MARXIST_REFS = [
 
 export default async function SkillPage({ params }: Props) {
   const locale = resolveLocale((await params).locale);
-  const t = getDict(locale).skill;
+  const dict = getDict(locale);
+  const t = dict.skill;
+  const [stats, decadeLang, histogram, bubbles] = await Promise.all([
+    getCorpusStats(),
+    getDecadeLang(),
+    getHistogramData(),
+    getBubbleStats(),
+  ]);
 
   return (
     <div className="wrap page-wrap">
@@ -153,6 +169,21 @@ export default async function SkillPage({ params }: Props) {
         </section>
       </div>
 
+      <section className="section acervo-section">
+        <details className="acervo-details">
+          <summary>
+            <span className="section-title section-title-sm">{t.acervoTitle}</span>
+            <span className="acervo-hint">{t.acervoIntro}</span>
+          </summary>
+          <div className="figures acervo-figures">
+            <DecadesFigure stats={stats} locale={locale} dict={dict} />
+            <AuthorsFigure stats={stats} locale={locale} dict={dict} />
+            <LanguageTimelineFigure stats={stats} data={decadeLang} locale={locale} dict={dict} />
+            <BubbleFigure data={bubbles} locale={locale} dict={dict} />
+            <HistogramFigure data={histogram} locale={locale} dict={dict} />
+          </div>
+        </details>
+      </section>
     </div>
   );
 }

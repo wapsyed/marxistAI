@@ -113,8 +113,8 @@ const pt = {
     featuredLink: 'Buscar em tudo',
     authorsTitle: 'Autores',
     authorLink: 'Ver obras',
-    figTitle: 'O corpus em resumo',
-    figLink: 'Todas as figuras',
+    figTitle: 'O mundo em números',
+    figLink: 'Ver estatísticas',
     skillTitle: 'Use a skill.',
     skillAccent: 'Pesquisa, figuras, vídeos.',
     skillText: 'Instale a skill no seu agente e trabalhe com o corpus, as figuras e o site.',
@@ -211,6 +211,88 @@ const pt = {
     tableHeaders: ['#', 'Obra', 'Autor', 'Idioma', 'Ano', 'Palavras'],
     tableLink: 'Ir para a busca',
     note: 'Dados sincronizados do SQLite local para o Neon Postgres.',
+    social: {
+      title: 'O mundo em números',
+      lede: 'Renda, saúde, educação, indústria, desigualdade e poder dos trabalhadores — dados internacionais para pensar o socialismo além do rótulo.',
+      titleAttr: 'Estatísticas',
+      kpi: {
+        life: 'Expectativa de vida · mundo',
+        income: 'Renda per capita · mundo',
+        schooling: 'Escolaridade média · mundo',
+        health: 'Gasto em saúde per capita · mundo',
+        year: 'ano',
+      },
+      kpiNote: 'Médias mundiais ponderadas pela população dos países com dado disponível.',
+      play: 'Reproduzir',
+      pause: 'Pausar',
+      year: 'Ano',
+      population: 'População',
+      country: 'País',
+      highlightsLabel: 'Países em destaque',
+      regions: { africa: 'África', americas: 'Américas', asia: 'Ásia', europe: 'Europa', oceania: 'Oceania' },
+      noData: 'sem dado',
+      fig1: {
+        title: 'Renda e esperança de vida',
+        caption:
+          'Renda per capita (PPP, escala log) × esperança de vida, 1990–2022. Cada bolha é um país; o tamanho é a população. Cuba, China e Vietnã ficam acima do esperado para a renda.',
+        source: 'Fonte: Maddison Project Database 2023, ONU WPP e Banco Mundial via Our World in Data.',
+      },
+      fig2: {
+        title: 'IDH e renda per capita',
+        caption:
+          'Índice de Desenvolvimento Humano (0–1) × renda per capita (PPP, log), 1990–2022. Cuba, China e Vietnã alcançam IDH médio ou alto com renda menor.',
+        source: 'Fonte: PNUD, Maddison Project e ONU via Our World in Data.',
+      },
+      fig3: {
+        title: 'Educação: anos de escolaridade',
+        caption:
+          'Anos médios de estudo da população adulta, 1970–2020. Cuba, Coreia do Sul e Rússia lideram entre os países em destaque; Brasil, China e Vietnã avançam rápido.',
+        source: 'Fonte: Barro-Lee / PNUD via Our World in Data.',
+      },
+      fig4: {
+        title: 'Saúde: gasto e esperança de vida',
+        caption:
+          'Gasto em saúde per capita (PPP, log) × esperança de vida, 2000–2023. Cuba, Vietnã e China combinam expectativa alta com gasto muito menor que o dos EUA.',
+        source: 'Fonte: OMS GHED e ONU WPP via Our World in Data.',
+      },
+      fig5: {
+        title: 'Industrialização: emprego por setor',
+        caption:
+          'Agricultura, indústria e serviços no emprego total, 1991–2023. Coreia do Sul, China e Vietnã mudaram de setor rapidamente; o Brasil reduziu a indústria antes de ficar rico.',
+        source: 'Fonte: ILOSTAT via Gapminder Systema Globalis.',
+        labels: { agriculture: 'Agricultura', industry: 'Indústria', services: 'Serviços' },
+      },
+      fig6: {
+        title: 'Poder dos trabalhadores',
+        caption:
+          '(a) Densidade sindical × cobertura da negociação coletiva, último ano disponível (OCDE/AIAS ICTWSS). Acima da linha, a cobertura supera a sindicalização — negociação setorial ou estendida. (b) Parcela do trabalho no PIB (%), 2004–último ano (ILOSTAT).',
+        source: 'Fonte: OCDE/AIAS ICTWSS via DBnomics; ILOSTAT via Our World in Data.',
+        aTitle: 'Sindicalização × negociação coletiva',
+        bTitle: 'Parcela do trabalho no PIB (%)',
+        xTitle: 'Densidade sindical (%)',
+        yTitle: 'Cobertura da negociação (%)',
+        union: 'Sindicalização',
+        bargaining: 'Cobertura',
+        country: 'País',
+        tableTitle: 'Negociação coletiva e sindicalização',
+      },
+      fig7: {
+        title: 'Desigualdade de renda',
+        caption:
+          'Índice de Gini mais recente (0 = igualdade total; 100 = desigualdade máxima). O ano varia por país; Cuba não tem dado na série. Gini mede renda ou consumo conforme a pesquisa nacional — compare com cautela.',
+        source: 'Fonte: Banco Mundial / Gapminder Systema Globalis.',
+        noData: 'sem dado disponível',
+        year: 'Ano',
+      },
+      methodTitle: 'Fontes e método',
+      methodText:
+        'Indicadores internacionais de Gapminder, Our World in Data, PNUD, Banco Mundial, OMS, ILO e OCDE. Cada figura traz fonte e ano; esta página não usa dados bibliográficos do acervo. Dados atualizados em',
+      notes: [
+        'Correlação não é causalidade. “Socialismo” não é uma variável medida: os gráficos mostram políticas e resultados — educação pública, atenção primária, política industrial e direitos sindicais.',
+        'Cuba, China e Rússia têm lacunas e mudanças de série; alguns anos são estimativas. Compare trajetórias longas e países de contraste, não um único ponto.',
+        'Escolaridade, gasto em saúde, Gini e negociação coletiva têm cobertura e definições diferentes entre países.',
+      ],
+    },
     figures: {
       source: 'Fonte: Marxists Internet Archive',
       sample: (n: string) => `amostra de ${n} documentos`,
@@ -309,6 +391,8 @@ const pt = {
     helpText: 'Cite a skill e o workflow: “use a skill marxistai, workflow W4, para…”.',
     filesTitle: 'Estrutura',
     filesNote: 'Arquivos públicos em /skills/ para download.',
+    acervoTitle: 'Sobre o acervo',
+    acervoIntro: 'Como os documentos do corpus estão distribuídos — os gráficos bibliográficos que antes ficavam em Estatísticas.',
     tree:
       'skills/\n  aesthetic-science/   base visual, editorial e de vídeo\n  marxistai/           skill nova\n    SKILL.md\n    references/        corpus · citação · figuras · design\n                       vídeos · ensino · materiais · workflows',
   },
@@ -405,8 +489,8 @@ const en: Dict = {
     featuredLink: 'Search everything',
     authorsTitle: 'Authors',
     authorLink: 'Browse',
-    figTitle: 'The corpus at a glance',
-    figLink: 'All figures',
+    figTitle: 'The world in numbers',
+    figLink: 'View statistics',
     skillTitle: 'Use the skill.',
     skillAccent: 'Research, figures, video.',
     skillText: 'Install the skill in your agent and work with the corpus, figures and site.',
@@ -503,6 +587,88 @@ const en: Dict = {
     tableHeaders: ['#', 'Work', 'Author', 'Language', 'Year', 'Words'],
     tableLink: 'Go to search',
     note: 'Synced from the local SQLite into Neon Postgres.',
+    social: {
+      title: 'The world in numbers',
+      lede: 'Income, health, education, industry, inequality and workers’ power — international data to think about socialism beyond labels.',
+      titleAttr: 'Statistics',
+      kpi: {
+        life: 'Life expectancy · world',
+        income: 'Income per person · world',
+        schooling: 'Mean years of schooling · world',
+        health: 'Health spending per person · world',
+        year: 'year',
+      },
+      kpiNote: 'World averages weighted by population of countries with available data.',
+      play: 'Play',
+      pause: 'Pause',
+      year: 'Year',
+      population: 'Population',
+      country: 'Country',
+      highlightsLabel: 'Highlighted countries',
+      regions: { africa: 'Africa', americas: 'Americas', asia: 'Asia', europe: 'Europe', oceania: 'Oceania' },
+      noData: 'no data',
+      fig1: {
+        title: 'Income and life expectancy',
+        caption:
+          'Income per person (PPP, log scale) vs life expectancy, 1990–2022. Each bubble is a country; size is population. Cuba, China and Vietnam sit above what income alone would predict.',
+        source: 'Source: Maddison Project Database 2023, UN WPP and World Bank via Our World in Data.',
+      },
+      fig2: {
+        title: 'HDI and income per person',
+        caption:
+          'Human Development Index (0–1) vs income per person (PPP, log), 1990–2022. Cuba, China and Vietnam reach medium/high HDI at lower income.',
+        source: 'Source: UNDP, Maddison Project and UN via Our World in Data.',
+      },
+      fig3: {
+        title: 'Education: years of schooling',
+        caption:
+          'Average years of schooling among adults, 1970–2020. Cuba, South Korea and Russia lead among the highlighted countries; Brazil, China and Vietnam rose fast.',
+        source: 'Source: Barro-Lee / UNDP via Our World in Data.',
+      },
+      fig4: {
+        title: 'Health: spending and life expectancy',
+        caption:
+          'Health spending per person (PPP, log) vs life expectancy, 2000–2023. Cuba, Vietnam and China pair high life expectancy with far lower spending than the United States.',
+        source: 'Source: WHO GHED and UN WPP via Our World in Data.',
+      },
+      fig5: {
+        title: 'Industrialisation: employment by sector',
+        caption:
+          'Agriculture, industry and services as a share of employment, 1991–2023. South Korea, China and Vietnam shifted sectors fast; Brazil cut industry before getting rich.',
+        source: 'Source: ILOSTAT via Gapminder Systema Globalis.',
+        labels: { agriculture: 'Agriculture', industry: 'Industry', services: 'Services' },
+      },
+      fig6: {
+        title: 'Workers’ power',
+        caption:
+          '(a) Trade union density vs collective bargaining coverage, latest year available (OECD/AIAS ICTWSS). Above the line, coverage exceeds membership — sectoral or extended bargaining. (b) Labour share of GDP (%), 2004–latest (ILOSTAT).',
+        source: 'Source: OECD/AIAS ICTWSS via DBnomics; ILOSTAT via Our World in Data.',
+        aTitle: 'Union density × collective bargaining',
+        bTitle: 'Labour share of GDP (%)',
+        xTitle: 'Union density (%)',
+        yTitle: 'Bargaining coverage (%)',
+        union: 'Union density',
+        bargaining: 'Coverage',
+        country: 'Country',
+        tableTitle: 'Bargaining coverage and union density',
+      },
+      fig7: {
+        title: 'Income inequality',
+        caption:
+          'Latest Gini index (0 = full equality; 100 = maximum inequality). The year varies by country; Cuba has no data in the series. Gini measures income or consumption depending on the national survey — compare with care.',
+        source: 'Source: World Bank / Gapminder Systema Globalis.',
+        noData: 'no data available',
+        year: 'Year',
+      },
+      methodTitle: 'Sources and method',
+      methodText:
+        'International indicators from Gapminder, Our World in Data, UNDP, World Bank, WHO, ILO and OECD. Each figure names its source and year; this page does not use bibliographic corpus data. Data fetched on',
+      notes: [
+        'Correlation is not causation. “Socialism” is not a measured variable: the charts show policies and outcomes — public education, primary health care, industrial policy and labour rights.',
+        'Cuba, China and Russia have gaps and series breaks; some years are estimates. Compare long trajectories and contrasting countries, not a single point.',
+        'Schooling, health spending, Gini and collective bargaining differ in coverage and definitions across countries.',
+      ],
+    },
     figures: {
       source: 'Source: Marxists Internet Archive',
       sample: (n: string) => `sample of ${n} documents`,
@@ -601,6 +767,8 @@ const en: Dict = {
     helpText: 'Name the skill and workflow: “use the marxistai skill, workflow W4, to…”.',
     filesTitle: 'Structure',
     filesNote: 'Public files under /skills/ for download.',
+    acervoTitle: 'About the archive',
+    acervoIntro: 'How the corpus documents are distributed — the bibliographic charts that used to live on the Statistics page.',
     tree:
       'skills/\n  aesthetic-science/   visual, editorial and video base\n  marxistai/           new skill\n    SKILL.md\n    references/        corpus · citation · figures · design\n                       video · teaching · materials · workflows',
   },

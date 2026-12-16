@@ -8,6 +8,8 @@ __pycache__/
 
 # Collected corpus, cache, logs and database (kept local, never committed)
 data/
+# exception: indicator provenance notes for the social statistics page
+!web/data/
 
 # OS / editor noise
 .DS_Store

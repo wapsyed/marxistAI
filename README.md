@@ -106,13 +106,21 @@ vermelha + terrosa (vermelho, terracota, ocre, oliva, umber, areia). Tipografia:
 Barlow Condensed (títulos), Inter (texto), JetBrains Mono (dados) e Source
 Serif 4 (leitura).
 
-Páginas (em ambos os idiomas): home, busca full-text com filtros, leitor
-(`/obra/[id]`), referências, estatísticas com 5 figuras no estilo Nature,
-`/exemplos` + `/examples` (galeria de peças feitas com a skill: panfleto A5,
-cartaz A3, figura 600 DPI, carrossel 4:5, ficha de estudo e animação 9:16) e
-`/skill` (guia de instalação e uso das skills, com o prompt copiável e
-downloads públicos em `/skills/...`). O dicionário da interface fica em
-`web/lib/i18n.ts`.
+Páginas (em ambos os idiomas): home (com prévia interativa do Gapminder),
+busca full-text com filtros, leitor (`/obra/[id]`), referências, estatísticas
+socioeconômicas (7 figuras: renda × esperança de vida, IDH × renda,
+escolaridade, gasto em saúde × longevidade, emprego por setor, sindicalização ×
+negociação coletiva + parcela do trabalho e Gini), `/exemplos` + `/examples`
+(galeria de peças feitas com a skill: panfleto A5, cartaz A3, figura 600 DPI,
+carrossel 4:5, ficha de estudo e animação 9:16) e `/skill` (guia de instalação
+e uso das skills, com prompt copiável, downloads públicos em `/skills/...` e a
+seção recolhível **Sobre o acervo** com as 5 figuras bibliográficas). O
+dicionário da interface fica em `web/lib/i18n.ts`.
+
+Os indicadores sociais vêm de Gapminder, Our World in Data, PNUD, Banco
+Mundial, OMS, ILO e OCDE; os dados ficam em `web/lib/indicators-data.json`,
+gerados por `npm run fetch-indicators` (script `web/scripts/fetch-indicators.mjs`,
+proveniência em `web/data/indicators/SOURCES.md`).
 
 ### Arquitetura
 
