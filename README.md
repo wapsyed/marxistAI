@@ -96,3 +96,60 @@ próprio SQLite e a próxima execução continua da fila. O log fica em
   transcrição). Boa parte do acervo é domínio público; material produzido pelo
   MIA é CC BY-SA e algumas traduções/edições têm direitos reservados. Use a
   base para pesquisa pessoal e não redistribua o dump coletado.
+
+## Site (`web/`)
+
+Aplicação **Next.js 16** publicada na Vercel (projeto `akc-lab/marxistai`),
+com identidade visual inspirada no Aesthetic Science: branco/creme/oliva,
+crimson + navy, títulos em Barlow Condensed, texto em Inter e leitura em
+Source Serif 4.
+
+Páginas: `/` (home), `/busca` (full-text com filtros), `/obra/[id]` (leitor),
+`/referencias` (textos de coletivos/organizações em inglês), `/estatisticas`
+(painel com gráficos) e `/chat` (Chat RAG com citações clicáveis).
+
+### Arquitetura
+
+- **Neon Postgres + pgvector** (Marketplace da Vercel) guarda `documents`
+  (com coluna `tsvector` gerada + índice GIN, busca sem acento via
+  `unaccent`), `chunks` (com `embedding vector(1536)` e índice HNSW) e `refs`.
+- **`web/scripts/sync.mjs`** lê um snapshot consistente do SQLite local
+  (`../data/db/mia.db`) e faz upsert idempotente no Postgres, remove linhas
+  obsoletas e gera embeddings apenas para chunks sem vetor.
+- **Vercel AI Gateway** (autenticação por OIDC na Vercel ou
+  `AI_GATEWAY_API_KEY` local): `openai/text-embedding-3-small` para os
+  embeddings e `openai/gpt-4.1-mini` para o chat (configuráveis por
+  `EMBED_MODEL` / `CHAT_MODEL`).
+- **`/api/chat`** recupera até 7 trechos (busca vetorial; fallback lexical via
+  full-text se os embeddings ainda não existirem), monta o contexto, chama o
+  modelo com streaming e devolve as fontes citáveis `[1]`, `[2]`…
+- Se o AI Gateway recusar a requisição (ex.: crédito gratuito exige cartão
+  cadastrado), a rota responde com uma mensagem explicativa e a busca/leitor
+  continuam funcionando normalmente.
+
+### Rodando o site localmente
+
+```powershell
+cd web
+npm install
+vercel link --yes --project marxistai
+vercel env pull .env.local
+
+# sincronizar SQLite -> Neon (e gerar embeddings quando o Gateway estiver ativo)
+npm run sync
+# ou apenas documentos/chunks, sem embeddings:
+node --env-file=.env.local scripts/sync.mjs --no-embeddings
+
+npm run dev        # http://localhost:3000
+npm run build      # build de produção
+vercel --prod      # deploy de produção
+```
+
+Observações:
+
+- `web/.env.local` e `web/.vercel/` ficam fora do Git (veja `web/.gitignore`).
+- O `npm run sync` pode ser repetido a qualquer momento (inclusive com o
+  crawler rodando): ele lê um snapshot consistente e reenvia só o que mudou.
+- Para gerar os embeddings/ativar o chat é preciso que o time da Vercel tenha
+  um cartão cadastrado no AI Gateway (crédito gratuito). Sem isso, o sync
+  sincroniza normalmente e para nos embeddings; o chat mostra um aviso claro.
