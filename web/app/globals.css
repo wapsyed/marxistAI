@@ -2221,6 +2221,74 @@ pre,
    Skill guide page
    -------------------------------------------------------------------------- */
 
+.prompt-panel {
+  background: var(--sand);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red);
+  border-radius: 4px;
+  padding: 18px 20px 14px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prompt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.prompt-desc {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 620px;
+}
+
+.prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prompt-details {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+
+.prompt-details summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--red-dk);
+  min-height: 28px;
+}
+
+.prompt-text {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 340px;
+  overflow-y: auto;
+  color: var(--ink-soft);
+}
+
+.btn.is-copied {
+  background: var(--olive);
+  border-color: var(--olive);
+}
+
 .skill-install-panel {
   background: var(--sand);
   border: 1px solid var(--line);

@@ -80,6 +80,7 @@ workflows below (SQL, the site, or the archive's own pages).
 
 ## Files in this skill
 
+- `../INSTALL_PROMPT.md` — copy-paste prompt for any AI to install/load this skill from GitHub (private repo) with the public site mirror as fallback.
 - `references/corpus.md` — schema, collections, authors, search SQL (SQLite + Postgres), routes.
 - `references/citacao.md` — citation formats and verification rules.
 - `references/figuras.md` — the 5 figures, data queries, encodings, captions, palette.

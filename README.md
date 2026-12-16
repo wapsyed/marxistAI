@@ -135,7 +135,11 @@ Páginas (em ambos os idiomas): home, busca full-text com filtros, leitor
   `references/`.
 
 Instalação: copie `skills/marxistai` e `skills/aesthetic-science` para o
-diretório de skills do seu agente (ex.: `~/.config/opencode/skills/`).
+diretório de skills do seu agente (ex.: `~/.config/opencode/skills/`) ou use o
+prompt pronto em `skills/INSTALL_PROMPT.md` (também exibido com botão de copiar
+em `/pt/skill` e `/en/skill` e servido em `/skills/INSTALL_PROMPT.md`). O prompt
+tenta instalar pelo GitHub (repositório privado, exige autenticação) e usa o
+espelho público do site como alternativa.
 
 ### Rodando o site localmente
 

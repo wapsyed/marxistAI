@@ -257,6 +257,13 @@ const pt = {
     titleAttr: 'Skill',
     title: 'Use a skill.',
     lede: 'Duas skills: a nova marxistai e a base aesthetic-science.',
+    promptTitle: 'Prompt de instalação',
+    promptDesc:
+      'Copie e cole em qualquer IA com acesso à web ou terminal. Ela tenta o GitHub (repo privado) e usa o espelho público se necessário.',
+    promptCopy: 'Copiar prompt',
+    promptCopied: 'Copiado!',
+    promptShow: 'Ver prompt completo',
+    promptDownload: 'Baixar .md',
     whatTitle: 'O que são',
     whatText:
       'A skill marxistai ensina seu agente a pesquisar o corpus, citar obras, gerar as 5 figuras, cuidar do site PT/EN, produzir vídeos e publicar referências. A aesthetic-science entra como base visual, editorial e de vídeo.',
@@ -529,6 +536,13 @@ const en: Dict = {
     titleAttr: 'Skill',
     title: 'Use the skill.',
     lede: 'Two skills: the new marxistai and the aesthetic-science base.',
+    promptTitle: 'Install prompt',
+    promptDesc:
+      'Copy and paste into any AI with web or terminal access. It tries GitHub (private repo) and falls back to the public mirror if needed.',
+    promptCopy: 'Copy prompt',
+    promptCopied: 'Copied!',
+    promptShow: 'Show full prompt',
+    promptDownload: 'Download .md',
     whatTitle: 'What they are',
     whatText:
       'The marxistai skill teaches your agent to search the corpus, cite works, build the 5 figures, maintain the PT/EN site, produce videos and publish references. Aesthetic-science is bundled as the visual, editorial and video base.',

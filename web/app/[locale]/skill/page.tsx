@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { getDict, resolveLocale } from '@/lib/i18n';
+import { INSTALL_PROMPT } from '@/lib/install-prompt';
+import PromptCard from '@/components/PromptCard';
 import { IconExternal } from '@/components/Icons';
 
 export const dynamic = 'force-dynamic';
@@ -32,6 +34,18 @@ export default async function SkillPage({ params }: Props) {
         <h1 className="page-title">{t.title}</h1>
         <p className="page-lede">{t.lede}</p>
       </header>
+
+      <PromptCard
+        text={INSTALL_PROMPT}
+        labels={{
+          title: t.promptTitle,
+          desc: t.promptDesc,
+          copy: t.promptCopy,
+          copied: t.promptCopied,
+          show: t.promptShow,
+          download: t.promptDownload,
+        }}
+      />
 
       <section className="skill-install-panel" aria-labelledby="install-title">
         <h2 className="section-title section-title-sm" id="install-title">{t.installTitle}</h2>
