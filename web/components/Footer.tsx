@@ -1,6 +1,16 @@
 import Link from 'next/link';
+import { getDict, localeHref, type Locale } from '@/lib/i18n';
+import { IconExternal } from '@/components/Icons';
 
-export default function Footer() {
+export default function Footer({ locale }: { locale: Locale }) {
+  const dict = getDict(locale);
+  const links: { path: string; label: string }[] = [
+    { path: '/', label: dict.nav.home },
+    { path: '/busca', label: dict.nav.search },
+    { path: '/referencias', label: dict.nav.references },
+    { path: '/estatisticas', label: dict.nav.stats },
+    { path: '/chat', label: dict.nav.chat },
+  ];
   return (
     <footer className="site-footer">
       <div className="footer-inner">
@@ -9,41 +19,37 @@ export default function Footer() {
             <span className="brand-mark" aria-hidden="true" />
             <span className="brand-title">MarxistAI</span>
           </div>
-          <p>
-            Arquivo de pesquisa com as obras de Karl Marx, Friedrich Engels e V. I. Lenin em
-            português e inglês, com busca full-text, leitura e recuperação aumentada por IA.
-          </p>
-          <p className="footer-mono">CORPUS LOCAL · SQLITE FTS5 → NEON POSTGRES + PGVECTOR</p>
+          <p>{dict.footer.blurb}</p>
+          <p className="footer-mono">{dict.footer.stack}</p>
         </div>
 
-        <div className="footer-col">
-          <h3>Seções</h3>
+        <nav className="footer-col" aria-label={dict.footer.sections}>
+          <h3>{dict.footer.sections}</h3>
           <ul>
-            <li><Link href="/">Início</Link></li>
-            <li><Link href="/busca">Busca no corpus</Link></li>
-            <li><Link href="/referencias">Referências</Link></li>
-            <li><Link href="/estatisticas">Estatísticas</Link></li>
-            <li><Link href="/chat">Chat RAG</Link></li>
+            {links.map((l) => (
+              <li key={l.path}>
+                <Link href={localeHref(locale, l.path)}>{l.label}</Link>
+              </li>
+            ))}
           </ul>
-        </div>
+        </nav>
 
         <div className="footer-col">
-          <h3>Fontes &amp; uso</h3>
+          <h3>{dict.footer.sources}</h3>
           <ul>
             <li>
               <a href="https://www.marxists.org" target="_blank" rel="noreferrer">
-                Marxists Internet Archive ↗
+                {dict.footer.sourceLink} <IconExternal size={12} />
               </a>
             </li>
-            <li>Textos: domínio público e licenças indicadas na ficha de cada obra.</li>
-            <li>Projeto de pesquisa sem fins comerciais. Confira sempre a fonte original.</li>
+            <li>{dict.footer.usage}</li>
           </ul>
         </div>
       </div>
 
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} MarxistAI</span>
-        <span className="footer-mono">MARX · ENGELS · LENIN — PT + EN</span>
+        <span className="footer-mono">PT · EN</span>
       </div>
     </footer>
   );

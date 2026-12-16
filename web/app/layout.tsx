@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import { Barlow_Condensed, Inter, JetBrains_Mono, Source_Serif_4 } from 'next/font/google';
-import Topbar from '@/components/Topbar';
-import Footer from '@/components/Footer';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -39,9 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR">
       <body className={`${inter.variable} ${barlow.variable} ${mono.variable} ${serif.variable}`}>
-        <Topbar />
-        <main className="site-main">{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

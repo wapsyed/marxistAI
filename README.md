@@ -100,13 +100,15 @@ próprio SQLite e a próxima execução continua da fila. O log fica em
 ## Site (`web/`)
 
 Aplicação **Next.js 16** publicada na Vercel (projeto `akc-lab/marxistai`),
-com identidade visual inspirada no Aesthetic Science: branco/creme/oliva,
-crimson + navy, títulos em Barlow Condensed, texto em Inter e leitura em
-Source Serif 4.
+bilíngue (`/pt` e `/en`, com `/` redirecionando para `/pt`), em paleta
+vermelha + terrosa (vermelho, terracota, ocre, oliva, umber, areia). Tipografia:
+Barlow Condensed (títulos), Inter (texto), JetBrains Mono (dados) e Source
+Serif 4 (leitura).
 
-Páginas: `/` (home), `/busca` (full-text com filtros), `/obra/[id]` (leitor),
-`/referencias` (textos de coletivos/organizações em inglês), `/estatisticas`
-(painel com gráficos) e `/chat` (Chat RAG com citações clicáveis).
+Páginas (em ambos os idiomas): home, busca full-text com filtros, leitor
+(`/obra/[id]`), referências, estatísticas com figuras no estilo Nature
+(painéis a/b/c, rótulos diretos, legendas "Fig. n | …") e Chat RAG com
+citações clicáveis. O dicionário da interface fica em `web/lib/i18n.ts`.
 
 ### Arquitetura
 

@@ -325,3 +325,114 @@ export async function getRelatedWorks(author: string, excludeId: number, limit =
     LIMIT $3
   `, [author, excludeId, limit]);
 }
+
+// ---------------------------------------------------------------------------
+// Nature-style figures data
+// ---------------------------------------------------------------------------
+
+export type ScatterPoint = { year: number; words: number; author: string };
+export type HistogramBin = { bucket: number; n: number };
+export type BoxStat = {
+  author: string;
+  n: number;
+  p05: number;
+  p25: number;
+  p50: number;
+  p75: number;
+  p95: number;
+};
+export type DecadeLang = { decade: number; en: number; pt: number };
+
+export type StructureData = {
+  scatter: ScatterPoint[];
+  scatterTotal: number;
+  histogram: HistogramBin[];
+  boxes: BoxStat[];
+  medianWords: number;
+};
+
+export async function getDecadeLang(): Promise<DecadeLang[]> {
+  const rows = await dbQuery<{ decade: number; en: number; pt: number }>(`
+    SELECT (year / 10) * 10 AS decade,
+           count(*) FILTER (WHERE lang = 'en')::int AS en,
+           count(*) FILTER (WHERE lang = 'pt')::int AS pt
+    FROM documents
+    WHERE year BETWEEN 1800 AND 2009
+    GROUP BY 1
+    ORDER BY 1
+  `);
+  return rows.map((r) => ({ decade: toNum(r.decade), en: toNum(r.en), pt: toNum(r.pt) }));
+}
+
+export async function getStructureData(maxPoints = 1600): Promise<StructureData> {
+  const [scatterRows, histogramRows, boxRows, medianRows] = await Promise.all([
+    dbQuery<{ year: number; word_count: number; author: string }>(`
+      SELECT year, word_count, author
+      FROM documents
+      WHERE year BETWEEN 1800 AND 2009 AND word_count >= 100
+      ORDER BY id
+    `),
+    dbQuery<{ bucket: number; n: number }>(`
+      SELECT CASE
+               WHEN word_count < 500 THEN 1
+               WHEN word_count < 1000 THEN 2
+               WHEN word_count < 2000 THEN 3
+               WHEN word_count < 5000 THEN 4
+               WHEN word_count < 10000 THEN 5
+               WHEN word_count < 20000 THEN 6
+               WHEN word_count < 50000 THEN 7
+               ELSE 8
+             END AS bucket,
+             count(*)::int AS n
+      FROM documents
+      GROUP BY 1
+      ORDER BY 1
+    `),
+    dbQuery<{
+      author: string; n: number; p05: number; p25: number; p50: number; p75: number; p95: number;
+    }>(`
+      SELECT author, count(*)::int AS n,
+             percentile_cont(0.05) WITHIN GROUP (ORDER BY word_count)::float8 AS p05,
+             percentile_cont(0.25) WITHIN GROUP (ORDER BY word_count)::float8 AS p25,
+             percentile_cont(0.5)  WITHIN GROUP (ORDER BY word_count)::float8 AS p50,
+             percentile_cont(0.75) WITHIN GROUP (ORDER BY word_count)::float8 AS p75,
+             percentile_cont(0.95) WITHIN GROUP (ORDER BY word_count)::float8 AS p95
+      FROM documents
+      GROUP BY author
+      ORDER BY n DESC
+    `),
+    dbQuery<{ median: number }>(`
+      SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY word_count)::float8 AS median
+      FROM documents
+    `),
+  ]);
+
+  const step = Math.max(1, Math.ceil(scatterRows.length / maxPoints));
+  const scatter = scatterRows
+    .filter((_, i) => i % step === 0)
+    .map((r) => ({ year: toNum(r.year), words: toNum(r.word_count), author: r.author }));
+
+  const binMap = new Map(histogramRows.map((r) => [toNum(r.bucket), toNum(r.n)]));
+  const histogram: HistogramBin[] = [1, 2, 3, 4, 5, 6, 7, 8].map((bucket) => ({
+    bucket,
+    n: binMap.get(bucket) ?? 0,
+  }));
+
+  const boxes: BoxStat[] = boxRows.map((r) => ({
+    author: r.author,
+    n: toNum(r.n),
+    p05: toNum(r.p05),
+    p25: toNum(r.p25),
+    p50: toNum(r.p50),
+    p75: toNum(r.p75),
+    p95: toNum(r.p95),
+  }));
+
+  return {
+    scatter,
+    scatterTotal: scatterRows.length,
+    histogram,
+    boxes,
+    medianWords: toNum(medianRows[0]?.median ?? 0),
+  };
+}

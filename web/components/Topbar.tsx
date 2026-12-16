@@ -2,52 +2,75 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { getDict, localeHref, switchLocalePath, type Locale } from '@/lib/i18n';
+import { IconExternal } from '@/components/Icons';
 
-const TABS = [
-  { href: '/', num: '01', label: 'Início' },
-  { href: '/busca', num: '02', label: 'Busca' },
-  { href: '/referencias', num: '03', label: 'Referências' },
-  { href: '/estatisticas', num: '04', label: 'Estatísticas' },
-  { href: '/chat', num: '05', label: 'Chat RAG' },
+const TABS: { path: string; key: 'home' | 'search' | 'references' | 'stats' | 'chat' }[] = [
+  { path: '/', key: 'home' },
+  { path: '/busca', key: 'search' },
+  { path: '/referencias', key: 'references' },
+  { path: '/estatisticas', key: 'stats' },
+  { path: '/chat', key: 'chat' },
 ];
 
-export default function Topbar() {
-  const pathname = usePathname() || '/';
-  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+export default function Topbar({ locale }: { locale: Locale }) {
+  const pathname = usePathname() || `/${locale}`;
+  const dict = getDict(locale);
+  const path = pathname.replace(/^\/(pt|en)(?=\/|$)/, '') || '/';
+  const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <Link href="/" className="brand" aria-label="MarxistAI — página inicial">
+        <Link href={localeHref(locale, '/')} className="brand" aria-label="MarxistAI">
           <span className="brand-mark" aria-hidden="true" />
-          <span className="brand-text">
-            <span className="brand-title">MarxistAI</span>
-            <span className="brand-sub">Arquivo Marx · Engels · Lenin</span>
-          </span>
+          <span className="brand-title">MarxistAI</span>
+          <span className="brand-sub">Marx · Engels · Lenin</span>
         </Link>
 
         <nav className="tab-bar" aria-label="Navegação principal">
           {TABS.map((t) => (
             <Link
-              key={t.href}
-              href={t.href}
-              className={`tab-btn${isActive(t.href) ? ' active' : ''}`}
-              aria-current={isActive(t.href) ? 'page' : undefined}
+              key={t.path}
+              href={localeHref(locale, t.path)}
+              className={`tab-btn${isActive(t.path) ? ' active' : ''}`}
+              aria-current={isActive(t.path) ? 'page' : undefined}
             >
-              <span className="tab-num">{t.num}</span>
-              {t.label}
+              {dict.nav[t.key]}
             </Link>
           ))}
         </nav>
 
         <div className="top-actions">
+          <div className="lang-switch" role="group" aria-label={dict.common.language}>
+            {(['pt', 'en'] as const).map((l) => (
+              <Link
+                key={l}
+                href={switchLocalePath(pathname, l)}
+                onClick={(e) => {
+                  // Preserve search params (e.g. /pt/busca?q=...) when switching.
+                  const search = window.location.search;
+                  if (search) {
+                    e.preventDefault();
+                    window.location.assign(`${switchLocalePath(pathname, l)}${search}`);
+                  }
+                }}
+                className={`lang-btn${l === locale ? ' active' : ''}`}
+                hrefLang={l === 'pt' ? 'pt-BR' : 'en'}
+                aria-current={l === locale ? 'true' : undefined}
+                aria-label={l === 'pt' ? 'Português' : 'English'}
+              >
+                {l.toUpperCase()}
+              </Link>
+            ))}
+          </div>
           <a
             className="btn btn-sm top-source"
             href="https://www.marxists.org"
             target="_blank"
             rel="noreferrer"
           >
-            marxists.org <span aria-hidden="true">↗</span>
+            marxists.org <IconExternal />
           </a>
         </div>
       </div>

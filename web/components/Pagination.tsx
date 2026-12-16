@@ -1,22 +1,24 @@
 import Link from 'next/link';
+import type { Locale } from '@/lib/i18n';
 
 type Props = {
   page: number;
   pages: number;
   params: Record<string, string | undefined>;
+  locale: Locale;
+  prevLabel: string;
+  nextLabel: string;
 };
 
-function hrefFor(params: Record<string, string | undefined>, page: number): string {
+function hrefFor(locale: Locale, params: Record<string, string | undefined>, page: number): string {
   const sp = new URLSearchParams();
-  for (const [k, v] of Object.entries(params)) {
-    if (v) sp.set(k, v);
-  }
+  for (const [k, v] of Object.entries(params)) if (v) sp.set(k, v);
   if (page > 1) sp.set('pagina', String(page));
   const qs = sp.toString();
-  return qs ? `/busca?${qs}` : '/busca';
+  return `/${locale}/busca${qs ? `?${qs}` : ''}`;
 }
 
-export default function Pagination({ page, pages, params }: Props) {
+export default function Pagination({ page, pages, params, locale, prevLabel, nextLabel }: Props) {
   if (pages <= 1) return null;
   const nums = new Set<number>([1, pages, page - 1, page, page + 1]);
   if (page <= 3) [2, 3, 4].forEach((n) => nums.add(n));
@@ -24,11 +26,11 @@ export default function Pagination({ page, pages, params }: Props) {
   const list = [...nums].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
 
   return (
-    <nav className="pagination" aria-label="Paginação">
+    <nav className="pagination" aria-label="Pagination">
       {page > 1 ? (
-        <Link className="page-btn" href={hrefFor(params, page - 1)} rel="prev">← Anterior</Link>
+        <Link className="page-btn" href={hrefFor(locale, params, page - 1)} rel="prev">← {prevLabel}</Link>
       ) : (
-        <span className="page-btn disabled">← Anterior</span>
+        <span className="page-btn disabled">← {prevLabel}</span>
       )}
       <div className="page-nums">
         {list.map((n, i) => {
@@ -38,7 +40,7 @@ export default function Pagination({ page, pages, params }: Props) {
             <span key={n} className="page-num-wrap">
               {gap && <span className="page-gap">…</span>}
               <Link
-                href={hrefFor(params, n)}
+                href={hrefFor(locale, params, n)}
                 className={`page-num${n === page ? ' active' : ''}`}
                 aria-current={n === page ? 'page' : undefined}
               >
@@ -49,9 +51,9 @@ export default function Pagination({ page, pages, params }: Props) {
         })}
       </div>
       {page < pages ? (
-        <Link className="page-btn" href={hrefFor(params, page + 1)} rel="next">Próxima →</Link>
+        <Link className="page-btn" href={hrefFor(locale, params, page + 1)} rel="next">{nextLabel} →</Link>
       ) : (
-        <span className="page-btn disabled">Próxima →</span>
+        <span className="page-btn disabled">{nextLabel} →</span>
       )}
     </nav>
   );

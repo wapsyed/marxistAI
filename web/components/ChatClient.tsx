@@ -2,7 +2,9 @@
 
 import Link from 'next/link';
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from 'react';
-import { authorName, formatNumber, formatYear } from '@/lib/format';
+import { getDict, localeHref, type Locale } from '@/lib/i18n';
+import { authorSlug, formatNumberLocale, formatYear } from '@/lib/format';
+import { IconArrow } from '@/components/Icons';
 
 type Source = {
   n: number;
@@ -26,26 +28,15 @@ type Msg = {
   method?: string;
 };
 
-const SUGGESTIONS = [
-  {
-    label: 'Conceito',
-    text: 'O que é a mais-valia em O Capital, de Marx?',
-  },
-  {
-    label: 'Manifesto',
-    text: 'Como o Manifesto Comunista descreve a relação entre burguesia e proletariado?',
-  },
-  {
-    label: 'Estado',
-    text: 'O que Lenin defende em O Estado e a Revolução sobre a tomada do poder?',
-  },
-  {
-    label: 'Método',
-    text: 'O que Marx e Engels entendem por materialismo histórico?',
-  },
-];
-
-function RichText({ text, sources }: { text: string; sources?: Source[] }) {
+function RichText({
+  text,
+  sources,
+  locale,
+}: {
+  text: string;
+  sources?: Source[];
+  locale: Locale;
+}) {
   const paragraphs = text.split(/\n+/).map((p) => p.trim()).filter(Boolean);
   const byN = new Map((sources ?? []).map((s) => [s.n, s]));
   return (
@@ -65,8 +56,8 @@ function RichText({ text, sources }: { text: string; sources?: Source[] }) {
                   <a
                     key={i}
                     className="cite"
-                    href={src.pageUrl}
-                    title={`${src.title} — ${authorName(src.author)}`}
+                    href={localeHref(locale, src.pageUrl)}
+                    title={src.title}
                   >
                     [{n}]
                   </a>
@@ -83,14 +74,18 @@ function RichText({ text, sources }: { text: string; sources?: Source[] }) {
 }
 
 export default function ChatClient({
+  locale,
   documentCount,
   chunkCount,
   embeddedCount,
 }: {
+  locale: Locale;
   documentCount: number;
   chunkCount: number;
   embeddedCount: number;
 }) {
+  const dict = getDict(locale);
+  const t = dict.chat;
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -98,7 +93,6 @@ export default function ChatClient({
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const idCounter = useRef(0);
   const nextId = () => `m${++idCounter.current}`;
-
   const semanticReady = embeddedCount > 0;
 
   useEffect(() => {
@@ -136,16 +130,19 @@ export default function ChatClient({
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: [...history, { role: 'user', content: q }] }),
+        body: JSON.stringify({
+          locale,
+          messages: [...history, { role: 'user', content: q }],
+        }),
       });
 
       if (!res.ok || !res.body) {
-        let message = `Falha ao consultar o chat (HTTP ${res.status}).`;
+        let message = t.errors.generic(res.status);
         try {
           const data = await res.json();
           if (data?.error) message = data.error;
         } catch {
-          // keep default message
+          // keep generic message
         }
         updateLast((m) => ({ ...m, content: message, streaming: false, error: true }));
         setBusy(false);
@@ -174,7 +171,7 @@ export default function ChatClient({
           } else if (evt.type === 'error') {
             updateLast((m) => ({
               ...m,
-              content: m.content + (m.content ? '\n\n' : '') + (evt.error || 'Erro durante a resposta.'),
+              content: m.content + (m.content ? '\n\n' : '') + (evt.error || t.errors.interrupted),
               streaming: false,
               error: !m.content,
             }));
@@ -193,21 +190,14 @@ export default function ChatClient({
         buffer += decoder.decode(value, { stream: true });
         let idx: number;
         while ((idx = buffer.indexOf('\n\n')) !== -1) {
-          const rawEvent = buffer.slice(0, idx);
+          handleEvent(buffer.slice(0, idx));
           buffer = buffer.slice(idx + 2);
-          handleEvent(rawEvent);
         }
       }
       if (buffer.trim()) handleEvent(buffer);
-      if (!finished) {
-        updateLast((m) => ({ ...m, streaming: false }));
-      }
-    } catch (err) {
-      const message =
-        err instanceof Error && err.message
-          ? `Não foi possível conectar ao chat: ${err.message}`
-          : 'Não foi possível conectar ao chat. Verifique sua conexão e tente novamente.';
-      updateLast((m) => ({ ...m, content: message, streaming: false, error: true }));
+      if (!finished) updateLast((m) => ({ ...m, streaming: false }));
+    } catch {
+      updateLast((m) => ({ ...m, content: t.errors.network, streaming: false, error: true }));
     } finally {
       setBusy(false);
       textareaRef.current?.focus();
@@ -237,82 +227,48 @@ export default function ChatClient({
     <div className="wrap page-wrap">
       <div className="chat-layout">
         <aside className="chat-aside">
-          <p className="kicker">05 · Chat RAG</p>
-          <h1 className="chat-title">
-            Pergunte
-            <br />
-            ao arquivo.
-          </h1>
-          <p className="chat-lede">
-            O chat procura os trechos mais relevantes do corpus, entrega esse contexto ao modelo
-            e responde com citações numeradas que levam direto à obra no leitor.
-          </p>
+          <h1 className="chat-title">{t.title}</h1>
+          <p className="chat-lede">{t.lede}</p>
 
           <div className="chat-facts">
             <div>
-              <span className="chat-fact-num">{formatNumber(documentCount)}</span>
-              <span className="chat-fact-label">documentos</span>
+              <span className="chat-fact-num">{formatNumberLocale(documentCount, locale)}</span>
+              <span className="chat-fact-label">{t.facts.documents}</span>
             </div>
             <div>
-              <span className="chat-fact-num">{formatNumber(chunkCount)}</span>
-              <span className="chat-fact-label">chunks</span>
+              <span className="chat-fact-num">{formatNumberLocale(chunkCount, locale)}</span>
+              <span className="chat-fact-label">{t.facts.chunks}</span>
             </div>
             <div>
               <span className="chat-fact-num">
-                {semanticReady ? formatNumber(embeddedCount) : '0'}
+                {semanticReady ? formatNumberLocale(embeddedCount, locale) : '0'}
               </span>
-              <span className="chat-fact-label">embeddings</span>
+              <span className="chat-fact-label">{t.facts.embeddings}</span>
             </div>
           </div>
 
           <div className={`chat-mode ${semanticReady ? 'is-semantic' : 'is-lexical'}`}>
             <span className="chat-mode-dot" aria-hidden="true" />
-            {semanticReady
-              ? 'Recuperação híbrida: semântica + full-text'
-              : 'Recuperação lexical (full-text) · embeddings pendentes'}
+            {semanticReady ? t.modeSemantic : t.modeLexical}
           </div>
 
-          <ol className="chat-steps">
-            <li>
-              <span>01</span>
-              <div>
-                <strong>Recuperação</strong>
-                <p>Busca semântica por embeddings e full-text no Postgres encontram os trechos relevantes.</p>
-              </div>
-            </li>
-            <li>
-              <span>02</span>
-              <div>
-                <strong>Contexto</strong>
-                <p>Até sete passagens são enviadas ao modelo junto com a sua pergunta.</p>
-              </div>
-            </li>
-            <li>
-              <span>03</span>
-              <div>
-                <strong>Resposta citada</strong>
-                <p>O modelo responde só com base no contexto e cita cada fonte como [1], [2]…</p>
-              </div>
-            </li>
-          </ol>
-
-          <p className="chat-aside-links">
-            <Link href="/busca" className="text-link">Prefere buscar manualmente? →</Link>
-          </p>
+          <Link href={localeHref(locale, '/busca')} className="backlink">
+            {t.manualSearch}
+          </Link>
         </aside>
 
-        <section className="chat-panel" aria-label="Chat com o corpus">
+        <section className="chat-panel" aria-label={t.panelTitle}>
           <header className="chat-panel-head">
             <div className="chat-panel-id">
               <span className="brand-mark" aria-hidden="true" />
               <div>
-                <span className="chat-panel-title">Chat RAG</span>
-                <span className="chat-panel-sub">Marx · Engels · Lenin — PT + EN</span>
+                <span className="chat-panel-title">{t.panelTitle}</span>
+                <span className="chat-panel-sub">{t.panelSub}</span>
               </div>
             </div>
             {messages.length > 0 && (
-              <button type="button" className="btn btn-mini" onClick={reset} disabled={busy}>
-                Nova conversa
+              <button type="button" className="btn-mini" onClick={reset} disabled={busy}>
+                {t.newChat}
               </button>
             )}
           </header>
@@ -320,14 +276,10 @@ export default function ChatClient({
           <div className="chat-scroll" ref={scrollRef}>
             {messages.length === 0 ? (
               <div className="chat-welcome">
-                <p className="kicker">Comece por uma pergunta</p>
-                <h2 className="chat-welcome-title">O que você quer investigar?</h2>
-                <p className="chat-welcome-text">
-                  Pergunte em português ou inglês sobre conceitos, obras, autores ou passagens
-                  específicas. As respostas trazem as fontes usadas.
-                </p>
+                <h2 className="chat-welcome-title">{t.welcomeTitle}</h2>
+                <p className="chat-welcome-text">{t.welcomeText}</p>
                 <div className="chat-suggestions">
-                  {SUGGESTIONS.map((s) => (
+                  {t.suggestions.map((s) => (
                     <button
                       key={s.text}
                       type="button"
@@ -336,7 +288,7 @@ export default function ChatClient({
                     >
                       <span className="chat-suggestion-label">{s.label}</span>
                       <span className="chat-suggestion-text">{s.text}</span>
-                      <span className="chat-suggestion-arrow" aria-hidden="true">→</span>
+                      <IconArrow className="chat-suggestion-arrow" />
                     </button>
                   ))}
                 </div>
@@ -349,15 +301,15 @@ export default function ChatClient({
                     className={`chat-msg chat-msg-${m.role}${m.error ? ' chat-msg-error' : ''}`}
                   >
                     <div className="chat-msg-label">
-                      {m.role === 'user' ? 'Você' : 'MarxistAI · Chat RAG'}
+                      {m.role === 'user' ? t.you : t.assistant}
                     </div>
                     <div className="chat-msg-body">
                       {m.role === 'assistant' && !m.content && m.streaming ? (
-                        <span className="chat-typing" aria-label="Gerando resposta">
+                        <span className="chat-typing" aria-label={t.thinking}>
                           <i /><i /><i />
                         </span>
                       ) : m.role === 'assistant' && !m.error ? (
-                        <RichText text={m.content} sources={m.sources} />
+                        <RichText text={m.content} sources={m.sources} locale={locale} />
                       ) : (
                         <p className="chat-plain">{m.content}</p>
                       )}
@@ -366,19 +318,22 @@ export default function ChatClient({
                     {m.role === 'assistant' && m.sources && m.sources.length > 0 && (
                       <div className="chat-sources">
                         <div className="chat-sources-title">
-                          Fontes recuperadas
-                          {m.method === 'lexical' && <span className="chat-sources-mode">lexical</span>}
+                          {t.sourcesTitle}
+                          {m.method === 'lexical' && (
+                            <span className="chat-sources-mode">{t.sourceModeLexical}</span>
+                          )}
                         </div>
                         <ol>
                           {m.sources.map((s) => (
                             <li key={s.n}>
                               <span className="chat-source-n">[{s.n}]</span>
                               <div>
-                                <Link href={s.pageUrl} className="chat-source-link">
+                                <Link href={localeHref(locale, s.pageUrl)} className="chat-source-link">
                                   {s.title}
                                 </Link>
                                 <span className="chat-source-meta">
-                                  {authorName(s.author)} · {formatYear(s.year)} · {s.lang.toUpperCase()}
+                                  {dict.authors[authorSlug(s.author) as keyof typeof dict.authors] ?? s.author} ·{' '}
+                                  {formatYear(s.year, dict.common.yearUnknown)} · {s.lang.toUpperCase()}
                                 </span>
                               </div>
                             </li>
@@ -394,7 +349,7 @@ export default function ChatClient({
 
           <form className="chat-form" onSubmit={onSubmit}>
             <label className="chat-input-wrap">
-              <span className="sr-only">Sua pergunta</span>
+              <span className="sr-only">{t.send}</span>
               <textarea
                 ref={textareaRef}
                 value={input}
@@ -402,18 +357,15 @@ export default function ChatClient({
                 onKeyDown={onKeyDown}
                 rows={2}
                 maxLength={1500}
-                placeholder="Pergunte algo ao corpus… (Enter envia, Shift+Enter quebra linha)"
+                placeholder={t.askPlaceholder}
                 disabled={busy}
               />
             </label>
             <button type="submit" className="btn btn-primary chat-send" disabled={busy || !input.trim()}>
-              {busy ? 'Gerando…' : 'Perguntar'}
+              {busy ? t.sending : t.send}
             </button>
           </form>
-          <p className="chat-disclaimer">
-            Respostas geradas por IA a partir dos trechos recuperados. Confira sempre as fontes
-            citadas — o modelo pode cometer erros.
-          </p>
+          <p className="chat-disclaimer">{t.disclaimer}</p>
         </section>
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server';
 import { CHAT_MODEL, GATEWAY_BASE, gatewayToken } from '@/lib/gateway';
+import { getDict, resolveLocale, type Dict } from '@/lib/i18n';
 import { buildContext, retrieveContext, SYSTEM_PROMPT, toCitations } from '@/lib/rag';
 
 export const runtime = 'nodejs';
@@ -12,29 +13,23 @@ function jsonError(status: number, code: string, error: string) {
   return Response.json({ error, code }, { status });
 }
 
-function friendlyGatewayError(status: number, code: string | undefined): string {
-  if (code === 'customer_verification_required' || (status === 403 && code !== 'forbidden')) {
-    return 'O Vercel AI Gateway ainda não está ativo para esta conta: é preciso adicionar um cartão de crédito no painel do AI Gateway (Vercel → akc-lab → AI Gateway) para liberar o crédito gratuito. Enquanto isso, a busca full-text e o leitor continuam funcionando normalmente.';
-  }
-  if (status === 401 || status === 403) {
-    return 'Credencial do AI Gateway inválida ou sem permissão. Verifique a configuração do projeto na Vercel.';
-  }
-  if (status === 429) {
-    return 'Muitas requisições ao modelo agora. Aguarde alguns segundos e tente novamente.';
-  }
-  if (code === 'insufficient_credits' || code === 'budget_exceeded') {
-    return 'Os créditos do AI Gateway acabaram ou o limite de gastos foi atingido.';
-  }
-  return `O serviço de IA está temporariamente indisponível (HTTP ${status}). Tente novamente em instantes.`;
+function friendlyGatewayError(status: number, code: string | undefined, t: Dict['chat']['errors']): string {
+  if (code === 'customer_verification_required') return t.cardRequired;
+  if (status === 401 || status === 403) return t.gatewayAuth;
+  if (status === 429) return t.rateLimit;
+  if (code === 'insufficient_credits' || code === 'budget_exceeded') return t.credits;
+  return t.unavailable(status);
 }
 
 export async function POST(req: NextRequest) {
-  let body: { messages?: unknown };
+  let body: { messages?: unknown; locale?: unknown };
   try {
     body = await req.json();
   } catch {
-    return jsonError(400, 'bad_request', 'Corpo da requisição inválido.');
+    return jsonError(400, 'bad_request', getDict('pt').chat.errors.badRequest);
   }
+  const locale = resolveLocale(typeof body?.locale === 'string' ? body.locale : undefined);
+  const t = getDict(locale).chat.errors;
 
   const rawMessages = Array.isArray(body?.messages) ? body.messages : [];
   const history: ChatMessage[] = [];
@@ -47,21 +42,13 @@ export async function POST(req: NextRequest) {
     }
   }
   const last = history[history.length - 1];
-  if (!last || last.role !== 'user') {
-    return jsonError(400, 'bad_request', 'Envie uma pergunta para o arquivo.');
-  }
+  if (!last || last.role !== 'user') return jsonError(400, 'bad_request', t.invalidQuestion);
   if (last.content.length < 2 || last.content.length > 1500) {
-    return jsonError(400, 'bad_request', 'A pergunta deve ter entre 2 e 1500 caracteres.');
+    return jsonError(400, 'bad_request', t.invalidQuestion);
   }
 
   const token = gatewayToken();
-  if (!token) {
-    return jsonError(
-      503,
-      'no_token',
-      'O chat ainda não está configurado neste ambiente (credencial do AI Gateway ausente).',
-    );
-  }
+  if (!token) return jsonError(503, 'no_token', t.noToken);
 
   let context = '';
   let citations: ReturnType<typeof toCitations> = [];
@@ -73,19 +60,16 @@ export async function POST(req: NextRequest) {
     method = retrieval.method;
   } catch (err) {
     console.error('[chat] retrieval failed:', err);
-    return jsonError(500, 'retrieval_failed', 'Não foi possível consultar o corpus agora. Tente novamente.');
+    return jsonError(500, 'retrieval_failed', t.retrievalFailed);
   }
 
-  const system = `${SYSTEM_PROMPT}\n\nTRECHOS DO CORPUS:\n${context || '(nenhum trecho relevante encontrado)'}`;
+  const system = `${SYSTEM_PROMPT}\n\nCORPUS EXCERPTS:\n${context || '(no relevant excerpts found)'}`;
 
   let upstream: Response;
   try {
     upstream = await fetch(`${GATEWAY_BASE}/chat/completions`, {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
-      },
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: CHAT_MODEL,
         stream: true,
@@ -96,7 +80,7 @@ export async function POST(req: NextRequest) {
     });
   } catch (err) {
     console.error('[chat] upstream fetch failed:', err);
-    return jsonError(502, 'gateway_unreachable', 'Não foi possível conectar ao serviço de IA.');
+    return jsonError(502, 'gateway_unreachable', t.unreachable);
   }
 
   if (!upstream.ok || !upstream.body) {
@@ -111,7 +95,7 @@ export async function POST(req: NextRequest) {
     }
     console.warn('[chat] gateway error', upstream.status, code, detail.slice(0, 200));
     const status = upstream.status === 429 ? 429 : 503;
-    return jsonError(status, code || `gateway_http_${upstream.status}`, friendlyGatewayError(upstream.status, code));
+    return jsonError(status, code || `gateway_http_${upstream.status}`, friendlyGatewayError(upstream.status, code, t));
   }
 
   const encoder = new TextEncoder();
@@ -142,14 +126,14 @@ export async function POST(req: NextRequest) {
               const delta = parsed?.choices?.[0]?.delta?.content;
               if (typeof delta === 'string' && delta) send({ type: 'delta', text: delta });
             } catch {
-              // ignore keep-alive fragments / unexpected lines
+              // ignore keep-alive / partial fragments
             }
           }
         }
         send({ type: 'done' });
       } catch (err) {
         console.error('[chat] stream interrupted:', err);
-        send({ type: 'error', error: 'A conexão com o modelo foi interrompida. Tente novamente.' });
+        send({ type: 'error', error: t.interrupted });
       } finally {
         controller.close();
       }

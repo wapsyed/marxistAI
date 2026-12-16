@@ -1,12 +1,8 @@
 import Link from 'next/link';
 import type { SearchRow } from '@/lib/queries';
-import {
-  authorName,
-  authorSlug,
-  collectionName,
-  formatNumber,
-  formatYear,
-} from '@/lib/format';
+import { getDict, localeHref, type Locale } from '@/lib/i18n';
+import { authorSlug, formatYear } from '@/lib/format';
+import { IconArrow, IconExternal } from '@/components/Icons';
 
 function Snippet({ text }: { text: string }) {
   const clean = (text || '').replace(/\s+/g, ' ').trim();
@@ -14,47 +10,46 @@ function Snippet({ text }: { text: string }) {
   return (
     <p className="result-snippet">
       {parts.map((part, i) =>
-        i % 2 === 1 ? (
-          <mark key={i}>{part}</mark>
-        ) : (
-          <span key={i}>{part}</span>
-        ),
+        i % 2 === 1 ? <mark key={i}>{part}</mark> : <span key={i}>{part}</span>,
       )}
     </p>
   );
 }
 
-export default function ResultCard({ row, index }: { row: SearchRow; index: number }) {
+export default function ResultCard({
+  row,
+  index,
+  locale,
+}: {
+  row: SearchRow;
+  index: number;
+  locale: Locale;
+}) {
+  const dict = getDict(locale);
   const a = authorSlug(row.author);
+  const href = localeHref(locale, `/obra/${row.id}`);
   return (
     <article className="result-card">
-      <div className="result-index" aria-hidden="true">
-        {String(index).padStart(2, '0')}
+      <div className="meta-row">
+        <span className={`chip author-${a}`}>{dict.authors[row.author as keyof typeof dict.authors] ?? row.author}</span>
+        <span className="chip chip-lang">{row.lang.toUpperCase()}</span>
+        <span className="chip chip-plain">{formatYear(row.year, dict.common.yearUnknown)}</span>
+        <span className="chip chip-ghost">{dict.collections[row.collection as keyof typeof dict.collections] ?? row.collection}</span>
       </div>
-      <div className="result-body">
-        <div className="meta-row">
-          <span className={`chip chip-author author-${a}`}>{authorName(row.author)}</span>
-          <span className="chip chip-lang">{row.lang.toUpperCase()}</span>
-          <span className="chip chip-plain">{formatYear(row.year)}</span>
-          <span className="chip chip-ghost">{collectionName(row.collection)}</span>
-        </div>
-        <h2 className="result-title">
-          <Link href={`/obra/${row.id}`}>{row.title}</Link>
-        </h2>
-        {row.heading && row.heading !== row.title && (
-          <p className="result-heading">{row.heading}</p>
-        )}
-        <Snippet text={row.snippet} />
-        <div className="result-footer">
-          <span className="result-meta">{formatNumber(row.word_count)} palavras</span>
-          <span className="result-sep" aria-hidden="true">·</span>
-          <a className="text-link" href={row.url} target="_blank" rel="noreferrer">
-            Fonte original ↗
-          </a>
-          <Link className="result-read" href={`/obra/${row.id}`}>
-            Ler obra <span aria-hidden="true">→</span>
-          </Link>
-        </div>
+      <h2 className="result-title">
+        <Link href={href}>{row.title}</Link>
+      </h2>
+      <Snippet text={row.snippet} />
+      <div className="result-footer">
+        <span className="result-meta">
+          {index}. {Number(row.word_count).toLocaleString(locale === 'pt' ? 'pt-BR' : 'en-US')} {dict.common.words}
+        </span>
+        <a className="result-source" href={row.url} target="_blank" rel="noreferrer">
+          {dict.common.originalSource} <IconExternal size={12} />
+        </a>
+        <Link className="result-read" href={href}>
+          {dict.search.readWork} <IconArrow size={13} />
+        </Link>
       </div>
     </article>
   );
