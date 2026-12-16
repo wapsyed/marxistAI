@@ -1,4 +1,4 @@
-// Text helpers shared by full-text search and lexical RAG fallback.
+// Text helpers shared by full-text search.
 
 const STOPWORDS = new Set([
   // Portuguese

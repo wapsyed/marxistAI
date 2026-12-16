@@ -7,7 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "sync": "node --env-file=.env.local scripts/sync.mjs"
+    "sync": "node --env-file=.env.local scripts/sync.mjs",
+    "sync-skills": "node scripts/sync-skills.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",

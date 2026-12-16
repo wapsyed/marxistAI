@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="Inter, Liberation Sans, Helvetica, Arial, sans-serif">
+  <rect id="bg" x="0" y="0" width="560" height="300" fill="#FFFFFF"/>
+  <!-- Header & Compact Top Line-Segment Legend -->
+  <g id="header">
+    <text x="16" y="22" font-size="11" font-weight="700" fill="#1A1A1A" letter-spacing="0.4">DEVELOPMENTAL TRAJECTORIES (95% CI)</text>
+    <line x1="16" y1="36" x2="28" y2="36" stroke="#B81D24" stroke-width="2.2"/>
+    <text x="33" y="39" font-size="8.5" fill="#1A1A1A">Grey-matter volume</text>
+    <line x1="138" y1="36" x2="150" y2="36" stroke="#4BA1D4" stroke-width="2.2"/>
+    <text x="155" y="39" font-size="8.5" fill="#1A1A1A">White-matter volume</text>
+    <line x1="264" y1="36" x2="276" y2="36" stroke="#0072B2" stroke-width="2.2"/>
+    <text x="281" y="39" font-size="8.5" fill="#1A1A1A">Ventricular volume</text>
+    <line x1="382" y1="36" x2="394" y2="36" stroke="#4BA1D4" stroke-width="2.2"/>
+    <text x="399" y="39" font-size="8.5" fill="#1A1A1A">Cortical thickness</text>
+  </g>
+  <!-- Alternating Vertical Phase Bands (#F2F2F2) -->
+  <g id="phase-bands">
+    <rect x="58" y="72" width="84" height="182" fill="#F2F2F2"/>
+    <rect x="196" y="72" width="54" height="182" fill="#F2F2F2"/>
+    <rect x="308" y="72" width="76" height="182" fill="#F2F2F2"/>
+    <rect x="444" y="72" width="86" height="182" fill="#F2F2F2"/>
+  </g>
+  <!-- Bold Stage Titles -->
+  <g id="stage-headers" font-size="8.5" font-weight="700" fill="#1A1A1A" text-anchor="middle">
+    <text x="100" y="64">Mid–late fetal</text>
+    <text x="223" y="64">Late infancy</text>
+    <text x="346" y="64">Late childhood</text>
+    <text x="414" y="64">Young adult</text>
+    <text x="487" y="64">Late adult</text>
+  </g>
+  <!-- Horizontal Dotted Gridlines -->
+  <g id="grid" stroke="#5A5750" stroke-width="0.65" stroke-dasharray="1.5,2.5">
+    <line x1="58" y1="78" x2="530" y2="78"/>
+    <line x1="58" y1="113" x2="530" y2="113"/>
+    <line x1="58" y1="148" x2="530" y2="148"/>
+    <line x1="58" y1="183" x2="530" y2="183"/>
+    <line x1="58" y1="218" x2="530" y2="218"/>
+  </g>
+  <!-- Confidence Ribbons (Pure Vector Semi-Transparent Polygons) -->
+  <g id="confidence-ribbons">
+    <path d="M 64,244 C 130,224 190,74 300,72 C 390,70 460,106 528,130 L 528,148 C 460,124 390,88 300,88 C 190,92 130,238 64,252 Z" fill="#B81D24" fill-opacity="0.14"/>
+    <path d="M 68,176 C 110,72 190,72 260,76 C 348,80 442,96 528,108 L 528,124 C 442,112 348,96 260,92 C 190,88 110,90 68,194 Z" fill="#4BA1D4" fill-opacity="0.14"/>
+    <path d="M 118,236 C 210,214 340,218 424,202 C 472,190 506,144 528,74 L 528,96 C 506,164 472,208 424,220 C 340,234 210,230 118,246 Z" fill="#0072B2" fill-opacity="0.14"/>
+  </g>
+  <!-- Smooth Main Curves -->
+  <g id="curves" fill="none" stroke-width="2.1" stroke-linecap="round">
+    <path d="M 64,248 C 130,231 190,83 300,80 C 390,79 460,115 528,139" stroke="#B81D24"/>
+    <path d="M 64,220 C 166,184 282,118 398,82 C 454,74 494,94 528,118" stroke="#4BA1D4"/>
+    <path d="M 68,185 C 110,81 190,80 260,84 C 348,88 442,104 528,116" stroke="#4BA1D4"/>
+    <path d="M 118,241 C 210,222 340,226 424,211 C 472,199 506,154 528,84" stroke="#0072B2"/>
+  </g>
+  <!-- Bold Black Bottom Baseline -->
+  <line x1="58" y1="254" x2="530" y2="254" stroke="#1A1A1A" stroke-width="1.6"/>
+  <!-- Axis Ticks & Labels -->
+  <g font-size="8.5" fill="#1A1A1A" text-anchor="end">
+    <text x="52" y="81">100</text>
+    <text x="52" y="116">80</text>
+    <text x="52" y="151">60</text>
+    <text x="52" y="186">40</text>
+    <text x="52" y="221">20</text>
+    <text x="52" y="257">0</text>
+  </g>
+  <text x="16" y="166" font-size="8.5" fill="#1A1A1A" transform="rotate(-90 16 166)" text-anchor="middle">Proportion of maximum (%)</text>
+  <g font-size="8.5" fill="#1A1A1A" text-anchor="middle">
+    <text x="118" y="269">0 (Birth)</text>
+    <text x="196" y="269">1</text>
+    <text x="312" y="269">6</text>
+    <text x="372" y="269">12</text>
+    <text x="444" y="269">40</text>
+    <text x="528" y="269">100</text>
+    <text x="294" y="288" font-weight="600">Age in years (log scale)</text>
+  </g>
+</svg>

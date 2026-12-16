@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="Inter, Liberation Sans, Helvetica, Arial, sans-serif">
+  <rect id="bg" x="0" y="0" width="560" height="300" fill="#FFFFFF"/>
+  <defs>
+    <linearGradient id="dot-div-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F2B4C"/>
+      <stop offset="25%" stop-color="#4BA1D4"/>
+      <stop offset="50%" stop-color="#F7F7F7"/>
+      <stop offset="75%" stop-color="#B81D24"/>
+      <stop offset="100%" stop-color="#B81D24"/>
+    </linearGradient>
+  </defs>
+  <!-- Header -->
+  <g id="header">
+    <text x="16" y="22" font-size="11" font-weight="700" fill="#1A1A1A" letter-spacing="0.4">SINGLE-CELL MODULE EXPRESSION DOTPLOT</text>
+    <text x="16" y="36" font-size="8.5" fill="#5A5750">Gene symbols strictly italicized; circle stroke 0.5 pt dark grey for crisp edges on white fill.</text>
+  </g>
+  <!-- Outer Plot Frame -->
+  <rect x="92" y="54" width="346" height="156" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.9"/>
+  <!-- Subtle horizontal row guides -->
+  <g stroke="#E5E5E5" stroke-width="0.6">
+    <line x1="92" y1="93" x2="438" y2="93"/>
+    <line x1="92" y1="132" x2="438" y2="132"/>
+    <line x1="92" y1="171" x2="438" y2="171"/>
+  </g>
+  <!-- Y-Axis Row Labels -->
+  <g font-size="8.5" fill="#1A1A1A" text-anchor="end">
+    <text x="84" y="76">Control</text>
+    <text x="84" y="115">Early inf.</text>
+    <text x="84" y="154">Peak</text>
+    <text x="84" y="193">Resolution</text>
+  </g>
+  <!-- Dot Matrix (4 rows x 9 genes) -->
+  <g id="dots" stroke="#4A4A4A" stroke-width="0.55">
+    <!-- Row 1: Control -->
+    <circle cx="114" cy="73" r="4.5" fill="#0F2B4C"/>
+    <circle cx="152" cy="73" r="4.0" fill="#0072B2"/>
+    <circle cx="190" cy="73" r="4.8" fill="#4BA1D4"/>
+    <circle cx="228" cy="73" r="5.2" fill="#DCE2E8"/>
+    <circle cx="266" cy="73" r="4.5" fill="#4BA1D4"/>
+    <circle cx="304" cy="73" r="4.0" fill="#0072B2"/>
+    <circle cx="342" cy="73" r="6.5" fill="#F7F7F7"/>
+    <circle cx="380" cy="73" r="5.5" fill="#DCE2E8"/>
+    <circle cx="418" cy="73" r="5.0" fill="#4BA1D4"/>
+    <!-- Row 2: Early inf -->
+    <circle cx="114" cy="112" r="10.5" fill="#B81D24"/>
+    <circle cx="152" cy="112" r="9.8" fill="#B81D24"/>
+    <circle cx="190" cy="112" r="9.2" fill="#B81D24"/>
+    <circle cx="228" cy="112" r="7.5" fill="#4BA1D4"/>
+    <circle cx="266" cy="112" r="6.8" fill="#F7F7F7"/>
+    <circle cx="304" cy="112" r="6.0" fill="#F7F7F7"/>
+    <circle cx="342" cy="112" r="5.5" fill="#4BA1D4"/>
+    <circle cx="380" cy="112" r="4.5" fill="#0072B2"/>
+    <circle cx="418" cy="112" r="4.2" fill="#0F2B4C"/>
+    <!-- Row 3: Peak -->
+    <circle cx="114" cy="151" r="8.2" fill="#B81D24"/>
+    <circle cx="152" cy="151" r="7.5" fill="#4BA1D4"/>
+    <circle cx="190" cy="151" r="7.0" fill="#F7F7F7"/>
+    <circle cx="228" cy="151" r="10.8" fill="#B81D24"/>
+    <circle cx="266" cy="151" r="10.2" fill="#B81D24"/>
+    <circle cx="304" cy="151" r="9.6" fill="#B81D24"/>
+    <circle cx="342" cy="151" r="7.4" fill="#4BA1D4"/>
+    <circle cx="380" cy="151" r="6.8" fill="#F7F7F7"/>
+    <circle cx="418" cy="151" r="6.2" fill="#DCE2E8"/>
+    <!-- Row 4: Resolution -->
+    <circle cx="114" cy="190" r="5.0" fill="#0072B2"/>
+    <circle cx="152" cy="190" r="4.8" fill="#4BA1D4"/>
+    <circle cx="190" cy="190" r="5.2" fill="#DCE2E8"/>
+    <circle cx="228" cy="190" r="5.5" fill="#4BA1D4"/>
+    <circle cx="266" cy="190" r="4.5" fill="#0F2B4C"/>
+    <circle cx="304" cy="190" r="5.0" fill="#0072B2"/>
+    <circle cx="342" cy="190" r="10.4" fill="#B81D24"/>
+    <circle cx="380" cy="190" r="9.8" fill="#B81D24"/>
+    <circle cx="418" cy="190" r="9.5" fill="#B81D24"/>
+  </g>
+  <!-- Italicized Gene Symbols -->
+  <g font-size="8.5" font-style="italic" fill="#1A1A1A" text-anchor="middle">
+    <text x="114" y="225">ISG15</text>
+    <text x="152" y="225">IFIT1</text>
+    <text x="190" y="225">MX1</text>
+    <text x="228" y="225">TNF</text>
+    <text x="266" y="225">IL1B</text>
+    <text x="304" y="225">CXCL8</text>
+    <text x="342" y="225">HMGN1</text>
+    <text x="380" y="225">PCNA</text>
+    <text x="418" y="225">MKI67</text>
+  </g>
+  <!-- Bottom Square Brackets Grouping Gene Modules -->
+  <g id="module-brackets" stroke="#1A1A1A" stroke-width="0.9" fill="none">
+    <polyline points="102,233 102,240 202,240 202,233"/>
+    <polyline points="216,233 216,240 316,240 316,233"/>
+    <polyline points="330,233 330,240 430,240 430,233"/>
+  </g>
+  <g font-size="8.5" font-weight="700" fill="#1A1A1A" text-anchor="middle">
+    <text x="152" y="255">Interferon</text>
+    <text x="266" y="255">Inflammatory</text>
+    <text x="380" y="255">Proliferation</text>
+  </g>
+  <!-- Right Legend: % Expressing + Diverging Scale -->
+  <g id="legend-right">
+    <text x="456" y="66" font-size="8" font-weight="700" fill="#1A1A1A">% expressing</text>
+    <circle cx="468" cy="84" r="4" fill="#B9C3CE" stroke="#4A4A4A" stroke-width="0.55"/>
+    <text x="486" y="87" font-size="8" fill="#1A1A1A">25</text>
+    <circle cx="468" cy="102" r="6" fill="#B9C3CE" stroke="#4A4A4A" stroke-width="0.55"/>
+    <text x="486" y="105" font-size="8" fill="#1A1A1A">50</text>
+    <circle cx="468" cy="123" r="8" fill="#B9C3CE" stroke="#4A4A4A" stroke-width="0.55"/>
+    <text x="486" y="126" font-size="8" fill="#1A1A1A">75</text>
+    <circle cx="468" cy="147" r="10" fill="#B9C3CE" stroke="#4A4A4A" stroke-width="0.55"/>
+    <text x="486" y="150" font-size="8" fill="#1A1A1A">100</text>
+
+    <text x="456" y="178" font-size="8" font-weight="700" fill="#1A1A1A">Scaled expr.</text>
+    <rect x="456" y="184" width="84" height="10" fill="url(#dot-div-grad)" stroke="#1A1A1A" stroke-width="0.6"/>
+    <text x="456" y="206" font-size="7.5" fill="#1A1A1A">-1</text>
+    <text x="498" y="206" font-size="7.5" fill="#1A1A1A" text-anchor="middle">0</text>
+    <text x="540" y="206" font-size="7.5" fill="#1A1A1A" text-anchor="end">+1</text>
+  </g>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="Inter, Liberation Sans, Helvetica, Arial, sans-serif">
+  <rect id="bg" x="0" y="0" width="560" height="300" fill="#FFFFFF"/>
+  <defs>
+    <linearGradient id="corr-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B81D24"/>
+      <stop offset="25%" stop-color="#DF8676"/>
+      <stop offset="50%" stop-color="#F5F5F5"/>
+      <stop offset="75%" stop-color="#5B9BD5"/>
+      <stop offset="100%" stop-color="#0F2B4C"/>
+    </linearGradient>
+  </defs>
+  <!-- Header -->
+  <g id="header">
+    <text x="16" y="22" font-size="11" font-weight="700" fill="#1A1A1A" letter-spacing="0.4">IMMUNE FACTOR CORRELATION MATRIX</text>
+    <text x="16" y="36" font-size="8.5" fill="#5A5750">Lower triangle removes mirror duplication; crisp white gaps delineate functional factor blocks.</text>
+  </g>
+  <!-- Left Square Grouping Brackets -->
+  <g id="left-brackets" stroke="#1A1A1A" stroke-width="0.9" fill="none">
+    <polyline points="82,58 74,58 74,132 82,132"/>
+    <polyline points="82,148 74,148 74,246 82,246"/>
+  </g>
+  <g font-size="8.5" font-weight="700" fill="#1A1A1A" text-anchor="middle">
+    <text x="58" y="96" transform="rotate(-90 58 96)">Innate</text>
+    <text x="58" y="198" transform="rotate(-90 58 198)">Adaptive</text>
+  </g>
+  <!-- Row Labels -->
+  <g font-size="8.5" fill="#1A1A1A" text-anchor="end">
+    <text x="148" y="72">IFN-α</text>
+    <text x="148" y="98">Monocyte</text>
+    <text x="148" y="124">Neutrophil</text>
+    <text x="148" y="160">Th1 cell</text>
+    <text x="148" y="186">B cell</text>
+    <text x="148" y="212">Plasma</text>
+    <text x="148" y="238">Treg</text>
+  </g>
+  <!-- Lower-Triangular Matrix Cells (Block 1: rows 0-2, Block 2: rows 3-6, 8px white gap) -->
+  <g id="matrix-cells" stroke="#FFFFFF" stroke-width="1.2">
+    <!-- Row 0 (col 0) -->
+    <rect x="156" y="56" width="26" height="24" fill="#0F2B4C"/>
+    <!-- Row 1 (cols 0-1) -->
+    <rect x="156" y="82" width="26" height="24" fill="#2B74B1"/>
+    <rect x="184" y="82" width="26" height="24" fill="#0F2B4C"/>
+    <!-- Row 2 (cols 0-2) -->
+    <rect x="156" y="108" width="26" height="24" fill="#6AA8D9"/>
+    <rect x="184" y="108" width="26" height="24" fill="#0072B2"/>
+    <rect x="212" y="108" width="26" height="24" fill="#0F2B4C"/>
+    <!-- White gap of 10px before Block 2 -->
+    <!-- Row 3 (cols 0-3) -->
+    <rect x="156" y="144" width="26" height="24" fill="#E39A8B"/>
+    <rect x="184" y="144" width="26" height="24" fill="#F2D2CA"/>
+    <rect x="212" y="144" width="26" height="24" fill="#961720"/>
+    <rect x="248" y="144" width="26" height="24" fill="#0F2B4C"/>
+    <!-- Row 4 (cols 0-4) -->
+    <rect x="156" y="170" width="26" height="24" fill="#F5F5F5"/>
+    <rect x="184" y="170" width="26" height="24" fill="#E8B0A4"/>
+    <rect x="212" y="170" width="26" height="24" fill="#B81D24"/>
+    <rect x="248" y="170" width="26" height="24" fill="#0072B2"/>
+    <rect x="276" y="170" width="26" height="24" fill="#0F2B4C"/>
+    <!-- Row 5 (cols 0-5) -->
+    <rect x="156" y="196" width="26" height="24" fill="#D5E8F5"/>
+    <rect x="184" y="196" width="26" height="24" fill="#F5F5F5"/>
+    <rect x="212" y="196" width="26" height="24" fill="#DF8676"/>
+    <rect x="248" y="196" width="26" height="24" fill="#6AA8D9"/>
+    <rect x="276" y="196" width="26" height="24" fill="#2B74B1"/>
+    <rect x="304" y="196" width="26" height="24" fill="#0F2B4C"/>
+    <!-- Row 6 (cols 0-6) -->
+    <rect x="156" y="222" width="26" height="24" fill="#961720"/>
+    <rect x="184" y="222" width="26" height="24" fill="#B81D24"/>
+    <rect x="212" y="222" width="26" height="24" fill="#DF8676"/>
+    <rect x="248" y="222" width="26" height="24" fill="#F5F5F5"/>
+    <rect x="276" y="222" width="26" height="24" fill="#6AA8D9"/>
+    <rect x="304" y="222" width="26" height="24" fill="#0072B2"/>
+    <rect x="332" y="222" width="26" height="24" fill="#0F2B4C"/>
+  </g>
+  <!-- Cell Value Callouts on Key Correlations -->
+  <g font-size="7.5" font-weight="600" text-anchor="middle">
+    <text x="169" y="97" fill="#FFFFFF">0.78</text>
+    <text x="225" y="185" fill="#FFFFFF">-0.84</text>
+    <text x="197" y="237" fill="#FFFFFF">-0.81</text>
+    <text x="289" y="211" fill="#FFFFFF">0.74</text>
+  </g>
+  <!-- Column Labels -->
+  <g font-size="8" fill="#1A1A1A" text-anchor="middle">
+    <text x="169" y="262">IFN-α</text>
+    <text x="197" y="262">Mono</text>
+    <text x="225" y="262">Neut</text>
+    <text x="261" y="262">Th1</text>
+    <text x="289" y="262">B cell</text>
+    <text x="317" y="262">Plasma</text>
+    <text x="345" y="262">Treg</text>
+  </g>
+  <!-- Compact Horizontal Colorbar in Open Right Space -->
+  <g id="colorbar">
+    <text x="396" y="96" font-size="8.5" font-weight="700" fill="#1A1A1A">Pearson <tspan font-style="italic">r</tspan></text>
+    <rect x="396" y="104" width="132" height="11" fill="url(#corr-grad)" stroke="#1A1A1A" stroke-width="0.65"/>
+    <g font-size="8" fill="#1A1A1A">
+      <text x="396" y="127">-1.0</text>
+      <text x="462" y="127" text-anchor="middle">0</text>
+      <text x="528" y="127" text-anchor="end">+1.0</text>
+    </g>
+    <text x="396" y="150" font-size="8" fill="#5A5750">White gaps separate innate vs.</text>
+    <text x="396" y="162" font-size="8" fill="#5A5750">adaptive immune factor clusters.</text>
+  </g>
+</svg>

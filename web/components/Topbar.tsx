@@ -5,12 +5,12 @@ import { usePathname } from 'next/navigation';
 import { getDict, localeHref, switchLocalePath, type Locale } from '@/lib/i18n';
 import { IconExternal } from '@/components/Icons';
 
-const TABS: { path: string; key: 'home' | 'search' | 'references' | 'stats' | 'chat' }[] = [
+const TABS: { path: string; key: 'home' | 'search' | 'references' | 'stats' | 'skill' }[] = [
   { path: '/', key: 'home' },
   { path: '/busca', key: 'search' },
   { path: '/referencias', key: 'references' },
   { path: '/estatisticas', key: 'stats' },
-  { path: '/chat', key: 'chat' },
+  { path: '/skill', key: 'skill' },
 ];
 
 export default function Topbar({ locale }: { locale: Locale }) {

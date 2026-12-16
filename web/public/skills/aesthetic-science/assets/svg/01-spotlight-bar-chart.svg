@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="Inter, Liberation Sans, Helvetica, Arial, sans-serif">
+  <rect id="bg" x="0" y="0" width="560" height="300" fill="#FFFFFF"/>
+  <!-- Panel Header -->
+  <g id="header">
+    <text x="16" y="24" font-size="11" font-weight="700" fill="#1A1A1A" letter-spacing="0.4">PREPRINT GROWTH SPOTLIGHT</text>
+    <text x="16" y="38" font-size="8.5" fill="#5A5750">Prior baseline intervals in neutral cool greys; focal period highlighted in deep crimson (#B81D24).</text>
+  </g>
+  <!-- Left Sub-chart: Paired Vertical Bars -->
+  <g id="left-vertical-bars">
+    <text x="20" y="60" font-size="9" font-weight="700" fill="#1A1A1A">bioRxiv: 2019 vs 2020</text>
+    <!-- Legend -->
+    <rect x="20" y="68" width="8" height="8" fill="#B9C3CE"/>
+    <text x="32" y="75" font-size="8" fill="#1A1A1A">Mar–Apr 2019</text>
+    <rect x="96" y="68" width="8" height="8" fill="#B81D24"/>
+    <text x="108" y="75" font-size="8" fill="#1A1A1A">Mar–Apr 2020</text>
+    <!-- Dotted horizontal gridlines -->
+    <g id="left-grid" stroke="#5A5750" stroke-width="0.65" stroke-dasharray="1.5,2.5">
+      <line x1="42" y1="96" x2="238" y2="96"/>
+      <line x1="42" y1="142" x2="238" y2="142"/>
+      <line x1="42" y1="188" x2="238" y2="188"/>
+      <line x1="42" y1="234" x2="238" y2="234"/>
+    </g>
+    <!-- Y-axis labels -->
+    <g font-size="8.5" fill="#1A1A1A" text-anchor="end">
+      <text x="36" y="99">3.0</text>
+      <text x="36" y="145">2.0</text>
+      <text x="36" y="191">1.0</text>
+      <text x="36" y="237">0</text>
+    </g>
+    <text x="12" y="168" font-size="8.5" fill="#1A1A1A" transform="rotate(-90 12 168)" text-anchor="middle">Authors (thousands)</text>
+    <!-- Bars: Female -->
+    <rect x="64" y="196" width="26" height="38" fill="#B9C3CE"/>
+    <rect x="94" y="186" width="26" height="48" fill="#B81D24"/>
+    <text x="107" y="179" font-size="8.5" font-weight="700" fill="#1A1A1A" text-anchor="middle">+24.2%</text>
+    <text x="92" y="250" font-size="8.5" fill="#1A1A1A" text-anchor="middle">Female</text>
+    <!-- Bars: Male -->
+    <rect x="156" y="142" width="26" height="92" fill="#B9C3CE"/>
+    <rect x="186" y="114" width="26" height="120" fill="#B81D24"/>
+    <text x="199" y="107" font-size="8.5" font-weight="700" fill="#1A1A1A" text-anchor="middle">+26.0%</text>
+    <text x="184" y="250" font-size="8.5" fill="#1A1A1A" text-anchor="middle">Male</text>
+    <!-- Bold zero baseline -->
+    <line x1="42" y1="234" x2="238" y2="234" stroke="#1A1A1A" stroke-width="1.6"/>
+  </g>
+
+  <!-- Subtle vertical divider -->
+  <line x1="262" y1="54" x2="262" y2="270" stroke="#E5E5E5" stroke-width="0.9"/>
+
+  <!-- Right Sub-chart: Horizontal 4-Period Grouped Bars -->
+  <g id="right-horizontal-bars">
+    <text x="280" y="60" font-size="9" font-weight="700" fill="#1A1A1A">First-author share across 4 intervals</text>
+    <!-- Compact 4-step legend -->
+    <rect x="280" y="68" width="7" height="7" fill="#DCE2E8"/>
+    <text x="290" y="74.5" font-size="7.5" fill="#5A5750">P1</text>
+    <rect x="312" y="68" width="7" height="7" fill="#B9C3CE"/>
+    <text x="322" y="74.5" font-size="7.5" fill="#5A5750">P2</text>
+    <rect x="344" y="68" width="7" height="7" fill="#8A99A8"/>
+    <text x="354" y="74.5" font-size="7.5" fill="#5A5750">P3</text>
+    <rect x="376" y="68" width="7" height="7" fill="#B81D24"/>
+    <text x="386" y="74.5" font-size="7.5" font-weight="700" fill="#1A1A1A">Focal (P4)</text>
+
+    <!-- Dotted vertical gridlines -->
+    <g stroke="#5A5750" stroke-width="0.65" stroke-dasharray="1.5,2.5">
+      <line x1="392" y1="90" x2="392" y2="242"/>
+      <line x1="444" y1="90" x2="444" y2="242"/>
+      <line x1="496" y1="90" x2="496" y2="242"/>
+      <line x1="544" y1="90" x2="544" y2="242"/>
+    </g>
+
+    <!-- Group 1: EarthArXiv -->
+    <text x="334" y="114" font-size="8.5" fill="#1A1A1A" text-anchor="end">EarthArXiv</text>
+    <rect x="340" y="94" width="76" height="8" fill="#DCE2E8"/>
+    <rect x="340" y="103" width="110" height="8" fill="#B9C3CE"/>
+    <rect x="340" y="112" width="132" height="8" fill="#8A99A8"/>
+    <rect x="340" y="121" width="68" height="8" fill="#B81D24"/>
+
+    <!-- Group 2: medRxiv -->
+    <text x="334" y="164" font-size="8.5" fill="#1A1A1A" text-anchor="end">medRxiv</text>
+    <rect x="340" y="144" width="174" height="8" fill="#DCE2E8"/>
+    <rect x="340" y="153" width="156" height="8" fill="#B9C3CE"/>
+    <rect x="340" y="162" width="174" height="8" fill="#8A99A8"/>
+    <rect x="340" y="171" width="114" height="8" fill="#B81D24"/>
+
+    <!-- Group 3: bioRxiv -->
+    <text x="334" y="214" font-size="8.5" fill="#1A1A1A" text-anchor="end">bioRxiv</text>
+    <rect x="340" y="194" width="158" height="8" fill="#DCE2E8"/>
+    <rect x="340" y="203" width="160" height="8" fill="#B9C3CE"/>
+    <rect x="340" y="212" width="156" height="8" fill="#8A99A8"/>
+    <rect x="340" y="221" width="162" height="8" fill="#B81D24"/>
+
+    <!-- Bold vertical zero spine -->
+    <line x1="340" y1="90" x2="340" y2="244" stroke="#1A1A1A" stroke-width="1.6"/>
+
+    <!-- X-axis ticks & labels -->
+    <g font-size="8.5" fill="#1A1A1A" text-anchor="middle">
+      <text x="340" y="258">0</text>
+      <text x="392" y="258">10</text>
+      <text x="444" y="258">20</text>
+      <text x="496" y="258">30</text>
+      <text x="544" y="258">40</text>
+      <text x="442" y="276" font-weight="600">Female first author (%)</text>
+    </g>
+  </g>
+</svg>

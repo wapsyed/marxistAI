@@ -1,0 +1,384 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink"   viewBox="0 0 345.6 198" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-09T01:15:32.047024</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="cbstack_figure_1">
+  <g id="cbstack_patch_1">
+   <path d="M 0 198 
+L 345.6 198 
+L 345.6 0 
+L 0 0 
+z
+" style="fill: var(--cb-bg, #FFFFFF)"/>
+  </g>
+  <g id="cbstack_axes_1">
+   <g id="cbstack_patch_2">
+    <path d="M 36.728818 178.231182 
+L 337.6 178.231182 
+L 337.6 25.2 
+L 36.728818 25.2 
+z
+" style="fill: var(--cb-bg, #FFFFFF)"/>
+   </g>
+   <g id="cbstack_matplotlib.axis_1">
+    <g id="cbstack_xtick_1">
+     <g id="cbstack_line2d_1"/>
+     <g id="cbstack_text_1">
+      <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="67.723686" y="187.919414" transform="rotate(-0 67.723686 187.919414)">1980s</text>
+     </g>
+    </g>
+    <g id="cbstack_xtick_2">
+     <g id="cbstack_line2d_2"/>
+     <g id="cbstack_text_2">
+      <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="127.444048" y="187.919414" transform="rotate(-0 127.444048 187.919414)">1990s</text>
+     </g>
+    </g>
+    <g id="cbstack_xtick_3">
+     <g id="cbstack_line2d_3"/>
+     <g id="cbstack_text_3">
+      <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="187.164409" y="187.919414" transform="rotate(-0 187.164409 187.919414)">2000s</text>
+     </g>
+    </g>
+    <g id="cbstack_xtick_4">
+     <g id="cbstack_line2d_4"/>
+     <g id="cbstack_text_4">
+      <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="246.884771" y="187.919414" transform="rotate(-0 246.884771 187.919414)">2010s</text>
+     </g>
+    </g>
+    <g id="cbstack_xtick_5">
+     <g id="cbstack_line2d_5"/>
+     <g id="cbstack_text_5">
+      <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="306.605132" y="187.919414" transform="rotate(-0 306.605132 187.919414)">2020s</text>
+     </g>
+    </g>
+   </g>
+   <g id="cbstack_matplotlib.axis_2">
+    <g id="cbstack_ytick_1">
+     <g id="cbstack_line2d_6">
+      <path d="M 36.728818 178.231182 
+L 337.6 178.231182 
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: none; stroke-dasharray: 0.7,1.155; stroke-dashoffset: 0; stroke: #5a5750; stroke-width: 0.7"/>
+     </g>
+     <g id="cbstack_line2d_7"/>
+     <g id="cbstack_text_6">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.228818" y="181.143291" transform="rotate(-0 33.228818 181.143291)">0</text>
+     </g>
+    </g>
+    <g id="cbstack_ytick_2">
+     <g id="cbstack_line2d_8">
+      <path d="M 36.728818 142.138922 
+L 337.6 142.138922 
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: none; stroke-dasharray: 0.7,1.155; stroke-dashoffset: 0; stroke: #5a5750; stroke-width: 0.7"/>
+     </g>
+     <g id="cbstack_line2d_9"/>
+     <g id="cbstack_text_7">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.228818" y="145.051031" transform="rotate(-0 33.228818 145.051031)">25</text>
+     </g>
+    </g>
+    <g id="cbstack_ytick_3">
+     <g id="cbstack_line2d_10">
+      <path d="M 36.728818 106.046662 
+L 337.6 106.046662 
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: none; stroke-dasharray: 0.7,1.155; stroke-dashoffset: 0; stroke: #5a5750; stroke-width: 0.7"/>
+     </g>
+     <g id="cbstack_line2d_11"/>
+     <g id="cbstack_text_8">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.228818" y="108.958771" transform="rotate(-0 33.228818 108.958771)">50</text>
+     </g>
+    </g>
+    <g id="cbstack_ytick_4">
+     <g id="cbstack_line2d_12">
+      <path d="M 36.728818 69.954402 
+L 337.6 69.954402 
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: none; stroke-dasharray: 0.7,1.155; stroke-dashoffset: 0; stroke: #5a5750; stroke-width: 0.7"/>
+     </g>
+     <g id="cbstack_line2d_13"/>
+     <g id="cbstack_text_9">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.228818" y="72.866512" transform="rotate(-0 33.228818 72.866512)">75</text>
+     </g>
+    </g>
+    <g id="cbstack_ytick_5">
+     <g id="cbstack_line2d_14">
+      <path d="M 36.728818 33.862142 
+L 337.6 33.862142 
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: none; stroke-dasharray: 0.7,1.155; stroke-dashoffset: 0; stroke: #5a5750; stroke-width: 0.7"/>
+     </g>
+     <g id="cbstack_line2d_15"/>
+     <g id="cbstack_text_10">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.228818" y="36.774252" transform="rotate(-0 33.228818 36.774252)">100</text>
+     </g>
+    </g>
+    <g id="cbstack_text_11">
+     <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="14.09375" y="101.715591" transform="rotate(-90 14.09375 101.715591)">Share (%)</text>
+    </g>
+   </g>
+   <g id="cbstack_patch_3">
+    <path d="M 36.728818 178.231182 
+L 337.6 178.231182 
+" style="fill: none; stroke: #1a1a1a; stroke-width: 1.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="cbstack_patch_4">
+    <path d="M 50.404781 178.231182 
+L 85.042591 178.231182 
+L 85.042591 129.145708 
+L 50.404781 129.145708 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c0, #DCE2E8); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_5">
+    <path d="M 110.125143 178.231182 
+L 144.762952 178.231182 
+L 144.762952 137.807851 
+L 110.125143 137.807851 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c0, #DCE2E8); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_6">
+    <path d="M 169.845504 178.231182 
+L 204.483314 178.231182 
+L 204.483314 146.469993 
+L 169.845504 146.469993 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c0, #DCE2E8); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_7">
+    <path d="M 229.565866 178.231182 
+L 264.203676 178.231182 
+L 264.203676 152.244755 
+L 229.565866 152.244755 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c0, #DCE2E8); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_8">
+    <path d="M 289.286227 178.231182 
+L 323.924037 178.231182 
+L 323.924037 158.019516 
+L 289.286227 158.019516 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c0, #DCE2E8); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_9">
+    <path d="M 50.404781 129.145708 
+L 85.042591 129.145708 
+L 85.042591 100.2719 
+L 50.404781 100.2719 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c1, #B9C3CE); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_10">
+    <path d="M 110.125143 137.807851 
+L 144.762952 137.807851 
+L 144.762952 107.490352 
+L 110.125143 107.490352 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c1, #B9C3CE); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_11">
+    <path d="M 169.845504 146.469993 
+L 204.483314 146.469993 
+L 204.483314 119.039876 
+L 169.845504 119.039876 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c1, #B9C3CE); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_12">
+    <path d="M 229.565866 152.244755 
+L 264.203676 152.244755 
+L 264.203676 127.702018 
+L 229.565866 127.702018 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c1, #B9C3CE); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_13">
+    <path d="M 289.286227 158.019516 
+L 323.924037 158.019516 
+L 323.924037 136.36416 
+L 289.286227 136.36416 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c1, #B9C3CE); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_14">
+    <path d="M 50.404781 100.2719 
+L 85.042591 100.2719 
+L 85.042591 77.172854 
+L 50.404781 77.172854 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c2, #8A99A8); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_15">
+    <path d="M 110.125143 107.490352 
+L 144.762952 107.490352 
+L 144.762952 82.947616 
+L 110.125143 82.947616 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c2, #8A99A8); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_16">
+    <path d="M 169.845504 119.039876 
+L 204.483314 119.039876 
+L 204.483314 93.053448 
+L 169.845504 93.053448 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c2, #8A99A8); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_17">
+    <path d="M 229.565866 127.702018 
+L 264.203676 127.702018 
+L 264.203676 103.159281 
+L 229.565866 103.159281 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c2, #8A99A8); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_18">
+    <path d="M 289.286227 136.36416 
+L 323.924037 136.36416 
+L 323.924037 113.265114 
+L 289.286227 113.265114 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c2, #8A99A8); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_19">
+    <path d="M 50.404781 77.172854 
+L 85.042591 77.172854 
+L 85.042591 59.848569 
+L 50.404781 59.848569 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c3, #56B4E9); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_20">
+    <path d="M 110.125143 82.947616 
+L 144.762952 82.947616 
+L 144.762952 62.73595 
+L 110.125143 62.73595 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c3, #56B4E9); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_21">
+    <path d="M 169.845504 93.053448 
+L 204.483314 93.053448 
+L 204.483314 69.954402 
+L 169.845504 69.954402 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c3, #56B4E9); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_22">
+    <path d="M 229.565866 103.159281 
+L 264.203676 103.159281 
+L 264.203676 77.172854 
+L 229.565866 77.172854 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c3, #56B4E9); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_23">
+    <path d="M 289.286227 113.265114 
+L 323.924037 113.265114 
+L 323.924037 85.834996 
+L 289.286227 85.834996 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c3, #56B4E9); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_24">
+    <path d="M 50.404781 59.848569 
+L 85.042591 59.848569 
+L 85.042591 45.411665 
+L 50.404781 45.411665 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c4, #0072B2); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_25">
+    <path d="M 110.125143 62.73595 
+L 144.762952 62.73595 
+L 144.762952 46.855356 
+L 110.125143 46.855356 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c4, #0072B2); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_26">
+    <path d="M 169.845504 69.954402 
+L 204.483314 69.954402 
+L 204.483314 51.186427 
+L 169.845504 51.186427 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c4, #0072B2); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_27">
+    <path d="M 229.565866 77.172854 
+L 264.203676 77.172854 
+L 264.203676 55.517498 
+L 229.565866 55.517498 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c4, #0072B2); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_28">
+    <path d="M 289.286227 85.834996 
+L 323.924037 85.834996 
+L 323.924037 61.29226 
+L 289.286227 61.29226 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c4, #0072B2); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_29">
+    <path d="M 50.404781 45.411665 
+L 85.042591 45.411665 
+L 85.042591 33.862142 
+L 50.404781 33.862142 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c5, #E4572E); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_30">
+    <path d="M 110.125143 46.855356 
+L 144.762952 46.855356 
+L 144.762952 33.862142 
+L 110.125143 33.862142 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c5, #E4572E); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_31">
+    <path d="M 169.845504 51.186427 
+L 204.483314 51.186427 
+L 204.483314 33.862142 
+L 169.845504 33.862142 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c5, #E4572E); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_32">
+    <path d="M 229.565866 55.517498 
+L 264.203676 55.517498 
+L 264.203676 33.862142 
+L 229.565866 33.862142 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c5, #E4572E); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_patch_33">
+    <path d="M 289.286227 61.29226 
+L 323.924037 61.29226 
+L 323.924037 33.862142 
+L 289.286227 33.862142 
+z
+" clip-path="url(#cbstack_pffb7857f63)" style="fill: var(--cb-c5, #E4572E); stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbstack_text_12">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="36.728818" y="15.2" transform="rotate(-0 36.728818 15.2)">d  Proportional composition stack (adjacent contrast)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="cbstack_pffb7857f63">
+   <rect x="36.728818" y="25.2" width="300.871182" height="153.031182"/>
+  </clipPath>
+ </defs>
+</svg>

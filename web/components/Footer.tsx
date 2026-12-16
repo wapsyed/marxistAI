@@ -9,7 +9,7 @@ export default function Footer({ locale }: { locale: Locale }) {
     { path: '/busca', label: dict.nav.search },
     { path: '/referencias', label: dict.nav.references },
     { path: '/estatisticas', label: dict.nav.stats },
-    { path: '/chat', label: dict.nav.chat },
+    { path: '/skill', label: dict.nav.skill },
   ];
   return (
     <footer className="site-footer">

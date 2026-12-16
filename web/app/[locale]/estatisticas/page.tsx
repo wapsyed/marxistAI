@@ -60,10 +60,6 @@ export default async function StatsPage({ params }: Props) {
           <span className="kpi-label">{s.kpi.words}</span>
         </div>
         <div className="kpi">
-          <span className="kpi-num">{compactNumber(stats.chunks, locale)}</span>
-          <span className="kpi-label">{s.kpi.chunks}</span>
-        </div>
-        <div className="kpi">
           <span className="kpi-num">{stats.authors}</span>
           <span className="kpi-label">{s.kpi.authors}</span>
         </div>

@@ -1,0 +1,447 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink"   viewBox="0 0 345.6 198" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-09T01:15:31.859844</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="cbheat_figure_1">
+  <g id="cbheat_patch_1">
+   <path d="M 0 198 
+L 345.6 198 
+L 345.6 0 
+L 0 0 
+z
+" style="fill: var(--cb-bg, #FFFFFF)"/>
+  </g>
+  <g id="cbheat_axes_1">
+   <g id="cbheat_patch_2">
+    <path d="M 36.7 179.015625 
+L 337.6 179.015625 
+L 337.6 25.2 
+L 36.7 25.2 
+z
+" style="fill: var(--cb-bg, #FFFFFF)"/>
+   </g>
+   <g id="cbheat_matplotlib.axis_1">
+    <g id="cbheat_xtick_1">
+     <g id="cbheat_line2d_1"/>
+     <g id="cbheat_text_1">
+      <text style="font-style: italic; font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="61.775" y="188.339844" transform="rotate(-0 61.775 188.339844)">ISG15</text>
+     </g>
+    </g>
+    <g id="cbheat_xtick_2">
+     <g id="cbheat_line2d_2"/>
+     <g id="cbheat_text_2">
+      <text style="font-style: italic; font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="111.925" y="188.339844" transform="rotate(-0 111.925 188.339844)">IFIT1</text>
+     </g>
+    </g>
+    <g id="cbheat_xtick_3">
+     <g id="cbheat_line2d_3"/>
+     <g id="cbheat_text_3">
+      <text style="font-style: italic; font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="162.075" y="188.339844" transform="rotate(-0 162.075 188.339844)">MX1</text>
+     </g>
+    </g>
+    <g id="cbheat_xtick_4">
+     <g id="cbheat_line2d_4"/>
+     <g id="cbheat_text_4">
+      <text style="font-style: italic; font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="212.225" y="188.339844" transform="rotate(-0 212.225 188.339844)">TNF</text>
+     </g>
+    </g>
+    <g id="cbheat_xtick_5">
+     <g id="cbheat_line2d_5"/>
+     <g id="cbheat_text_5">
+      <text style="font-style: italic; font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="262.375" y="188.339844" transform="rotate(-0 262.375 188.339844)">IL1B</text>
+     </g>
+    </g>
+    <g id="cbheat_xtick_6">
+     <g id="cbheat_line2d_6"/>
+     <g id="cbheat_text_6">
+      <text style="font-style: italic; font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="312.525" y="188.339844" transform="rotate(-0 312.525 188.339844)">HMGN1</text>
+     </g>
+    </g>
+   </g>
+   <g id="cbheat_matplotlib.axis_2">
+    <g id="cbheat_ytick_1">
+     <g id="cbheat_line2d_7"/>
+     <g id="cbheat_text_7">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.2" y="166.546172" transform="rotate(-0 33.2 166.546172)">Resol.</text>
+     </g>
+    </g>
+    <g id="cbheat_ytick_2">
+     <g id="cbheat_line2d_8"/>
+     <g id="cbheat_text_8">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.2" y="135.783047" transform="rotate(-0 33.2 135.783047)">Late</text>
+     </g>
+    </g>
+    <g id="cbheat_ytick_3">
+     <g id="cbheat_line2d_9"/>
+     <g id="cbheat_text_9">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.2" y="105.019922" transform="rotate(-0 33.2 105.019922)">Peak</text>
+     </g>
+    </g>
+    <g id="cbheat_ytick_4">
+     <g id="cbheat_line2d_10"/>
+     <g id="cbheat_text_10">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.2" y="74.256797" transform="rotate(-0 33.2 74.256797)">Early</text>
+     </g>
+    </g>
+    <g id="cbheat_ytick_5">
+     <g id="cbheat_line2d_11"/>
+     <g id="cbheat_text_11">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.2" y="43.493672" transform="rotate(-0 33.2 43.493672)">Control</text>
+     </g>
+    </g>
+   </g>
+   <g id="cbheat_patch_3">
+    <path d="M 36.7 55.963125 
+L 86.85 55.963125 
+L 86.85 25.2 
+L 36.7 25.2 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c0, #DCE2E8); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_4">
+    <path d="M 86.85 55.963125 
+L 137 55.963125 
+L 137 25.2 
+L 86.85 25.2 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c1, #B9C3CE); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_5">
+    <path d="M 137 55.963125 
+L 187.15 55.963125 
+L 187.15 25.2 
+L 137 25.2 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c2, #8A99A8); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_6">
+    <path d="M 187.15 55.963125 
+L 237.3 55.963125 
+L 237.3 25.2 
+L 187.15 25.2 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c3, #56B4E9); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_7">
+    <path d="M 237.3 55.963125 
+L 287.45 55.963125 
+L 287.45 25.2 
+L 237.3 25.2 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c4, #0072B2); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_8">
+    <path d="M 287.45 55.963125 
+L 337.6 55.963125 
+L 337.6 25.2 
+L 287.45 25.2 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c5, #E4572E); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_9">
+    <path d="M 36.7 86.72625 
+L 86.85 86.72625 
+L 86.85 55.963125 
+L 36.7 55.963125 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c1, #B9C3CE); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_10">
+    <path d="M 86.85 86.72625 
+L 137 86.72625 
+L 137 55.963125 
+L 86.85 55.963125 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c0, #DCE2E8); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_11">
+    <path d="M 137 86.72625 
+L 187.15 86.72625 
+L 187.15 55.963125 
+L 137 55.963125 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c1, #B9C3CE); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_12">
+    <path d="M 187.15 86.72625 
+L 237.3 86.72625 
+L 237.3 55.963125 
+L 187.15 55.963125 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c2, #8A99A8); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_13">
+    <path d="M 237.3 86.72625 
+L 287.45 86.72625 
+L 287.45 55.963125 
+L 237.3 55.963125 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c5, #E4572E); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_14">
+    <path d="M 287.45 86.72625 
+L 337.6 86.72625 
+L 337.6 55.963125 
+L 287.45 55.963125 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c4, #0072B2); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_15">
+    <path d="M 36.7 117.489375 
+L 86.85 117.489375 
+L 86.85 86.72625 
+L 36.7 86.72625 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c2, #8A99A8); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_16">
+    <path d="M 86.85 117.489375 
+L 137 117.489375 
+L 137 86.72625 
+L 86.85 86.72625 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c1, #B9C3CE); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_17">
+    <path d="M 137 117.489375 
+L 187.15 117.489375 
+L 187.15 86.72625 
+L 137 86.72625 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c3, #56B4E9); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_18">
+    <path d="M 187.15 117.489375 
+L 237.3 117.489375 
+L 237.3 86.72625 
+L 187.15 86.72625 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c4, #0072B2); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_19">
+    <path d="M 237.3 117.489375 
+L 287.45 117.489375 
+L 287.45 86.72625 
+L 237.3 86.72625 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c5, #E4572E); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_20">
+    <path d="M 287.45 117.489375 
+L 337.6 117.489375 
+L 337.6 86.72625 
+L 287.45 86.72625 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c3, #56B4E9); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_21">
+    <path d="M 36.7 148.2525 
+L 86.85 148.2525 
+L 86.85 117.489375 
+L 36.7 117.489375 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c3, #56B4E9); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_22">
+    <path d="M 86.85 148.2525 
+L 137 148.2525 
+L 137 117.489375 
+L 86.85 117.489375 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c2, #8A99A8); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_23">
+    <path d="M 137 148.2525 
+L 187.15 148.2525 
+L 187.15 117.489375 
+L 137 117.489375 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c4, #0072B2); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_24">
+    <path d="M 187.15 148.2525 
+L 237.3 148.2525 
+L 237.3 117.489375 
+L 187.15 117.489375 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c5, #E4572E); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_25">
+    <path d="M 237.3 148.2525 
+L 287.45 148.2525 
+L 287.45 117.489375 
+L 237.3 117.489375 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c3, #56B4E9); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_26">
+    <path d="M 287.45 148.2525 
+L 337.6 148.2525 
+L 337.6 117.489375 
+L 287.45 117.489375 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c2, #8A99A8); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_27">
+    <path d="M 36.7 179.015625 
+L 86.85 179.015625 
+L 86.85 148.2525 
+L 36.7 148.2525 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c5, #E4572E); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_28">
+    <path d="M 86.85 179.015625 
+L 137 179.015625 
+L 137 148.2525 
+L 86.85 148.2525 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c4, #0072B2); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_29">
+    <path d="M 137 179.015625 
+L 187.15 179.015625 
+L 187.15 148.2525 
+L 137 148.2525 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c3, #56B4E9); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_30">
+    <path d="M 187.15 179.015625 
+L 237.3 179.015625 
+L 237.3 148.2525 
+L 187.15 148.2525 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c2, #8A99A8); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_31">
+    <path d="M 237.3 179.015625 
+L 287.45 179.015625 
+L 287.45 148.2525 
+L 237.3 148.2525 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c1, #B9C3CE); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_patch_32">
+    <path d="M 287.45 179.015625 
+L 337.6 179.015625 
+L 337.6 148.2525 
+L 287.45 148.2525 
+z
+" clip-path="url(#cbheat_p11d7c2a674)" style="fill: var(--cb-c0, #DCE2E8); stroke: #ffffff; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="cbheat_text_12">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t0, #1A1A1A)" x="61.775" y="42.470723" transform="rotate(-0 61.775 42.470723)">-1.0</text>
+   </g>
+   <g id="cbheat_text_13">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t1, #1A1A1A)" x="111.925" y="42.470723" transform="rotate(-0 111.925 42.470723)">-0.6</text>
+   </g>
+   <g id="cbheat_text_14">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t2, #1A1A1A)" x="162.075" y="42.470723" transform="rotate(-0 162.075 42.470723)">-0.2</text>
+   </g>
+   <g id="cbheat_text_15">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t3, #1A1A1A)" x="212.225" y="42.470723" transform="rotate(-0 212.225 42.470723)">+0.2</text>
+   </g>
+   <g id="cbheat_text_16">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t4, #FFFFFF)" x="262.375" y="42.470723" transform="rotate(-0 262.375 42.470723)">+0.6</text>
+   </g>
+   <g id="cbheat_text_17">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t5, #FFFFFF)" x="312.525" y="42.470723" transform="rotate(-0 312.525 42.470723)">+1.0</text>
+   </g>
+   <g id="cbheat_text_18">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t1, #1A1A1A)" x="61.775" y="73.233848" transform="rotate(-0 61.775 73.233848)">-0.6</text>
+   </g>
+   <g id="cbheat_text_19">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t0, #1A1A1A)" x="111.925" y="73.233848" transform="rotate(-0 111.925 73.233848)">-1.0</text>
+   </g>
+   <g id="cbheat_text_20">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t1, #1A1A1A)" x="162.075" y="73.233848" transform="rotate(-0 162.075 73.233848)">-0.6</text>
+   </g>
+   <g id="cbheat_text_21">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t2, #1A1A1A)" x="212.225" y="73.233848" transform="rotate(-0 212.225 73.233848)">-0.2</text>
+   </g>
+   <g id="cbheat_text_22">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t5, #FFFFFF)" x="262.375" y="73.233848" transform="rotate(-0 262.375 73.233848)">+1.0</text>
+   </g>
+   <g id="cbheat_text_23">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t4, #FFFFFF)" x="312.525" y="73.233848" transform="rotate(-0 312.525 73.233848)">+0.6</text>
+   </g>
+   <g id="cbheat_text_24">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t2, #1A1A1A)" x="61.775" y="103.996973" transform="rotate(-0 61.775 103.996973)">-0.2</text>
+   </g>
+   <g id="cbheat_text_25">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t1, #1A1A1A)" x="111.925" y="103.996973" transform="rotate(-0 111.925 103.996973)">-0.6</text>
+   </g>
+   <g id="cbheat_text_26">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t3, #1A1A1A)" x="162.075" y="103.996973" transform="rotate(-0 162.075 103.996973)">+0.2</text>
+   </g>
+   <g id="cbheat_text_27">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t4, #FFFFFF)" x="212.225" y="103.996973" transform="rotate(-0 212.225 103.996973)">+0.6</text>
+   </g>
+   <g id="cbheat_text_28">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t5, #FFFFFF)" x="262.375" y="103.996973" transform="rotate(-0 262.375 103.996973)">+1.0</text>
+   </g>
+   <g id="cbheat_text_29">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t3, #1A1A1A)" x="312.525" y="103.996973" transform="rotate(-0 312.525 103.996973)">+0.2</text>
+   </g>
+   <g id="cbheat_text_30">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t3, #1A1A1A)" x="61.775" y="134.760098" transform="rotate(-0 61.775 134.760098)">+0.2</text>
+   </g>
+   <g id="cbheat_text_31">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t2, #1A1A1A)" x="111.925" y="134.760098" transform="rotate(-0 111.925 134.760098)">-0.2</text>
+   </g>
+   <g id="cbheat_text_32">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t4, #FFFFFF)" x="162.075" y="134.760098" transform="rotate(-0 162.075 134.760098)">+0.6</text>
+   </g>
+   <g id="cbheat_text_33">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t5, #FFFFFF)" x="212.225" y="134.760098" transform="rotate(-0 212.225 134.760098)">+1.0</text>
+   </g>
+   <g id="cbheat_text_34">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t3, #1A1A1A)" x="262.375" y="134.760098" transform="rotate(-0 262.375 134.760098)">+0.2</text>
+   </g>
+   <g id="cbheat_text_35">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t2, #1A1A1A)" x="312.525" y="134.760098" transform="rotate(-0 312.525 134.760098)">-0.2</text>
+   </g>
+   <g id="cbheat_text_36">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t5, #FFFFFF)" x="61.775" y="165.523223" transform="rotate(-0 61.775 165.523223)">+1.0</text>
+   </g>
+   <g id="cbheat_text_37">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t4, #FFFFFF)" x="111.925" y="165.523223" transform="rotate(-0 111.925 165.523223)">+0.6</text>
+   </g>
+   <g id="cbheat_text_38">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t3, #1A1A1A)" x="162.075" y="165.523223" transform="rotate(-0 162.075 165.523223)">+0.2</text>
+   </g>
+   <g id="cbheat_text_39">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t2, #1A1A1A)" x="212.225" y="165.523223" transform="rotate(-0 212.225 165.523223)">-0.2</text>
+   </g>
+   <g id="cbheat_text_40">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t1, #1A1A1A)" x="262.375" y="165.523223" transform="rotate(-0 262.375 165.523223)">-0.6</text>
+   </g>
+   <g id="cbheat_text_41">
+    <text style="font-weight: 700; font-size: 7.3px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: var(--cb-t0, #1A1A1A)" x="312.525" y="165.523223" transform="rotate(-0 312.525 165.523223)">-1.0</text>
+   </g>
+   <g id="cbheat_text_42">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="36.7" y="15.2" transform="rotate(-0 36.7 15.2)">c  Module expression matrix (sequential / diverging)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="cbheat_p11d7c2a674">
+   <rect x="36.7" y="25.2" width="300.9" height="153.815625"/>
+  </clipPath>
+ </defs>
+</svg>

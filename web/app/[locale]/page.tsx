@@ -58,8 +58,8 @@ export default async function HomePage({ params }: Props) {
           <p className="hero-lede">{dict.home.lede}</p>
           <SearchForm locale={locale} />
           <div className="hero-links">
-            <Link className="btn btn-primary" href={localeHref(locale, '/chat')}>
-              {dict.home.ctaChat} <IconArrow />
+            <Link className="btn btn-primary" href={localeHref(locale, '/skill')}>
+              {dict.nav.skill} <IconArrow />
             </Link>
             <Link className="btn" href={localeHref(locale, '/estatisticas')}>
               {dict.home.ctaStats}
@@ -80,8 +80,8 @@ export default async function HomePage({ params }: Props) {
             <span className="kpi-label">{dict.home.kpiWords}</span>
           </div>
           <div className="kpi">
-            <span className="kpi-num">{fmt(stats.chunks)}</span>
-            <span className="kpi-label">{dict.home.kpiChunks}</span>
+            <span className="kpi-num">{stats.authors}</span>
+            <span className="kpi-label">{dict.home.kpiAuthors}</span>
           </div>
           <div className="kpi">
             <span className="kpi-num">{stats.languages}</span>
@@ -170,35 +170,28 @@ export default async function HomePage({ params }: Props) {
         </section>
       </div>
 
-      <section className="chat-band">
-        <div className="wrap chat-band-inner">
+      <section className="skill-band">
+        <div className="wrap skill-band-inner">
           <div>
-            <h2 className="chat-band-title">
-              {dict.home.chatTitle}
+            <h2 className="skill-band-title">
+              {dict.home.skillTitle}
               <br />
-              <span className="chat-band-accent">{dict.home.chatAccent}</span>
+              <span className="skill-band-accent">{dict.home.skillAccent}</span>
             </h2>
-            <p className="chat-band-text">{dict.home.chatText}</p>
-            <div className="chat-band-actions">
-              <Link className="btn btn-crimson" href={localeHref(locale, '/chat')}>
-                {dict.home.chatCta} <IconArrow />
+            <p className="skill-band-text">{dict.home.skillText}</p>
+            <div className="skill-band-actions">
+              <Link className="btn btn-crimson" href={localeHref(locale, '/skill')}>
+                {dict.home.skillCta} <IconArrow />
               </Link>
-              <Link className="btn btn-outline-light" href={localeHref(locale, '/busca')}>
-                {dict.home.chatSecondary}
-              </Link>
+              <a className="btn btn-outline-light" href="/skills/marxistai/SKILL.md" download>
+                {dict.home.skillSecondary}
+              </a>
             </div>
           </div>
-          <div className="chat-demo" aria-hidden="true">
-            <div className="chat-demo-q">{dict.home.demoQuestion}</div>
-            <div className="chat-demo-a">
-              <span className="chat-demo-label">{dict.home.demoLabel}</span>
-              {dict.home.demoAnswer} <span className="chat-demo-cite">[1]</span>
-              <span className="chat-demo-cite">[2]</span>
-              <div className="chat-demo-src">
-                <span>[1] {dict.home.demoSources[0]}</span>
-                <span>[2] {dict.home.demoSources[1]}</span>
-              </div>
-            </div>
+          <div className="skill-install">
+            <span className="skill-install-label">{dict.skill.installTitle}</span>
+            <code className="skill-install-cmd">{dict.home.skillCommand}</code>
+            <pre className="skill-install-tree">{dict.skill.tree}</pre>
           </div>
         </div>
       </section>

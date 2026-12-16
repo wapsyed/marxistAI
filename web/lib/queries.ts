@@ -13,8 +13,6 @@ export type CorpusStats = {
   languages: number;
   yearMin: number | null;
   yearMax: number | null;
-  chunks: number;
-  embedded: number;
   byAuthor: AuthorStat[];
   byLang: LangStat[];
   byCollection: CollectionStat[];
@@ -34,7 +32,7 @@ type RawDoc = {
 const toNum = (v: unknown) => (typeof v === 'string' ? Number(v) : (v as number));
 
 export async function getCorpusStats(): Promise<CorpusStats> {
-  const [totals, chunkRow, authors, langs, collections, decades] = await Promise.all([
+  const [totals, authors, langs, collections, decades] = await Promise.all([
     dbQuery<{
       documents: number; words: string; authors: number; languages: number;
       year_min: number | null; year_max: number | null;
@@ -46,9 +44,6 @@ export async function getCorpusStats(): Promise<CorpusStats> {
              min(year) FILTER (WHERE year BETWEEN 1500 AND 2100) AS year_min,
              max(year) FILTER (WHERE year BETWEEN 1500 AND 2100) AS year_max
       FROM documents
-    `),
-    dbQuery<{ chunks: number; embedded: number }>(`
-      SELECT count(*)::int AS chunks, count(embedding)::int AS embedded FROM chunks
     `),
     dbQuery<{ author: string; n: number; w: string }>(`
       SELECT author, count(*)::int AS n, sum(word_count)::bigint AS w
@@ -78,8 +73,6 @@ export async function getCorpusStats(): Promise<CorpusStats> {
     languages: toNum(t?.languages),
     yearMin: t?.year_min ?? null,
     yearMax: t?.year_max ?? null,
-    chunks: toNum(chunkRow[0]?.chunks),
-    embedded: toNum(chunkRow[0]?.embedded),
     byAuthor: authors.map((a) => ({ author: a.author, n: toNum(a.n), w: toNum(a.w) })),
     byLang: langs.map((l) => ({ lang: l.lang, n: toNum(l.n), w: toNum(l.w) })),
     byCollection: collections.map((c) => ({ collection: c.collection, n: toNum(c.n), w: toNum(c.w) })),

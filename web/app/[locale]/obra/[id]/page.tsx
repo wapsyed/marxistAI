@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { getDocument, getRelatedWorks } from '@/lib/queries';
 import { getDict, localeHref, resolveLocale, type Locale } from '@/lib/i18n';
 import { AUTHOR_COLORS, authorSlug, formatNumberLocale, formatYear, sourceLines } from '@/lib/format';
-import { IconArrow, IconArrowLeft, IconExternal } from '@/components/Icons';
+import { IconArrowLeft, IconExternal } from '@/components/Icons';
 
 export const dynamic = 'force-dynamic';
 
@@ -92,8 +92,8 @@ export default async function WorkPage({ params }: Props) {
               <Link href={localeHref(locale, `/busca?autor=${a}`)} className="btn btn-sm">
                 {dict.reader.moreBy(authorShort)}
               </Link>
-              <Link href={localeHref(locale, '/chat')} className="btn btn-sm btn-primary">
-                {dict.reader.askChat} <IconArrow size={13} />
+              <Link href={localeHref(locale, '/skill')} className="btn btn-sm">
+                {dict.nav.skill}
               </Link>
             </div>
           </footer>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="Inter, Liberation Sans, Helvetica, Arial, sans-serif">
+  <rect id="bg" x="0" y="0" width="560" height="300" fill="#FFFFFF"/>
+  <!-- Header & Legend -->
+  <g id="header">
+    <text x="16" y="22" font-size="11" font-weight="700" fill="#1A1A1A" letter-spacing="0.4">NUTRITION VS. GREENHOUSE EMISSIONS</text>
+    <rect x="16" y="32" width="8" height="8" fill="#B81D24"/>
+    <text x="28" y="39" font-size="8.5" fill="#1A1A1A">Wild</text>
+    <rect x="62" y="32" width="8" height="8" fill="#4BA1D4"/>
+    <text x="74" y="39" font-size="8.5" fill="#1A1A1A">Farmed</text>
+    <rect x="122" y="32" width="8" height="8" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+    <text x="134" y="39" font-size="8.5" fill="#1A1A1A">Land benchmark</text>
+  </g>
+  <!-- External Directional Arrows (Top) -->
+  <g id="top-arrows" font-size="8.5" fill="#1A1A1A">
+    <text x="275" y="42" text-anchor="middle">Lower nutrition</text>
+    <line x1="292" y1="49" x2="262" y2="49" stroke="#1A1A1A" stroke-width="0.9"/>
+    <polygon points="262,49 267,46.5 267,51.5" fill="#1A1A1A"/>
+    <text x="415" y="42" text-anchor="middle">Higher nutrition</text>
+    <line x1="398" y1="49" x2="428" y2="49" stroke="#1A1A1A" stroke-width="0.9"/>
+    <polygon points="428,49 423,46.5 423,51.5" fill="#1A1A1A"/>
+  </g>
+  <!-- Dotted Horizontal Log Gridlines -->
+  <g id="grid" stroke="#5A5750" stroke-width="0.65" stroke-dasharray="1.5,2.5">
+    <line x1="86" y1="74" x2="502" y2="74"/>
+    <line x1="86" y1="106" x2="502" y2="106"/>
+    <line x1="86" y1="142" x2="502" y2="142"/>
+    <line x1="86" y1="204" x2="502" y2="204"/>
+    <line x1="86" y1="244" x2="502" y2="244"/>
+  </g>
+  <!-- Solid Black Reference Crosshairs -->
+  <g id="crosshairs" stroke="#1A1A1A" stroke-width="1.5">
+    <line x1="86" y1="172" x2="502" y2="172"/>
+    <line x1="346" y1="60" x2="346" y2="262"/>
+  </g>
+  <!-- Y-axis ticks -->
+  <g font-size="8.5" fill="#1A1A1A" text-anchor="end">
+    <text x="80" y="77">1,000</text>
+    <text x="80" y="109">500</text>
+    <text x="80" y="145">200</text>
+    <text x="80" y="175" font-weight="700">Average</text>
+    <text x="80" y="207">50</text>
+    <text x="80" y="247">20</text>
+  </g>
+  <text x="20" y="164" font-size="8.5" fill="#1A1A1A" transform="rotate(-90 20 164)" text-anchor="middle">Relative GHG emissions (%)</text>
+  <!-- Right Directional Arrows -->
+  <g id="right-arrows" font-size="8.5" fill="#1A1A1A">
+    <text x="536" y="122" transform="rotate(-90 536 122)" text-anchor="middle">Higher emissions</text>
+    <line x1="518" y1="138" x2="518" y2="108" stroke="#1A1A1A" stroke-width="0.9"/>
+    <polygon points="518,108 515.5,113 520.5,113" fill="#1A1A1A"/>
+    <text x="536" y="218" transform="rotate(-90 536 218)" text-anchor="middle">Lower emissions</text>
+    <line x1="518" y1="202" x2="518" y2="232" stroke="#1A1A1A" stroke-width="0.9"/>
+    <polygon points="518,232 515.5,227 520.5,227" fill="#1A1A1A"/>
+  </g>
+  <!-- Proportional Bubbles -->
+  <g id="bubbles">
+    <circle cx="142" cy="190" r="18" fill="#B81D24"/>
+    <circle cx="222" cy="156" r="14" fill="#4BA1D4"/>
+    <circle cx="262" cy="108" r="4.5" fill="#B81D24"/>
+    <circle cx="332" cy="144" r="11" fill="#B81D24"/>
+    <circle cx="362" cy="166" r="21" fill="#4BA1D4"/>
+    <circle cx="398" cy="162" r="18" fill="#B81D24"/>
+    <circle cx="448" cy="154" r="12" fill="#4BA1D4"/>
+    <circle cx="486" cy="216" r="7" fill="#B81D24"/>
+    <circle cx="324" cy="238" r="9" fill="#4BA1D4"/>
+    <circle cx="416" cy="236" r="20" fill="#B81D24"/>
+  </g>
+  <!-- Hollow Square Benchmarks -->
+  <g id="benchmarks" fill="none" stroke="#1A1A1A" stroke-width="1">
+    <rect x="298" y="64" width="16" height="16"/>
+    <rect x="158" y="168" width="14" height="14"/>
+    <rect x="314" y="138" width="14" height="14"/>
+  </g>
+  <!-- Right-Angle Hairline Leaders & Direct Labels -->
+  <g id="leaders" stroke="#8A99A8" stroke-width="0.75" fill="none">
+    <polyline points="222,140 222,108 256,108"/>
+    <polyline points="164,190 228,190"/>
+    <polyline points="296,190 362,190 362,188"/>
+    <polyline points="462,154 486,154 486,178"/>
+    <line x1="486" y1="194" x2="486" y2="207"/>
+  </g>
+  <g id="labels" font-size="8.5" fill="#1A1A1A">
+    <text x="292" y="76" font-weight="700" text-anchor="end">Beef</text>
+    <text x="165" y="162" font-weight="700" text-anchor="middle">Chicken</text>
+    <text x="312" y="162" font-weight="700" text-anchor="middle">Pork</text>
+    <text x="222" y="134" text-anchor="middle">Crustaceans</text>
+    <text x="314" y="130" text-anchor="middle">Cephalopods</text>
+    <text x="262" y="193" text-anchor="middle">Whitefish</text>
+    <text x="412" y="138" text-anchor="middle">Large pelagic</text>
+    <text x="486" y="189" text-anchor="middle">Salmon</text>
+    <text x="308" y="226" text-anchor="middle">Bivalves</text>
+    <text x="416" y="210" text-anchor="middle">Small pelagic fish</text>
+  </g>
+  <!-- X-axis labels -->
+  <g font-size="8.5" fill="#1A1A1A" text-anchor="middle">
+    <text x="90" y="274">50</text>
+    <text x="346" y="274" font-weight="700">Average</text>
+    <text x="492" y="274">150</text>
+    <text x="294" y="290" font-weight="600">Relative nutritional score (%)</text>
+  </g>
+</svg>

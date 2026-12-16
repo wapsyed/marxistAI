@@ -42,8 +42,8 @@ export default async function ReferencesPage({ params }: Props) {
               <Link href={localeHref(locale, '/busca')} className="btn">
                 {r.ctaCorpus}
               </Link>
-              <Link href={localeHref(locale, '/chat')} className="btn btn-primary">
-                {r.ctaChat} <IconArrow />
+              <Link href={localeHref(locale, '/skill')} className="btn btn-primary">
+                {r.ctaSkill} <IconArrow />
               </Link>
             </div>
           </div>

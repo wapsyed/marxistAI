@@ -1,0 +1,296 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink"   viewBox="0 0 345.6 198" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-09T01:15:31.473207</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="cbbars_figure_1">
+  <g id="cbbars_patch_1">
+   <path d="M 0 198 
+L 345.6 198 
+L 345.6 0 
+L 0 0 
+z
+" style="fill: var(--cb-bg, #FFFFFF)"/>
+  </g>
+  <g id="cbbars_axes_1">
+   <g id="cbbars_patch_2">
+    <path d="M 36.728818 175.231182 
+L 337.6 175.231182 
+L 337.6 25.2 
+L 36.728818 25.2 
+z
+" style="fill: var(--cb-bg, #FFFFFF)"/>
+   </g>
+   <g id="cbbars_matplotlib.axis_1">
+    <g id="cbbars_xtick_1">
+     <g id="cbbars_line2d_1">
+      <defs>
+       <path id="cbbars_mf090df9ca9" d="M 0 0 
+L 0 3 
+" style="stroke: #1a1a1a; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#cbbars_mf090df9ca9" x="87.157369" y="175.231182" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="cbbars_text_1">
+      <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="87.157369" y="187.919414" transform="rotate(-0 87.157369 187.919414)">Vaccination</text>
+     </g>
+    </g>
+    <g id="cbbars_xtick_2">
+     <g id="cbbars_line2d_2">
+      <g>
+       <use xlink:href="#cbbars_mf090df9ca9" x="187.164409" y="175.231182" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="cbbars_text_2">
+      <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="187.164409" y="187.919414" transform="rotate(-0 187.164409 187.919414)">Infection</text>
+     </g>
+    </g>
+    <g id="cbbars_xtick_3">
+     <g id="cbbars_line2d_3">
+      <g>
+       <use xlink:href="#cbbars_mf090df9ca9" x="287.17145" y="175.231182" style="fill: #1a1a1a; stroke: #1a1a1a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="cbbars_text_3">
+      <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="287.17145" y="187.919414" transform="rotate(-0 287.17145 187.919414)">Injury</text>
+     </g>
+    </g>
+   </g>
+   <g id="cbbars_matplotlib.axis_2">
+    <g id="cbbars_ytick_1">
+     <g id="cbbars_line2d_4">
+      <path d="M 36.728818 175.231182 
+L 337.6 175.231182 
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: none; stroke-dasharray: 0.7,1.155; stroke-dashoffset: 0; stroke: #5a5750; stroke-width: 0.7"/>
+     </g>
+     <g id="cbbars_line2d_5"/>
+     <g id="cbbars_text_4">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.228818" y="178.143291" transform="rotate(-0 33.228818 178.143291)">0</text>
+     </g>
+    </g>
+    <g id="cbbars_ytick_2">
+     <g id="cbbars_line2d_6">
+      <path d="M 36.728818 140.501741 
+L 337.6 140.501741 
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: none; stroke-dasharray: 0.7,1.155; stroke-dashoffset: 0; stroke: #5a5750; stroke-width: 0.7"/>
+     </g>
+     <g id="cbbars_line2d_7"/>
+     <g id="cbbars_text_5">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.228818" y="143.413851" transform="rotate(-0 33.228818 143.413851)">25</text>
+     </g>
+    </g>
+    <g id="cbbars_ytick_3">
+     <g id="cbbars_line2d_8">
+      <path d="M 36.728818 105.772301 
+L 337.6 105.772301 
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: none; stroke-dasharray: 0.7,1.155; stroke-dashoffset: 0; stroke: #5a5750; stroke-width: 0.7"/>
+     </g>
+     <g id="cbbars_line2d_9"/>
+     <g id="cbbars_text_6">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.228818" y="108.684411" transform="rotate(-0 33.228818 108.684411)">50</text>
+     </g>
+    </g>
+    <g id="cbbars_ytick_4">
+     <g id="cbbars_line2d_10">
+      <path d="M 36.728818 71.042861 
+L 337.6 71.042861 
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: none; stroke-dasharray: 0.7,1.155; stroke-dashoffset: 0; stroke: #5a5750; stroke-width: 0.7"/>
+     </g>
+     <g id="cbbars_line2d_11"/>
+     <g id="cbbars_text_7">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.228818" y="73.95497" transform="rotate(-0 33.228818 73.95497)">75</text>
+     </g>
+    </g>
+    <g id="cbbars_ytick_5">
+     <g id="cbbars_line2d_12">
+      <path d="M 36.728818 36.313421 
+L 337.6 36.313421 
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: none; stroke-dasharray: 0.7,1.155; stroke-dashoffset: 0; stroke: #5a5750; stroke-width: 0.7"/>
+     </g>
+     <g id="cbbars_line2d_13"/>
+     <g id="cbbars_text_8">
+      <text style="font-size: 8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="33.228818" y="39.22553" transform="rotate(-0 33.228818 39.22553)">100</text>
+     </g>
+    </g>
+    <g id="cbbars_text_9">
+     <text style="font-weight: 700; font-size: 8.5px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="14.09375" y="100.215591" transform="rotate(-90 14.09375 100.215591)">Module score (%)</text>
+    </g>
+   </g>
+   <g id="cbbars_patch_3">
+    <path d="M 36.728818 175.231182 
+L 337.6 175.231182 
+" style="fill: none; stroke: #1a1a1a; stroke-width: 1.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="cbbars_patch_4">
+    <path d="M 50.404781 175.231182 
+L 61.405556 175.231182 
+L 61.405556 127.999143 
+L 50.404781 127.999143 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c0, #DCE2E8)"/>
+   </g>
+   <g id="cbbars_patch_5">
+    <path d="M 150.411822 175.231182 
+L 161.412596 175.231182 
+L 161.412596 118.2749 
+L 150.411822 118.2749 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c0, #DCE2E8)"/>
+   </g>
+   <g id="cbbars_patch_6">
+    <path d="M 250.418862 175.231182 
+L 261.419637 175.231182 
+L 261.419637 134.945031 
+L 250.418862 134.945031 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c0, #DCE2E8)"/>
+   </g>
+   <g id="cbbars_patch_7">
+    <path d="M 62.905661 175.231182 
+L 73.906436 175.231182 
+L 73.906436 116.885722 
+L 62.905661 116.885722 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c1, #B9C3CE)"/>
+   </g>
+   <g id="cbbars_patch_8">
+    <path d="M 162.912702 175.231182 
+L 173.913476 175.231182 
+L 173.913476 108.550656 
+L 162.912702 108.550656 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c1, #B9C3CE)"/>
+   </g>
+   <g id="cbbars_patch_9">
+    <path d="M 262.919742 175.231182 
+L 273.920517 175.231182 
+L 273.920517 125.220788 
+L 262.919742 125.220788 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c1, #B9C3CE)"/>
+   </g>
+   <g id="cbbars_patch_10">
+    <path d="M 75.406541 175.231182 
+L 86.407316 175.231182 
+L 86.407316 104.383124 
+L 75.406541 104.383124 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c2, #8A99A8)"/>
+   </g>
+   <g id="cbbars_patch_11">
+    <path d="M 175.413582 175.231182 
+L 186.414356 175.231182 
+L 186.414356 97.437236 
+L 175.413582 97.437236 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c2, #8A99A8)"/>
+   </g>
+   <g id="cbbars_patch_12">
+    <path d="M 275.420623 175.231182 
+L 286.421397 175.231182 
+L 286.421397 114.107367 
+L 275.420623 114.107367 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c2, #8A99A8)"/>
+   </g>
+   <g id="cbbars_patch_13">
+    <path d="M 87.907421 175.231182 
+L 98.908196 175.231182 
+L 98.908196 87.712992 
+L 87.907421 87.712992 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c3, #56B4E9)"/>
+   </g>
+   <g id="cbbars_patch_14">
+    <path d="M 187.914462 175.231182 
+L 198.915236 175.231182 
+L 198.915236 80.767104 
+L 187.914462 80.767104 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c3, #56B4E9)"/>
+   </g>
+   <g id="cbbars_patch_15">
+    <path d="M 287.921503 175.231182 
+L 298.922277 175.231182 
+L 298.922277 93.269703 
+L 287.921503 93.269703 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c3, #56B4E9)"/>
+   </g>
+   <g id="cbbars_patch_16">
+    <path d="M 100.408301 175.231182 
+L 111.409076 175.231182 
+L 111.409076 72.432039 
+L 100.408301 72.432039 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c4, #0072B2)"/>
+   </g>
+   <g id="cbbars_patch_17">
+    <path d="M 200.415342 175.231182 
+L 211.416117 175.231182 
+L 211.416117 65.486151 
+L 200.415342 65.486151 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c4, #0072B2)"/>
+   </g>
+   <g id="cbbars_patch_18">
+    <path d="M 300.422383 175.231182 
+L 311.423157 175.231182 
+L 311.423157 76.599571 
+L 300.422383 76.599571 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c4, #0072B2)"/>
+   </g>
+   <g id="cbbars_patch_19">
+    <path d="M 112.909182 175.231182 
+L 123.909956 175.231182 
+L 123.909956 52.983552 
+L 112.909182 52.983552 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c5, #E4572E)"/>
+   </g>
+   <g id="cbbars_patch_20">
+    <path d="M 212.916222 175.231182 
+L 223.916997 175.231182 
+L 223.916997 44.648487 
+L 212.916222 44.648487 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c5, #E4572E)"/>
+   </g>
+   <g id="cbbars_patch_21">
+    <path d="M 312.923263 175.231182 
+L 323.924037 175.231182 
+L 323.924037 57.151085 
+L 312.923263 57.151085 
+z
+" clip-path="url(#cbbars_pd4214246c1)" style="fill: var(--cb-c5, #E4572E)"/>
+   </g>
+   <g id="cbbars_text_10">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1a1a1a" x="218.416609" y="38.83945" transform="rotate(-0 218.416609 38.83945)">+26%</text>
+   </g>
+   <g id="cbbars_text_11">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Inter', 'Liberation Sans', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="36.728818" y="15.2" transform="rotate(-0 36.728818 15.2)">a  Grouped cohort bars (6 classes)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="cbbars_pd4214246c1">
+   <rect x="36.728818" y="25.2" width="300.871182" height="150.031182"/>
+  </clipPath>
+ </defs>
+</svg>

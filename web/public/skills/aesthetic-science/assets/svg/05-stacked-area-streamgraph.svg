@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="Inter, Liberation Sans, Helvetica, Arial, sans-serif">
+  <rect id="bg" x="0" y="0" width="560" height="300" fill="#FFFFFF"/>
+  <!-- Header -->
+  <g id="header">
+    <text x="16" y="22" font-size="11" font-weight="700" fill="#1A1A1A" letter-spacing="0.4">REGIONAL CUMULATIVE IMPACT</text>
+    <text x="16" y="36" font-size="8.5" fill="#5A5750">Direct right-edge tick annotations eliminate eye-tracking back to a detached legend box.</text>
+  </g>
+  <!-- Horizontal Dotted Gridlines -->
+  <g id="grid" stroke="#5A5750" stroke-width="0.65" stroke-dasharray="1.5,2.5">
+    <line x1="56" y1="58" x2="424" y2="58"/>
+    <line x1="56" y1="96" x2="424" y2="96"/>
+    <line x1="56" y1="134" x2="424" y2="134"/>
+    <line x1="56" y1="172" x2="424" y2="172"/>
+    <line x1="56" y1="210" x2="424" y2="210"/>
+  </g>
+  <!-- Stacked Area Polygons (Top to Bottom Cumulative) -->
+  <g id="stacked-areas">
+    <!-- Layer 5: Ocean Blue (African) -->
+    <path d="M 86,248 C 144,242 204,200 264,158 C 314,116 364,74 422,68 L 422,248 Z" fill="#0072B2"/>
+    <!-- Layer 4: Sky Blue (Americas) -->
+    <path d="M 86,248 C 144,244 204,212 264,180 C 314,146 364,116 422,108 L 422,248 Z" fill="#4BA1D4"/>
+    <!-- Layer 3: Pale Amber (Eastern Med) -->
+    <path d="M 86,248 C 144,245 204,224 264,200 C 314,174 364,152 422,144 L 422,248 Z" fill="#B8D9EE"/>
+    <!-- Layer 2: Warm Amber (European) -->
+    <path d="M 86,248 C 144,246 204,230 264,212 C 314,192 364,178 422,172 L 422,248 Z" fill="#4BA1D4"/>
+    <!-- Layer 1: Crimson (Southeast Asian) -->
+    <path d="M 86,248 C 144,246 204,234 264,218 C 314,198 364,188 422,184 L 422,248 Z" fill="#B81D24"/>
+    <!-- Layer 0: Cool Grey (Western Pacific) -->
+    <path d="M 240,248 L 422,242 L 422,248 Z" fill="#B9C3CE"/>
+  </g>
+  <!-- Bold Black Zero Baseline -->
+  <line x1="56" y1="248" x2="424" y2="248" stroke="#1A1A1A" stroke-width="2"/>
+  <!-- Y-Axis Labels -->
+  <g font-size="8.5" fill="#1A1A1A" text-anchor="end">
+    <text x="50" y="61">12</text>
+    <text x="50" y="99">10</text>
+    <text x="50" y="137">8</text>
+    <text x="50" y="175">6</text>
+    <text x="50" y="213">4</text>
+    <text x="50" y="251">0</text>
+  </g>
+  <text x="16" y="156" font-size="8.5" fill="#1A1A1A" transform="rotate(-90 16 156)" text-anchor="middle">Estimated count (millions)</text>
+  <!-- Direct Right-Edge Labels + Hairline Ticks -->
+  <g id="direct-labels" font-size="8.5" fill="#1A1A1A">
+    <text x="434" y="62" font-weight="700">WHO Region</text>
+    <line x1="425" y1="88" x2="431" y2="88" stroke="#5A5750" stroke-width="0.75"/>
+    <text x="435" y="91">African</text>
+    <line x1="425" y1="126" x2="431" y2="126" stroke="#5A5750" stroke-width="0.75"/>
+    <text x="435" y="129">Americas</text>
+    <line x1="425" y1="158" x2="431" y2="158" stroke="#5A5750" stroke-width="0.75"/>
+    <text x="435" y="161">Eastern Med.</text>
+    <line x1="425" y1="178" x2="431" y2="178" stroke="#5A5750" stroke-width="0.75"/>
+    <text x="435" y="181">European</text>
+    <line x1="425" y1="214" x2="431" y2="214" stroke="#5A5750" stroke-width="0.75"/>
+    <text x="435" y="217" font-weight="700">Southeast Asian</text>
+    <line x1="425" y1="245" x2="431" y2="245" stroke="#5A5750" stroke-width="0.75"/>
+    <text x="435" y="248">Western Pacific</text>
+  </g>
+  <!-- Signature Black Pill Badges for Start/End Years -->
+  <g id="pill-badges">
+    <rect x="56" y="260" width="38" height="16" rx="2" fill="#1A1A1A"/>
+    <text x="75" y="271.5" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2020</text>
+    <text x="240" y="271.5" font-size="8.5" fill="#1A1A1A" text-anchor="middle">2021</text>
+    <rect x="386" y="260" width="38" height="16" rx="2" fill="#1A1A1A"/>
+    <text x="405" y="271.5" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2022</text>
+  </g>
+</svg>

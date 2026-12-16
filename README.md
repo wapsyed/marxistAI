@@ -1,8 +1,9 @@
 ﻿# marxistAI
 
-Base de dados local, com busca full-text e pronta para RAG, contendo as obras e
-referências de **Marx, Engels e Lenin** do [Marxists Internet Archive](https://www.marxists.org)
-(marxists.org), nas seções em **inglês** e **português**.
+Base de dados local com busca full-text, estatísticas e figuras, contendo as
+obras e referências de **Marx, Engels e Lenin** do
+[Marxists Internet Archive](https://www.marxists.org) (marxists.org), nas
+seções em **inglês** e **português**, mais o site e as skills do projeto.
 
 O repositório guarda apenas o código. Os dados coletados (HTML bruto, banco
 SQLite, exportações e logs) ficam em `data/` e **não são enviados ao GitHub**
@@ -45,7 +46,7 @@ mia/
   `heading`, `year`, `source_info`, `body`, `word_count`, `content_hash`.
 - `documents_fts` — índice FTS5 (`title`, `heading`, `body`) com
   `unicode61 remove_diacritics 2` (busca sem acento: `revolucao` acha `revolução`).
-- `chunks` — pedaços de ~600 palavras prontos para RAG/embeddings.
+- `chunks` — pedaços de ~600 palavras (legado; não usados pelo site).
 
 Armazenamento em disco: HTML bruto em `data/raw/<lang>/<collection>/...`,
 banco em `data/db/`, exportações em `data/export/`.
@@ -74,7 +75,7 @@ python -m venv .venv
 # Estatísticas
 .venv\Scripts\python.exe -m mia stats
 
-# Exportar chunks para pipelines de RAG (JSONL)
+# Exportar chunks em JSONL (opcional)
 .venv\Scripts\python.exe -m mia export --lang pt
 
 # Testes
@@ -106,28 +107,35 @@ Barlow Condensed (títulos), Inter (texto), JetBrains Mono (dados) e Source
 Serif 4 (leitura).
 
 Páginas (em ambos os idiomas): home, busca full-text com filtros, leitor
-(`/obra/[id]`), referências, estatísticas com figuras no estilo Nature
-(painéis a/b/c, rótulos diretos, legendas "Fig. n | …") e Chat RAG com
-citações clicáveis. O dicionário da interface fica em `web/lib/i18n.ts`.
+(`/obra/[id]`), referências, estatísticas com 5 figuras no estilo Nature e
+`/skill` (guia de instalação e uso das skills, com downloads públicos em
+`/skills/...`). O dicionário da interface fica em `web/lib/i18n.ts`.
 
 ### Arquitetura
 
-- **Neon Postgres + pgvector** (Marketplace da Vercel) guarda `documents`
-  (com coluna `tsvector` gerada + índice GIN, busca sem acento via
-  `unaccent`), `chunks` (com `embedding vector(1536)` e índice HNSW) e `refs`.
+- **Neon Postgres** (Marketplace da Vercel) guarda `documents` (com coluna
+  `tsvector` gerada + índice GIN, busca sem acento via `unaccent`), `chunks`
+  e `refs`. Não há chat, RAG nem embeddings.
 - **`web/scripts/sync.mjs`** lê um snapshot consistente do SQLite local
-  (`../data/db/mia.db`) e faz upsert idempotente no Postgres, remove linhas
-  obsoletas e gera embeddings apenas para chunks sem vetor.
-- **Vercel AI Gateway** (autenticação por OIDC na Vercel ou
-  `AI_GATEWAY_API_KEY` local): `openai/text-embedding-3-small` para os
-  embeddings e `openai/gpt-4.1-mini` para o chat (configuráveis por
-  `EMBED_MODEL` / `CHAT_MODEL`).
-- **`/api/chat`** recupera até 7 trechos (busca vetorial; fallback lexical via
-  full-text se os embeddings ainda não existirem), monta o contexto, chama o
-  modelo com streaming e devolve as fontes citáveis `[1]`, `[2]`…
-- Se o AI Gateway recusar a requisição (ex.: crédito gratuito exige cartão
-  cadastrado), a rota responde com uma mensagem explicativa e a busca/leitor
-  continuam funcionando normalmente.
+  (`../data/db/mia.db`) e faz upsert idempotente de documentos e chunks no
+  Postgres, removendo linhas obsoletas.
+- **`web/scripts/sync-skills.mjs`** espelha `skills/` em `web/public/skills/`
+  para os downloads públicos do guia.
+
+### Skills (`skills/`)
+
+- **`skills/aesthetic-science/`** — cópia enxuta (~6 MB) da skill Aesthetic
+  Science / Nature News & Views Style (do repo `nature-news-and-views-style`),
+  usada como base visual, editorial e de vídeo. Inclui `SKILL.md`, scripts,
+  assets e as 11 pranchas Nature; os exemplos pesados ficam no repo original.
+- **`skills/marxistai/`** — skill nova do arquivo: pesquisa e citação no corpus,
+  síntese comparativa, 5 figuras estilo Gapminder/Banco Mundial em estética
+  Nature, design editorial PT/EN, vídeos explicativos 9:16 e 16:9, referências
+  de coletivos/organizações e publicação. Veja `skills/marxistai/SKILL.md` e
+  `references/`.
+
+Instalação: copie `skills/marxistai` e `skills/aesthetic-science` para o
+diretório de skills do seu agente (ex.: `~/.config/opencode/skills/`).
 
 ### Rodando o site localmente
 
@@ -137,10 +145,11 @@ npm install
 vercel link --yes --project marxistai
 vercel env pull .env.local
 
-# sincronizar SQLite -> Neon (e gerar embeddings quando o Gateway estiver ativo)
+# sincronizar SQLite -> Neon
 npm run sync
-# ou apenas documentos/chunks, sem embeddings:
-node --env-file=.env.local scripts/sync.mjs --no-embeddings
+
+# atualizar downloads públicos após editar skills/
+npm run sync-skills
 
 npm run dev        # http://localhost:3000
 npm run build      # build de produção
@@ -150,8 +159,7 @@ vercel --prod      # deploy de produção
 Observações:
 
 - `web/.env.local` e `web/.vercel/` ficam fora do Git (veja `web/.gitignore`).
-- O `npm run sync` pode ser repetido a qualquer momento (inclusive com o
+- `npm run sync` pode ser repetido a qualquer momento (inclusive com o
   crawler rodando): ele lê um snapshot consistente e reenvia só o que mudou.
-- Para gerar os embeddings/ativar o chat é preciso que o time da Vercel tenha
-  um cartão cadastrado no AI Gateway (crédito gratuito). Sem isso, o sync
-  sincroniza normalmente e para nos embeddings; o chat mostra um aviso claro.
+- `web/public/skills/` é gerado por `npm run sync-skills` e versionado para o
+  deploy da Vercel (cujo root é `web/`) servir os downloads.

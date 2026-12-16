@@ -1,11 +1,12 @@
 // Sync the local SQLite corpus (../data/db/mia.db) into Neon Postgres
-// (full-text search + pgvector chunks) and generate AI Gateway embeddings.
+// (documents + full-text index + chunks).
 //
-// Usage:
-//   node --env-file=.env.local scripts/sync.mjs [--no-embeddings] [--docs-only]
+// Usage (from web/):
+//   node --env-file=.env.local scripts/sync.mjs
 //
-// Idempotent and incremental: documents/chunks are upserted by id, stale rows
-// are removed, and embeddings are only generated for chunks missing one.
+// Idempotent and incremental: documents/chunks are upserted by id and stale
+// rows are removed. Reads a consistent SQLite snapshot, so it can run while
+// the crawler is appending new pages.
 
 import { DatabaseSync } from 'node:sqlite';
 import { existsSync } from 'node:fs';
@@ -17,15 +18,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const SQLITE_PATH = process.env.MIA_SQLITE || path.join(REPO_ROOT, 'data', 'db', 'mia.db');
 
-const args = new Set(process.argv.slice(2));
-const SKIP_EMBEDDINGS = args.has('--no-embeddings');
-const DOCS_ONLY = args.has('--docs-only');
-
-const EMBED_MODEL = process.env.EMBED_MODEL || 'openai/text-embedding-3-small';
-const GATEWAY_URL = 'https://ai-gateway.vercel.sh/v1';
-
 const SCHEMA_SQL = `
-CREATE EXTENSION IF NOT EXISTS vector;
 CREATE EXTENSION IF NOT EXISTS unaccent;
 
 CREATE OR REPLACE FUNCTION public.immutable_unaccent(text)
@@ -66,11 +59,9 @@ CREATE TABLE IF NOT EXISTS chunks (
   text text NOT NULL,
   char_start integer,
   char_end integer,
-  token_estimate integer,
-  embedding vector(1536)
+  token_estimate integer
 );
 CREATE INDEX IF NOT EXISTS chunks_doc_idx ON chunks (document_id);
-CREATE INDEX IF NOT EXISTS chunks_embedding_idx ON chunks USING hnsw (embedding vector_cosine_ops);
 
 CREATE TABLE IF NOT EXISTS refs (
   id serial PRIMARY KEY,
@@ -130,9 +121,7 @@ async function main() {
   log('Applying schema...');
   await client.query(SCHEMA_SQL);
 
-  // ---------- read a consistent snapshot from SQLite ----------
-  // The crawler may be appending documents/chunks concurrently; a single read
-  // transaction gives us a snapshot where every chunk's document exists.
+  // Consistent snapshot: the crawler may be adding documents concurrently.
   sqlite.exec('BEGIN');
   const docs = sqlite
     .prepare(
@@ -141,18 +130,16 @@ async function main() {
        FROM documents ORDER BY id`,
     )
     .all();
-  let chunks = [];
-  if (!DOCS_ONLY) {
-    chunks = sqlite
-      .prepare(
-        `SELECT id, document_id, seq, text, char_start, char_end, token_estimate
-         FROM chunks ORDER BY id`,
-      )
-      .all();
-  }
+  const chunks = sqlite
+    .prepare(
+      `SELECT id, document_id, seq, text, char_start, char_end, token_estimate
+       FROM chunks ORDER BY id`,
+    )
+    .all();
   sqlite.exec('COMMIT');
-  log(`Local documents: ${docs.length}${DOCS_ONLY ? '' : `, chunks: ${chunks.length}`}`);
+  log(`Local snapshot: ${docs.length} documents, ${chunks.length} chunks`);
 
+  // ---------- documents ----------
   const DOC_COLS = [
     'id', 'url', 'lang', 'collection', 'author', 'title', 'heading', 'year',
     'source_info', 'body', 'word_count', 'content_hash', 'raw_path', 'fetched_at',
@@ -178,38 +165,33 @@ async function main() {
     );
     await client.query(q.text, q.params);
     n += batch.length;
-    if (n % 400 < 20) log(`  documents upserted: ${n}/${docs.length}`);
+    if (n % 1000 < 20) log(`  documents upserted: ${n}/${docs.length}`);
   }
   log(`Documents upserted: ${n}`);
 
   // ---------- chunks ----------
-  if (!DOCS_ONLY) {
-    const CHUNK_COLS = ['id', 'document_id', 'seq', 'text', 'char_start', 'char_end', 'token_estimate'];
-    const CHUNK_CONFLICT = `ON CONFLICT (id) DO UPDATE SET
-      document_id = EXCLUDED.document_id, seq = EXCLUDED.seq, text = EXCLUDED.text,
-      char_start = EXCLUDED.char_start, char_end = EXCLUDED.char_end,
-      token_estimate = EXCLUDED.token_estimate,
-      embedding = CASE
-        WHEN chunks.document_id = EXCLUDED.document_id AND chunks.text = EXCLUDED.text
-        THEN chunks.embedding ELSE NULL END`;
+  const CHUNK_COLS = ['id', 'document_id', 'seq', 'text', 'char_start', 'char_end', 'token_estimate'];
+  const CHUNK_CONFLICT = `ON CONFLICT (id) DO UPDATE SET
+    document_id = EXCLUDED.document_id, seq = EXCLUDED.seq, text = EXCLUDED.text,
+    char_start = EXCLUDED.char_start, char_end = EXCLUDED.char_end,
+    token_estimate = EXCLUDED.token_estimate`;
 
-    let nc = 0;
-    for (const batch of chunked(chunks, 120)) {
-      const q = buildInsert(
-        'chunks',
-        CHUNK_COLS,
-        batch.map((c) => [
-          c.id, c.document_id, c.seq, c.text, c.char_start ?? null,
-          c.char_end ?? null, c.token_estimate ?? null,
-        ]),
-        CHUNK_CONFLICT,
-      );
-      await client.query(q.text, q.params);
-      nc += batch.length;
-      if (nc % 3000 < 120) log(`  chunks upserted: ${nc}/${chunks.length}`);
-    }
-    log(`Chunks upserted: ${nc}`);
+  let nc = 0;
+  for (const batch of chunked(chunks, 150)) {
+    const q = buildInsert(
+      'chunks',
+      CHUNK_COLS,
+      batch.map((c) => [
+        c.id, c.document_id, c.seq, c.text, c.char_start ?? null,
+        c.char_end ?? null, c.token_estimate ?? null,
+      ]),
+      CHUNK_CONFLICT,
+    );
+    await client.query(q.text, q.params);
+    nc += batch.length;
+    if (nc % 5000 < 150) log(`  chunks upserted: ${nc}/${chunks.length}`);
   }
+  log(`Chunks upserted: ${nc}`);
 
   // ---------- remove stale rows ----------
   const localDocIds = new Set(docs.map((d) => d.id));
@@ -220,124 +202,23 @@ async function main() {
   }
   if (staleDocs.length) log(`Removed stale documents: ${staleDocs.length}`);
 
-  if (!DOCS_ONLY) {
-    const localChunkIds = new Set(chunks.map((c) => c.id));
-    const remoteChunks = (await client.query('SELECT id FROM chunks')).rows.map((r) => r.id);
-    const staleChunks = remoteChunks.filter((id) => !localChunkIds.has(id));
-    for (const batch of chunked(staleChunks, 1000)) {
-      await client.query('DELETE FROM chunks WHERE id = ANY($1::int[])', [batch]);
-    }
-    if (staleChunks.length) log(`Removed stale chunks: ${staleChunks.length}`);
+  const localChunkIds = new Set(chunks.map((c) => c.id));
+  const remoteChunks = (await client.query('SELECT id FROM chunks')).rows.map((r) => r.id);
+  const staleChunks = remoteChunks.filter((id) => !localChunkIds.has(id));
+  for (const batch of chunked(staleChunks, 1000)) {
+    await client.query('DELETE FROM chunks WHERE id = ANY($1::int[])', [batch]);
   }
-
-  // ---------- embeddings ----------
-  if (!SKIP_EMBEDDINGS && !DOCS_ONLY) {
-    await generateEmbeddings(client);
-  }
+  if (staleChunks.length) log(`Removed stale chunks: ${staleChunks.length}`);
 
   const counts = await client.query(`
     SELECT
-      (SELECT count(*) FROM documents) AS documents,
-      (SELECT count(*) FROM chunks) AS chunks,
-      (SELECT count(*) FROM chunks WHERE embedding IS NOT NULL) AS embedded
+      (SELECT count(*) FROM documents)::int AS documents,
+      (SELECT count(*) FROM chunks)::int AS chunks,
+      (SELECT count(*) FROM refs)::int AS refs
   `);
   log('Done:', JSON.stringify(counts.rows[0]));
   await client.end();
   sqlite.close();
-}
-
-async function generateEmbeddings(client) {
-  const token = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
-  if (!token) {
-    log('No AI_GATEWAY_API_KEY / VERCEL_OIDC_TOKEN; skipping embeddings.');
-    return;
-  }
-  const missing = (
-    await client.query('SELECT id, text FROM chunks WHERE embedding IS NULL ORDER BY id')
-  ).rows;
-  if (!missing.length) {
-    log('All chunks already have embeddings.');
-    return;
-  }
-  log(`Generating embeddings for ${missing.length} chunks with ${EMBED_MODEL}...`);
-
-  let disabled = false;
-  let done = 0;
-  const batches = chunked(missing, 80);
-  const started = Date.now();
-
-  async function embedBatch(batch) {
-    if (disabled) return;
-    const input = batch.map((c) => c.text);
-    let attempt = 0;
-    while (true) {
-      attempt++;
-      try {
-        const res = await fetch(`${GATEWAY_URL}/embeddings`, {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ model: EMBED_MODEL, input }),
-        });
-        if (res.status === 401 || res.status === 403) {
-          const body = await res.text();
-          log(`!! Embeddings disabled (HTTP ${res.status}): ${body.slice(0, 300)}`);
-          disabled = true;
-          return;
-        }
-        if (!res.ok) {
-          if (attempt <= 4 && (res.status === 429 || res.status >= 500)) {
-            await new Promise((r) => setTimeout(r, 1500 * attempt));
-            continue;
-          }
-          const body = await res.text();
-          throw new Error(`embeddings HTTP ${res.status}: ${body.slice(0, 300)}`);
-        }
-        const data = await res.json();
-        const rows = data.data || [];
-        if (rows.length !== batch.length) {
-          throw new Error(`embedding count mismatch: ${rows.length} != ${batch.length}`);
-        }
-        const ids = [];
-        const vecs = [];
-        for (let i = 0; i < batch.length; i++) {
-          ids.push(batch[i].id);
-          vecs.push('[' + rows[i].embedding.join(',') + ']');
-        }
-        await client.query(
-          `UPDATE chunks c SET embedding = v.emb::vector
-           FROM unnest($1::int[], $2::text[]) AS v(id, emb)
-           WHERE c.id = v.id`,
-          [ids, vecs],
-        );
-        done += batch.length;
-        if (done % 800 < 80) {
-          const rate = done / ((Date.now() - started) / 1000);
-          log(`  embedded ${done}/${missing.length} (${rate.toFixed(1)} chunks/s)`);
-        }
-        return;
-      } catch (err) {
-        if (attempt <= 3 && !disabled) {
-          await new Promise((r) => setTimeout(r, 1500 * attempt));
-          continue;
-        }
-        throw err;
-      }
-    }
-  }
-
-  // Small worker pool with sequential batches to stay gentle on rate limits.
-  let idx = 0;
-  async function worker() {
-    while (idx < batches.length && !disabled) {
-      const batch = batches[idx++];
-      await embedBatch(batch);
-    }
-  }
-  await Promise.all([worker(), worker(), worker()]);
-  log(disabled ? 'Embeddings stopped early (gateway unavailable).' : `Embeddings done: ${done}`);
 }
 
 main().catch((err) => {

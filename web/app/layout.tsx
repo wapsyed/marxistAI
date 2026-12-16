@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: '%s · MarxistAI',
   },
   description:
-    'Arquivo digital com busca full-text, leitor, estatísticas e chat com RAG sobre as obras de Marx, Engels e Lenin em português e inglês.',
+    'Arquivo digital com busca full-text, leitor, estatísticas e figuras sobre as obras de Marx, Engels e Lenin em português e inglês.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
