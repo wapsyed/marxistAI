@@ -103,6 +103,7 @@ const pt = {
   },
   home: {
     metaLine: 'Arquivo marxista · PT + EN',
+    heroAccent: 'uma IA para a classe trabalhadora',
     heroKicker: 'Kit brasileiro contra a extrema-direita — agora baseado nas experiências eleitorais de 2026',
     lede: 'Um kit de IA marxista para pesquisar, argumentar e produzir materiais — testado nas ruas e nas redes na virada histórica contra Bolsonaro em 2026. Marx, Engels e Lenin em português e inglês, com dados e figuras para o debate.',
     ctaStats: 'Estatísticas',
@@ -570,6 +571,7 @@ const en: Dict = {
   },
   home: {
     metaLine: 'Marxist archive · PT + EN',
+    heroAccent: 'an AI for the working class',
     heroKicker: 'A Brazilian kit against the far right — now grounded in the 2026 election experience',
     lede: 'A Marxist AI kit to research, argue and produce materials — tested in the streets and on social media during the historic turn against Bolsonaro in 2026. Marx, Engels and Lenin in Portuguese and English, with data and figures for the debate.',
     ctaStats: 'Statistics',

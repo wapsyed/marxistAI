@@ -56,7 +56,7 @@ export default async function HomePage({ params }: Props) {
           <h1 className="hero-title hero-title-ai">
             MarxistAI,
             <br />
-            <span className="accent">an AI for the working class</span>
+            <span className="accent">{dict.home.heroAccent}</span>
           </h1>
           <SearchForm locale={locale} />
           <div className="hero-links">
