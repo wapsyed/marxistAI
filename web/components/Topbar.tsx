@@ -3,13 +3,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { getDict, localeHref, switchLocalePath, type Locale } from '@/lib/i18n';
+import { assetPath } from '@/lib/paths';
 import { IconExternal } from '@/components/Icons';
 
-type TabKey = 'home' | 'search' | 'references' | 'stats' | 'examples' | 'skill';
+type TabKey = 'home' | 'references' | 'stats' | 'examples' | 'skill';
 
 const TABS: { key: TabKey; pathPt: string; pathEn: string }[] = [
   { key: 'home', pathPt: '/', pathEn: '/' },
-  { key: 'search', pathPt: '/busca', pathEn: '/busca' },
   { key: 'references', pathPt: '/referencias', pathEn: '/referencias' },
   { key: 'stats', pathPt: '/estatisticas', pathEn: '/estatisticas' },
   { key: 'examples', pathPt: '/exemplos', pathEn: '/examples' },
@@ -75,7 +75,7 @@ export default function Topbar({ locale }: { locale: Locale }) {
                   const search = window.location.search;
                   if (search) {
                     e.preventDefault();
-                    window.location.assign(`${switchLocaleFullPath(pathname, l)}${search}`);
+                    window.location.assign(`${assetPath(switchLocaleFullPath(pathname, l))}${search}`);
                   }
                 }}
                 className={`lang-btn${l === locale ? ' active' : ''}`}

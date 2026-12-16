@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { assetPath } from '@/lib/paths';
 
 type Labels = {
   title: string;
@@ -45,7 +46,7 @@ export default function PromptCard({ text, labels }: { text: string; labels: Lab
           <button type="button" className="btn btn-primary" onClick={handleCopy}>
             {copied ? labels.copied : labels.copy}
           </button>
-          <a className="btn" href="/skills/INSTALL_PROMPT.md" download>
+          <a className="btn" href={assetPath('/skills/INSTALL_PROMPT.md')} download>
             {labels.download}
           </a>
         </div>

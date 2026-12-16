@@ -18,7 +18,7 @@ export default function SearchForm({
   return (
     <form
       className={`search-form search-form-${variant}`}
-      action={localeHref(locale, '/busca')}
+      action={localeHref(locale, '/referencias/')}
       method="get"
       role="search"
     >

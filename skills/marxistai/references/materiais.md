@@ -20,7 +20,7 @@ translations. Never invent quotations or statistics.
 - **One language per piece** (PT or EN) unless the user asks for a bilingual edition.
 - **Short copy:** headline + one-line call + 1–4 quotes + "Para ler / To read" + credits.
 - **Mandatory credits** on back cover/footer: source works, "Marxists Internet Archive",
-  site link (marxistai.vercel.app), and a note that translations may be copyrighted.
+  site link (wapsyed.github.io/marxistAI), and a note that translations may be copyrighted.
 - No watermark, no logo over the piece, no AI-generated imagery claiming to be historical.
 - Deliver: print-ready **PDF** (A5/A4/A3 exact page size) + preview **PNG** + standalone
   HTML source. Render with headless Chrome (`--print-to-pdf`, `--screenshot`), with
@@ -46,7 +46,7 @@ translations. Never invent quotations or statistics.
 ## 2. Poster A3/A4 (portrait or landscape)
 
 - One verified excerpt + author + work + year + site/credit line; optional QR code to
-  `https://marxistai.vercel.app/{pt|en}/obra/{id}`.
+  `https://wapsyed.github.io/marxistAI/{pt|en}/obra/{id}`.
 - **3 typographic templates (no portraits):**
   1. **Editorial light** — warm white/sand canvas, oversized Source Serif quote, red
      rules, Barlow Condensed author line.

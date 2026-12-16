@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
 import ExamplesGallery from '@/components/ExamplesGallery';
 import { getDict, resolveLocale } from '@/lib/i18n';
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return [{ locale: 'en' }];
+}
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -20,6 +25,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ExamplesEnPage({ params }: Props) {
   const locale = resolveLocale((await params).locale);
-  if (locale === 'pt') redirect('/pt/exemplos');
   return <ExamplesGallery locale={locale} />;
 }

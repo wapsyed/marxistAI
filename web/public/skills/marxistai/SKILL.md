@@ -40,9 +40,9 @@ never fabricate data or citations, verify every deliverable, respect
 
 ## The archive at a glance
 
-- **Site:** https://marxistai.vercel.app — Portuguese routes under `/pt`, English under `/en`; `/` redirects to `/pt`.
-- **Corpus:** ~6,400 documents, ~13 million words, 2 languages (PT + EN), authors `marx`, `engels`, `marx-engels`, `lenin`, plus a small `unknown` bucket. Always query the database for current numbers — never quote stale figures.
-- **Stack:** local SQLite (`data/db/mia.db`, FTS5) → Neon Postgres (full-text `tsvector`), Next.js 16 site in `web/`.
+- **Site:** https://wapsyed.github.io/marxistAI/ (GitHub Pages; Vercel mirror at https://marxistai.vercel.app) — Portuguese routes under `/pt`, English under `/en`; `/` redirects to `/pt`.
+- **Corpus:** 22,272 documents, 21.1 million words, 2 languages (PT + EN), authors `marx`, `engels`, `marx-engels`, `lenin`, plus a small `unknown` bucket (check `web/data/corpus-stats.json` for current numbers — never quote stale figures).
+- **Stack:** local SQLite (`data/db/mia.db`, FTS5) → `npm run export-corpus` → static files per document + `data/corpus-stats.json`; Next.js 16 static export (`output: 'export'`) + Pagefind client-side search in `web/`; deployed to GitHub Pages by GitHub Actions and mirrored on Vercel.
 - **No chat / no RAG:** answers are produced by the agent using search, reading and citations — there is no chat endpoint or embeddings pipeline.
 
 There is no RAG chat on MarxistAI. Retrieval, reading and citation happen through the
@@ -58,7 +58,7 @@ workflows below (SQL, the site, or the archive's own pages).
 | `W4` | **Social-statistics figures** — 5 Gapminder/World Bank-style Nature figures | `references/figuras.md` |
 | `W5` | **Bilingual site design (PT/EN)** — pages, tokens, concise copy | `references/design.md` |
 | `W6` | **Animated explainer videos** — 9:16 and 16:9, PT/EN captions | `references/videos.md` |
-| `W7` | **References & publishing** — collectives/organizations texts, sync, deploy | `references/referencias.md` |
+| `W7` | **References & publishing** — full catalogue/search, sources, export & deploy | `references/referencias.md` |
 | `W8` | **Interactive teaching** — explain from zero, Socratic mode, study plan & quizzes (in the user's AI, not on the site) | `references/ensino.md` |
 | `W9` | **Printable & shareable materials** — folded A5 pamphlet, A3/A4 poster, 4:5 carousel, one-page study sheet, vertical explainer (generated in the user's AI) | `references/materiais.md` |
 
@@ -83,12 +83,12 @@ workflows below (SQL, the site, or the archive's own pages).
 ## Files in this skill
 
 - `../INSTALL_PROMPT.md` — copy-paste prompt for any AI to install/load this skill from GitHub (public repo) with the site mirror as fallback.
-- `references/corpus.md` — schema, collections, authors, search SQL (SQLite + Postgres), routes.
+- `references/corpus.md` — schema, collections, authors, search (SQLite + static export + Pagefind), routes.
 - `references/citacao.md` — citation formats and verification rules.
 - `references/figuras.md` — the 5 figures, data queries, encodings, captions, palette.
 - `references/design.md` — tokens, typography, components, bilingual copy, accessibility.
 - `references/videos.md` — animated explainers (9:16 & 16:9), captions, narration, QA.
-- `references/referencias.md` — ingest English reference texts from collectives/organizations.
+- `references/referencias.md` — the `/referencias` catalogue (all authors and sources), corpus export and publishing.
 - `references/ensino.md` — W8 interactive teaching playbooks (modes, rhythm, rules).
 - `references/materiais.md` — W9 pamphlets, posters, carousels, study sheets and vertical explainer specs.
 - `references/workflows.md` — step-by-step checklists for W1–W9.

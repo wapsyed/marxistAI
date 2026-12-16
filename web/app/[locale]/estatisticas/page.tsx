@@ -7,12 +7,11 @@ import {
   HdiFigure,
   IndustryFigure,
   LaborFigure,
+  ReadingSection,
   SocialMethod,
   WorldKpiBand,
 } from '@/components/SocialFigures';
 import { getDict, resolveLocale } from '@/lib/i18n';
-
-export const dynamic = 'force-dynamic';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -46,6 +45,7 @@ export default async function StatsPage({ params }: Props) {
         <GiniFigure locale={locale} />
       </div>
 
+      <ReadingSection locale={locale} />
       <SocialMethod locale={locale} />
     </div>
   );

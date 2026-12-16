@@ -21,29 +21,35 @@ Tables:
   source_info, body, word_count, content_hash, raw_path, fetched_at.
 - `documents_fts` — FTS5 over title, heading, body (`unicode61 remove_diacritics 2`).
 - `chunks` — legacy text chunks (id, document_id, seq, text, char_start, char_end, token_estimate). Not used by the site anymore.
-- `refs` — reference texts: id, slug, org, title, published, source_url, path, body.
 
 Authors (`author` column): `marx`, `engels`, `marx-engels`, `lenin`, `unknown`.
+Authors, collections and sources are not hardcoded in the UI: `/referencias` facets
+come from the exported stats, and `source` is derived from the document URL host
+(`marxists.org` today), so other sources can be compiled later.
 
-## Site database (Neon Postgres)
+## Static site data (no database at build/runtime)
 
-Mirror of `documents` and `chunks`, plus:
+The site is a Next.js static export deployed to GitHub Pages (and mirrored on
+Vercel). `web/scripts/export-corpus.mjs` reads SQLite and writes:
 
-- `public.immutable_unaccent(text)` — IMMUTABLE wrapper around `unaccent`.
-- `documents.fts` — generated `tsvector` (`simple` config + `immutable_unaccent`) over
-  title + heading + body, GIN indexed.
-- `refs` — id, slug, org, title, published, source_url, path, body, created_at.
+- `web/public/corpus/docs/<floor(id/500)>/<id>.json` — one file per document
+  (body + metadata + `source`), fetched by the reader shell `/obra/?id=<id>`.
+- `web/public/corpus/catalog.json` — compact metadata tuples for browsing.
+- `web/data/corpus-stats.json` — totals, facets, decade/language/histogram/bubble
+  data, featured works (used by home, skill "Sobre o acervo" and references facets).
 
-Connection: `DATABASE_URL` (pooled, HTTP driver `@neondatabase/serverless`) and
-`DATABASE_URL_UNPOOLED` (sync script with `pg`). Both live in `web/.env.local`
-(pulled with `vercel env pull .env.local`).
+Search is client-side: `web/scripts/build-static.mjs` writes one static HTML file per
+document (`out/pt/obra/<id>/index.html`, with `data-pagefind-body`, filters and
+metadata, plus a meta-refresh to the reader) and runs Pagefind to build
+`out/pagefind/`. `out/en/obra/<id>/index.html` and the EN half are small redirect
+stubs. Search filters: `author`, `lang`, `collection`, `source`, `year`.
 
 ## Snapshot (query again; numbers grow while the crawl runs)
 
-- ~6,459 documents and ~13.3 million words. The SQLite database (with its FTS index)
-  is a few hundred MB; the raw HTML cache lives in `data/raw/`.
+- 22,272 documents and 21.1 million words (see `web/data/corpus-stats.json` for the
+  latest export). The SQLite database (with its FTS index) is a few hundred MB; the
+  raw HTML cache lives in `data/raw/`.
 - 4 main authors + small `unknown` bucket (~1%).
-- Largest decade: 1840s (~1,000 documents). Peak years: 1848, 1849, 1859.
 
 ## Search recipes
 
@@ -62,28 +68,14 @@ LIMIT 10;
 FTS5 syntax: `AND`, `OR`, `NOT`, `"exact phrase"`, `term*`. Diacritics are folded
 (`revolucao` finds `revolução`).
 
-### Postgres / Neon (what the site runs)
+### On the site (static build)
 
-```sql
-WITH q AS (
-  SELECT websearch_to_tsquery('simple', public.immutable_unaccent($1)) AS query
-)
-SELECT d.id, d.title, d.author, d.lang, d.collection, d.year, d.word_count, d.url,
-       ts_rank(d.fts, q.query)::float8 AS rank,
-       ts_headline('simple', d.body, q.query,
-         'StartSel=«, StopSel=», MaxWords=40, MinWords=18, MaxFragments=2, FragmentDelimiter= … ') AS snippet
-FROM documents d, q
-WHERE d.fts @@ q.query
-  AND ($2::text IS NULL OR d.author = $2)
-  AND ($3::text IS NULL OR d.lang = $3)
-ORDER BY rank DESC, d.word_count DESC, d.id ASC
-LIMIT $4 OFFSET $5;
-```
+- `/pt/referencias` and `/en/referencias`: Pagefind search (`pagefind.search(q, {
+  filters: { author, source, lang, collection, year } })`) plus catalogue browse from
+  `catalog.json` when there is no text query. Legacy `/busca?q=…` redirects there.
+- The reader `/obra/?id=<id>` loads one JSON file from `public/corpus/docs/`.
 
-Before sending a query, drop PT/EN stopwords (see `web/lib/search.ts`);
-`websearch_to_tsquery` supports `"phrase"`, `OR`, and `-exclude`.
-
-Useful aggregates:
+Useful aggregates (run in SQLite; the export script precomputes most of them):
 
 ```sql
 -- counts by author / language / collection
@@ -119,12 +111,14 @@ Check `heading` and the marxists.org URL before describing something as a comple
 
 | Route | Purpose |
 | --- | --- |
-| `/pt`, `/en` | Home: search, KPIs, compact Fig. 1, featured works, authors, skill band |
-| `/pt/busca?q=…&autor=&idioma=&colecao=&ano=&pagina=` | Full-text search and filters |
-| `/pt/obra/{id}` | Reader: metadata, credits, full body, related works |
-| `/pt/referencias` | Reference texts from collectives/organizations (currently empty) |
-| `/pt/estatisticas` | Five Nature-style figures + top 10 longest works table |
-| `/pt/skill` | Install and usage guide for the skills (public downloads) |
+| `/pt`, `/en` | Home: search, KPIs, Gapminder preview, featured works, authors, skill band |
+| `/pt/referencias?q=…&autor=&fonte=&idioma=&colecao=&ano=&pagina=` | Catalogue + Pagefind full-text search with filters (PT/EN) |
+| `/pt/busca?q=…` | Legacy redirect to `/referencias` |
+| `/pt/obra/?id={id}` | Reader shell: metadata, credits, full body, related works |
+| `/pt/obra/{id}` | Legacy redirect stub (same for `/en/obra/{id}`) |
+| `/pt/estatisticas` | 7 socioeconomic figures (Gapminder, HDI, education, health, industry, labour, Gini) + reading list |
+| `/pt/skill` | Install guide, public downloads, collapsible “Sobre o acervo” (5 bibliographic figures) |
+| `/pt/exemplos`, `/en/examples` | Examples gallery made with the skill |
 
 ### Commands
 
@@ -134,12 +128,10 @@ Check `heading` and the marxists.org URL before describing something as a comple
 .venv\Scripts\python.exe -m mia search "luta de classes" --lang pt
 .venv\Scripts\python.exe -m mia build            # continue crawl (respects 1 req/s)
 
-# sync SQLite snapshot -> Neon (documents + chunks + refs)
-cd web
-node --env-file=.env.local scripts/sync.mjs
-
-# site
-npm run dev
-npm run build
-vercel --prod
+# site (from web/)
+npm run export-corpus     # SQLite -> public/corpus + data/corpus-stats.json
+npm run sync-skills       # mirror skills/ -> public/skills + lib/install-prompt.ts
+npm run dev               # local dev
+$env:NEXT_PUBLIC_BASE_PATH='/marxistAI'; npm run build   # static export + Pagefind in out/
+# push to main -> GitHub Actions deploys GitHub Pages; Vercel mirror builds without base path
 ```

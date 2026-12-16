@@ -5,12 +5,20 @@ type Props = {
   all: { code: string; name: string; union: number; bargaining: number }[];
   labelled: UnionPoint[];
   locale: Locale;
-  labels: { xTitle: string; yTitle: string; country: string; union: string; bargaining: string; years: string };
+  labels: {
+    xTitle: string;
+    yTitle: string;
+    country: string;
+    union: string;
+    bargaining: string;
+    years: string;
+    equalLine: string;
+  };
 };
 
 const W = 720;
-const H = 400;
-const M = { l: 54, r: 22, t: 30, b: 44 };
+const H = 416;
+const M = { l: 54, r: 22, t: 30, b: 60 };
 
 export default function UnionCoverageChart({ all, labelled, locale, labels }: Props) {
   const tag = locale === 'pt' ? 'pt-BR' : 'en-US';
@@ -25,7 +33,7 @@ export default function UnionCoverageChart({ all, labelled, locale, labels }: Pr
       <div className="svg-scroll">
         <svg className="nsvg" viewBox={`0 0 ${W} ${H}`} style={{ minWidth: 520 }} role="img" aria-label={`${labels.xTitle} × ${labels.yTitle}`}>
           <text x={M.l} y={15} className="nsvg-axistitle">{labels.yTitle}</text>
-          <text x={W - M.r} y={15} textAnchor="end" className="nsvg-axistitle">{labels.xTitle}</text>
+          <text x={(M.l + W - M.r) / 2} y={H - 9} textAnchor="middle" className="nsvg-axistitle">{labels.xTitle}</text>
           {ticks.map((v) => (
             <g key={`y${v}`}>
               <line x1={M.l} x2={W - M.r} y1={sy(v)} y2={sy(v)} stroke="#EFE6DA" strokeWidth="1" />
@@ -42,7 +50,7 @@ export default function UnionCoverageChart({ all, labelled, locale, labels }: Pr
           <line x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} stroke="#241C18" strokeWidth="1" />
 
           <line x1={sx(0)} y1={sy(0)} x2={sx(100)} y2={sy(100)} stroke="#A6968A" strokeWidth="1.2" strokeDasharray="4 4" />
-          <text x={sx(66)} y={sy(66) - 7} className="nsvg-ann" textAnchor="middle">cobertura = sindicalização</text>
+          <text x={sx(46)} y={sy(46) - 7} className="nsvg-ann" textAnchor="middle">{labels.equalLine}</text>
 
           {all
             .filter((p) => !labelledCodes.has(p.code))

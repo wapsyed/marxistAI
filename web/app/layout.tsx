@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Barlow_Condensed, Inter, JetBrains_Mono, Source_Serif_4 } from 'next/font/google';
+import { SITE_URL } from '@/lib/paths';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -24,7 +25,7 @@ const serif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://marxistai.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'MarxistAI — Arquivo Marx, Engels & Lenin',
     template: '%s · MarxistAI',

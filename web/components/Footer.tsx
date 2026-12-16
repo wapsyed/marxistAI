@@ -6,7 +6,6 @@ export default function Footer({ locale }: { locale: Locale }) {
   const dict = getDict(locale);
   const links: { path: string; label: string }[] = [
     { path: '/', label: dict.nav.home },
-    { path: '/busca', label: dict.nav.search },
     { path: '/referencias', label: dict.nav.references },
     { path: '/estatisticas', label: dict.nav.stats },
     { path: locale === 'pt' ? '/exemplos' : '/examples', label: dict.nav.examples },
@@ -41,6 +40,11 @@ export default function Footer({ locale }: { locale: Locale }) {
             <li>
               <a href="https://www.marxists.org" target="_blank" rel="noreferrer">
                 {dict.footer.sourceLink} <IconExternal size={12} />
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/wapsyed/marxistAI" target="_blank" rel="noreferrer">
+                {dict.footer.repoLink} <IconExternal size={12} />
               </a>
             </li>
             <li>{dict.footer.usage}</li>

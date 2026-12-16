@@ -5,6 +5,7 @@ import { HomeSocialPreview } from '@/components/SocialFigures';
 import { IconArrow } from '@/components/Icons';
 import { getAuthorTotals, getCorpusStats, getFeaturedWorks } from '@/lib/queries';
 import { getDict, localeHref, resolveLocale } from '@/lib/i18n';
+import { assetPath } from '@/lib/paths';
 import {
   AUTHOR_COLORS,
   authorSlug,
@@ -12,8 +13,6 @@ import {
   formatNumberLocale,
   formatYear,
 } from '@/lib/format';
-
-export const dynamic = 'force-dynamic';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -108,7 +107,7 @@ export default async function HomePage({ params }: Props) {
         <section className="section">
           <div className="section-head">
             <h2 className="section-title">{dict.home.featuredTitle}</h2>
-            <Link className="text-link" href={localeHref(locale, '/busca')}>
+            <Link className="text-link" href={localeHref(locale, '/referencias')}>
               {dict.home.featuredLink} <IconArrow />
             </Link>
           </div>
@@ -157,7 +156,7 @@ export default async function HomePage({ params }: Props) {
               return (
                 <Link
                   key={a}
-                  href={localeHref(locale, `/busca?autor=${a}`)}
+                  href={localeHref(locale, `/referencias?autor=${a}`)}
                   className="author-row"
                 >
                   <span className="author-dot" style={{ background: color }} aria-hidden="true" />
@@ -189,7 +188,7 @@ export default async function HomePage({ params }: Props) {
               <Link className="btn btn-crimson" href={localeHref(locale, '/skill')}>
                 {dict.home.skillCta} <IconArrow />
               </Link>
-              <a className="btn btn-outline-light" href="/skills/marxistai/SKILL.md" download>
+              <a className="btn btn-outline-light" href={assetPath('/skills/marxistai/SKILL.md')} download>
                 {dict.home.skillSecondary}
               </a>
             </div>

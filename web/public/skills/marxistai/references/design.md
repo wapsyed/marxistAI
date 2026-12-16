@@ -42,8 +42,9 @@ never introduce pure black (`#000`) or cool grey text.
 ## Layout & components
 
 - Max width `1180px`, gutter 24 px (16 px mobile). Sticky top bar:
-  brand mark (red 7×22 bar) + wordmark, five tabs (`Início`, `Busca`, `Referências`,
-  `Estatísticas`, `Skill`), `PT | EN` switch, `marxists.org` button.
+  brand mark (red 7×22 bar) + wordmark, five tabs (`Início`, `Referências`,
+  `Estatísticas`, `Exemplos`, `Skill`), `PT | EN` switch, `marxists.org` button.
+  `/busca` is legacy and redirects to `/referencias`.
 - Below 760 px the top bar wraps: brand + language switch on row 1, tabs on row 2;
   touch targets ≥ 44 px; no page-level horizontal scroll.
 - Cards: 1 px `--line` border, 4 px radius, no one-sided accent bars, no hard offset
@@ -70,12 +71,12 @@ never introduce pure black (`#000`) or cool grey text.
 
 | Route | Content |
 | --- | --- |
-| `/[locale]` | Hero, search, 4 KPIs (documents, words, authors, languages), compact Fig. 1 (authors + decades), 6 featured works, author list, dark “Use a skill” band, references teaser |
-| `/[locale]/busca` | Full-text search + author/language/collection/year filters, highlighted snippets, pagination, suggestion chips |
-| `/[locale]/obra/[id]` | Reader: title, metadata chips, Source & credits card, details card, related works |
-| `/[locale]/referencias` | Collectives & organizations texts (EN); empty state until texts arrive |
-| `/[locale]/estatisticas` | KPIs + 5 figures + table of 10 longest works |
-| `/[locale]/skill` | Skill guide: what it is, install, workflows (incl. video), example prompts, downloads |
+| `/[locale]` | Hero, search, 4 archive KPIs, Gapminder preview (2022, interactive), 6 featured works, author list, dark “Use a skill” band, references teaser |
+| `/[locale]/referencias` | Full catalogue + Pagefind full-text search, filters (author, source, language, collection, year), highlighted snippets, pagination, suggestion chips, external reading cards |
+| `/[locale]/obra/?id=[id]` | Reader: title, metadata chips, Source & credits card, details card, related works (legacy `/[locale]/obra/[id]` redirects) |
+| `/[locale]/estatisticas` | 4 world KPIs + 7 socioeconomic figures (3 interactive bubble charts; static lines/small multiples/bars) + “Para ler mais” cards + sources & method |
+| `/[locale]/skill` | Skill guide: install prompt, workflows, downloads, collapsible “Sobre o acervo” (5 bibliographic figures) |
+| `/[locale]/exemplos`, `/en/examples` | Gallery of pieces made with the skill |
 
 There is **no chat page, no RAG endpoint and no AI Gateway dependency** — do not add
 them back.

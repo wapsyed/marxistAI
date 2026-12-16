@@ -36,8 +36,8 @@ if it matters, confirm against the work's page or a known edition.
 - EN: `(Marx, 1867, Capital, Vol. I, ch. 25)`
 
 **Site reference (with archive link):**
-- PT: `MARX, Karl. *Título da obra*. [S.l.]: Marxists Internet Archive, [ano]. Disponível em: https://marxists.org/… Acesso via MarxistAI, obra #1234: https://marxistai.vercel.app/pt/obra/1234.`
-- EN: `MARX, Karl. *Work title*. Marxists Internet Archive, [year]. Available at: https://marxists.org/… Via MarxistAI, work #1234: https://marxistai.vercel.app/en/obra/1234.`
+- PT: `MARX, Karl. *Título da obra*. [S.l.]: Marxists Internet Archive, [ano]. Disponível em: https://marxists.org/… Acesso via MarxistAI, obra #1234: https://wapsyed.github.io/marxistAI/pt/obra/1234.`
+- EN: `MARX, Karl. *Work title*. Marxists Internet Archive, [year]. Available at: https://marxists.org/… Via MarxistAI, work #1234: https://wapsyed.github.io/marxistAI/en/obra/1234.`
 
 **Bibliographic note (Chicago-like):**
 `Marx, Karl. *Capital, Volume I*. 1867. Marxists Internet Archive. https://www.marxists.org/archive/marx/works/1867-c1/.`

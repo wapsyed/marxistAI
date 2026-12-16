@@ -55,7 +55,7 @@ Export H.264 MP4 + AAC audio, `+faststart`; keep a lossless master or project fo
 2. **3–15 s Context** — author, year, language badge; one verified quotation.
 3. **15–40 s Development** — 2–3 captioned beats with a figure or reader excerpt.
 4. **40–52 s Payoff** — what the archive allows you to verify (bibliographic source).
-5. **52–60 s End card** — work title, archive URL `marxistai.vercel.app`, "Fonte: Marxists Internet Archive", PT/EN.
+5. **52–60 s End card** — work title, archive URL `wapsyed.github.io/marxistAI`, "Fonte: Marxists Internet Archive", PT/EN.
 
 Landscape scripts follow the same arc with room for an on-screen figure and side
 explanations.

@@ -4,6 +4,7 @@ import GiniBars from './GiniBars';
 import EmploymentSmallMultiples from './EmploymentSmallMultiples';
 import SocialLineChart from './SocialLineChart';
 import UnionCoverageChart from './UnionCoverageChart';
+import { IconExternal } from './Icons';
 import { getDict, type Locale } from '@/lib/i18n';
 import {
   COUNTRY_COLORS,
@@ -52,33 +53,53 @@ const AXIS = {
   },
 } as const;
 
+type MoreLink = { href: string; label: string };
+
 function FigureShell({
   num,
   title,
   caption,
   source,
+  moreLabel,
+  more,
   children,
 }: {
   num: number;
   title: string;
   caption: string;
   source: string;
+  moreLabel?: string;
+  more?: MoreLink[];
   children: ReactNode;
 }) {
   return (
-    <figure className="nfig">
+    <figure className="nfig" id={`fig-${num}`}>
+      <header className="nfig-head">
+        <span className="nfig-kicker">Fig. {num}</span>
+        <h3 className="nfig-title">{title}</h3>
+      </header>
       <div className="nfig-body">{children}</div>
       <figcaption className="nfig-caption">
-        <span>
-          <strong>Fig. {num}</strong>
-          <span className="nfig-sep">|</span>
-          <strong>{title}. </strong>
-          {caption}
-        </span>
+        <span>{caption}</span>
         <span className="nfig-source">{source}</span>
       </figcaption>
+      {more && more.length > 0 && (
+        <p className="nfig-more">
+          <span className="nfig-more-label">{moreLabel}</span>
+          {more.map((m) => (
+            <a key={m.href} href={m.href} target="_blank" rel="noreferrer">
+              {m.label} <IconExternal size={11} />
+            </a>
+          ))}
+        </p>
+      )}
     </figure>
   );
+}
+
+function readingLinks(locale: Locale, indexes: number[]): MoreLink[] {
+  const items = getDict(locale).stats.social.reading.items;
+  return indexes.map((i) => ({ href: items[i].url, label: `${items[i].name} — ${items[i].title}` }));
 }
 
 function Panel({ label, title, children }: { label: string; title: string; children: ReactNode }) {
@@ -189,6 +210,7 @@ export function EducationFigure({ locale }: { locale: Locale }) {
         yTicks={[0, 2, 4, 6, 8, 10, 12, 14]}
         yFormat={(v) => String(v)}
         yTitle={ax.schooling}
+        xTitle={ax.year}
         ariaLabel={s.fig3.title}
         minWidth={600}
       />
@@ -234,9 +256,17 @@ export function LaborFigure({ locale }: { locale: Locale }) {
   const dict = getDict(locale);
   const s = dict.stats.social;
   const f = s.fig6;
+  const ax = AXIS[locale];
   const { all, labelled } = unionBargainingData(locale);
   return (
-    <FigureShell num={6} title={f.title} caption={f.caption} source={f.source}>
+    <FigureShell
+      num={6}
+      title={f.title}
+      caption={f.caption}
+      source={f.source}
+      moreLabel={s.reading.more}
+      more={readingLinks(locale, [0, 3, 4])}
+    >
       <div className="nfig-grid nfig-grid-2">
         <Panel label="a" title={f.aTitle}>
           <UnionCoverageChart
@@ -250,6 +280,7 @@ export function LaborFigure({ locale }: { locale: Locale }) {
               union: f.union,
               bargaining: f.bargaining,
               years: f.country,
+              equalLine: f.equalLine,
             }}
           />
         </Panel>
@@ -262,9 +293,10 @@ export function LaborFigure({ locale }: { locale: Locale }) {
             yTicks={[30, 40, 50, 60, 70]}
             yFormat={(v) => `${v}%`}
             yTitle={f.bTitle}
+            xTitle={ax.year}
             ariaLabel={f.bTitle}
             minWidth={480}
-            height={360}
+            height={372}
           />
           <p className="nnote">
             {locale === 'pt'
@@ -282,7 +314,14 @@ export function GiniFigure({ locale }: { locale: Locale }) {
   const s = dict.stats.social;
   const ax = AXIS[locale];
   return (
-    <FigureShell num={7} title={s.fig7.title} caption={s.fig7.caption} source={s.fig7.source}>
+    <FigureShell
+      num={7}
+      title={s.fig7.title}
+      caption={s.fig7.caption}
+      source={s.fig7.source}
+      moreLabel={s.reading.more}
+      more={readingLinks(locale, [0, 1, 5])}
+    >
       <GiniBars rows={giniLatest(locale)} locale={locale} labels={{ noData: s.fig7.noData, year: ax.year }} />
     </FigureShell>
   );
@@ -314,6 +353,41 @@ export function HomeSocialPreview({ locale }: { locale: Locale }) {
         locale={locale}
       />
     </FigureShell>
+  );
+}
+
+export function ReadingSection({ locale }: { locale: Locale }) {
+  const r = getDict(locale).stats.social.reading;
+  return (
+    <section className="reading-section" id="ler-mais" aria-labelledby="reading-title">
+      <div className="section-head">
+        <h2 className="section-title section-title-sm" id="reading-title">
+          {r.title}
+        </h2>
+      </div>
+      <p className="reading-lede">{r.lede}</p>
+      <div className="reading-grid">
+        {r.items.map((item) => (
+          <a
+            key={item.url}
+            className="reading-card"
+            href={item.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span className="reading-card-top">
+              <span className="reading-tag">{item.tag}</span>
+              <span className="reading-name">{item.name}</span>
+            </span>
+            <strong className="reading-title">{item.title}</strong>
+            <span className="reading-note">{item.note}</span>
+            <span className="reading-go">
+              {item.name} <IconExternal size={11} />
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
   );
 }
 

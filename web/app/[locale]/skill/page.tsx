@@ -3,6 +3,7 @@ import { getDict, resolveLocale } from '@/lib/i18n';
 import { INSTALL_PROMPT } from '@/lib/install-prompt';
 import PromptCard from '@/components/PromptCard';
 import { IconExternal } from '@/components/Icons';
+import { assetPath } from '@/lib/paths';
 import {
   AuthorsFigure,
   BubbleFigure,
@@ -12,8 +13,6 @@ import {
 } from '@/components/NatureFigures';
 import { getCorpusStats, getDecadeLang } from '@/lib/queries';
 import { getBubbleStats, getHistogramData } from '@/lib/charts-data';
-
-export const dynamic = 'force-dynamic';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -85,7 +84,7 @@ export default async function SkillPage({ params }: Props) {
             </div>
             <p className="skill-desc">{t.mDesc}</p>
             <div className="skill-actions">
-              <a className="btn btn-primary btn-sm" href="/skills/marxistai/SKILL.md" download>
+              <a className="btn btn-primary btn-sm" href={assetPath('/skills/marxistai/SKILL.md')} download>
                 {t.mDownload}
               </a>
             </div>
@@ -94,7 +93,7 @@ export default async function SkillPage({ params }: Props) {
               <ul>
                 {MARXIST_REFS.map((file) => (
                   <li key={file}>
-                    <a href={`/skills/marxistai/references/${file}`} download>{file}</a>
+                    <a href={assetPath(`/skills/marxistai/references/${file}`)} download>{file}</a>
                   </li>
                 ))}
               </ul>
@@ -108,12 +107,12 @@ export default async function SkillPage({ params }: Props) {
             </div>
             <p className="skill-desc">{t.bDesc}</p>
             <div className="skill-actions">
-              <a className="btn btn-sm" href="/skills/aesthetic-science/SKILL.md" download>
+              <a className="btn btn-sm" href={assetPath('/skills/aesthetic-science/SKILL.md')} download>
                 {t.bDownload}
               </a>
               <a
                 className="btn btn-sm"
-                href="/skills/aesthetic-science/assets/nature-news-and-views-style-skill.zip"
+                href={assetPath('/skills/aesthetic-science/assets/nature-news-and-views-style-skill.zip')}
                 download
               >
                 {t.bZip}

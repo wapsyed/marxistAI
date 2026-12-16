@@ -10,6 +10,7 @@ type Props = {
   yTicks: number[];
   yFormat: (v: number) => string;
   yTitle: string;
+  xTitle?: string;
   ariaLabel: string;
   minWidth?: number;
   height?: number;
@@ -23,13 +24,14 @@ export default function SocialLineChart({
   yTicks,
   yFormat,
   yTitle,
+  xTitle,
   ariaLabel,
   minWidth = 560,
   height = 390,
 }: Props) {
   const W = 760;
   const H = height;
-  const m = { l: 52, r: 138, t: 28, b: 40 };
+  const m = { l: 52, r: 138, t: 28, b: xTitle ? 58 : 40 };
   const sx = (v: number) => m.l + ((v - xDomain[0]) / (xDomain[1] - xDomain[0])) * (W - m.l - m.r);
   const sy = (v: number) => m.t + (1 - (v - yDomain[0]) / (yDomain[1] - yDomain[0])) * (H - m.t - m.b);
 
@@ -74,6 +76,11 @@ export default function SocialLineChart({
         ))}
         <line x1={m.l} x2={m.l} y1={m.t} y2={H - m.b} stroke="#241C18" strokeWidth="1" />
         <line x1={m.l} x2={W - m.r} y1={H - m.b} y2={H - m.b} stroke="#241C18" strokeWidth="1" />
+        {xTitle && (
+          <text x={(m.l + W - m.r) / 2} y={H - 9} textAnchor="middle" className="nsvg-axistitle">
+            {xTitle}
+          </text>
+        )}
 
         {series.map((s) => {
           if (s.points.length < 2) return null;

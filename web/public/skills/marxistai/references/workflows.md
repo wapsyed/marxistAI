@@ -6,7 +6,7 @@ citations verified, PT + EN parity, short copy, red + earth tokens.
 ## W1 — Corpus search & retrieval
 
 1. Turn the question into 1–3 search queries (PT and EN synonyms; drop stopwords).
-2. Query local SQLite (`data/db/mia.db`) or Neon (see `corpus.md`) — filters: `author`,
+2. Query local SQLite (`data/db/mia.db`) or the static corpus export (see `corpus.md`) — filters: `author`,
    `lang`, `collection`, `year`.
 3. Prefer relevant whole works over fragments; read `title`, `heading`, `word_count`.
 4. Deliver: ranked results (id, title, author, year, language, snippet) + a short note
@@ -69,14 +69,19 @@ citations verified, PT + EN parity, short copy, red + earth tokens.
 
 ## W7 — References & publishing
 
-1. **Reference texts:** follow `referencias.md` (English, `references/<org>/<slug>.md`,
-   upsert into `refs`, verify `/pt/referencias` and `/en/referencias`).
-2. **Corpus sync:** if new crawl data exists, run `node --env-file=.env.local
-   scripts/sync.mjs` inside `web/`; numbers on the site update automatically.
-3. **Skill sync:** after editing `skills/`, run `node scripts/sync-skills.mjs` in `web/`
-   to refresh `web/public/skills/` (the public downloads served at `/skills/...`).
-4. **Publish:** `npx tsc --noEmit`, `npm run build`, `vercel --prod`; smoke-test
-   `/`, `/pt`, `/en`, search, reader, references, stats, examples, skill page and downloads.
+1. **References catalogue:** `/pt/referencias` and `/en/referencias` are the full
+   catalogue + client-side Pagefind search over every author and source (see
+   `referencias.md`); `/busca` redirects there. Verify search, filters and browse.
+2. **Corpus export:** after new crawl or imported data, run `npm run export-corpus`
+   inside `web/` (rewrites `public/corpus/` — one JSON per document — and
+   `data/corpus-stats.json`).
+3. **Skill sync:** after editing `skills/`, run `npm run sync-skills` in `web/`
+   to refresh `web/public/skills/` (downloads at `/skills/...`) and `lib/install-prompt.ts`.
+4. **Publish:** `npx tsc --noEmit`, `npm run build` (static export + HTML stubs +
+   Pagefind in `out/`), commit and push to `main` → GitHub Actions deploys GitHub
+   Pages at `/marxistAI/`; Vercel mirror builds the same repo without base path.
+   Smoke-test `/`, `/pt`, `/en`, `/referencias` (search + filters + browse), reader,
+   `/estatisticas`, `/exemplos`, `/skill` and downloads.
 
 ## W8 — Interactive teaching (in the user's AI)
 

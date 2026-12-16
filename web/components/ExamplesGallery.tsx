@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { EXAMPLES } from '@/lib/examples';
 import { getDict, localeHref, type Locale } from '@/lib/i18n';
+import { assetPath } from '@/lib/paths';
 import { IconArrow, IconExternal } from '@/components/Icons';
 
 export default function ExamplesGallery({ locale }: { locale: Locale }) {
@@ -19,13 +20,13 @@ export default function ExamplesGallery({ locale }: { locale: Locale }) {
           <article className="example-card" key={ex.slug}>
             <a
               className="example-preview"
-              href={ex.previewHref ?? ex.preview}
+              href={assetPath(ex.previewHref ?? ex.preview)}
               target="_blank"
               rel="noreferrer"
               aria-label={`${t.previewLabel}: ${ex.title[locale]}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ex.preview} alt={ex.title[locale]} loading="lazy" />
+              <img src={assetPath(ex.preview)} alt={ex.title[locale]} loading="lazy" />
             </a>
             <div className="example-body">
               <div className="example-head">
@@ -39,7 +40,7 @@ export default function ExamplesGallery({ locale }: { locale: Locale }) {
                   <a
                     key={file.href + (file.download ? '-dl' : '')}
                     className="example-file"
-                    href={file.href}
+                    href={assetPath(file.href)}
                     {...(file.download ? { download: true } : {})}
                     {...(file.external ? { target: '_blank', rel: 'noreferrer' } : {})}
                   >

@@ -5,24 +5,21 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "sync": "node --env-file=.env.local scripts/sync.mjs",
+    "build": "next build && node scripts/build-static.mjs",
+    "export-corpus": "node scripts/export-corpus.mjs",
     "sync-skills": "node scripts/sync-skills.mjs",
     "fetch-indicators": "node scripts/fetch-indicators.mjs"
   },
   "dependencies": {
-    "@neondatabase/serverless": "1.2.2",
     "next": "16.5.2",
-    "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/node": "^24",
-    "@types/pg": "^8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "pagefind": "^1.6.0",
     "typescript": "^5"
   }
 }

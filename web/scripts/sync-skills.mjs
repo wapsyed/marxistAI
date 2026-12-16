@@ -1,9 +1,9 @@
 // Mirror ../skills -> ./public/skills so the site can serve public downloads
-// at https://marxistai.vercel.app/skills/...
+// at https://wapsyed.github.io/marxistAI/skills/... (and the Vercel mirror).
 //
 // Run from web/:  node scripts/sync-skills.mjs   (or: npm run sync-skills)
-// The generated copy in public/skills is committed so the Vercel deployment
-// (whose project root is web/) does not need the parent folder at build time.
+// The generated copy in public/skills is committed so static builds
+// (GitHub Pages / Vercel, project root web/) do not need the parent folder.
 
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

@@ -1,15 +1,15 @@
 ﻿# marxistAI
 
-Base de dados local com busca full-text, estatísticas e figuras, contendo as
-obras e referências de **Marx, Engels e Lenin** do
-[Marxists Internet Archive](https://www.marxists.org) (marxists.org), nas
-seções em **inglês** e **português**, mais o site e as skills do projeto.
+Arquivo digital com busca full-text, leitor, catálogo, estatísticas e figuras sobre
+as obras de **Marx, Engels e Lenin** do [Marxists Internet Archive](https://www.marxists.org)
+(marxists.org), nas seções em **inglês** e **português**, mais o site estático e as
+skills do projeto.
 
-O repositório guarda apenas o código. Os dados coletados (HTML bruto, banco
-SQLite, exportações e logs) ficam em `data/` e **não são enviados ao GitHub**
-(veja `.gitignore`).
+**Site oficial (GitHub Pages):** https://wapsyed.github.io/marxistAI/
+**Espelho (Vercel):** https://marxistai.vercel.app
+**Repositório:** https://github.com/wapsyed/marxistAI (público — faça fork e publique o seu)
 
-## Escopo
+## Escopo do corpus
 
 | Idioma | Coleção | Página inicial |
 |---|---|---|
@@ -18,40 +18,34 @@ SQLite, exportações e logs) ficam em `data/` e **não são enviados ao GitHub*
 | pt | `portugues/marx` (Marx & Engels) | https://www.marxists.org/portugues/marx/index.htm |
 | pt | `portugues/lenin` (Lenin) | https://www.marxists.org/portugues/lenin/index.htm |
 
-- Apenas páginas HTML (`.htm`/`.html`). PDFs escaneados, EPUB/MOBI, áudio,
-  imagens e páginas administrativas ficam de fora.
-- Páginas de índice/navegação (listas de links, sumários, redirecionamentos)
-  são usadas para descobrir links, mas não entram na base textual.
+- Apenas páginas HTML (`.htm`/`.html`). PDFs escaneados, EPUB/MOBI, áudio, imagens e
+  páginas administrativas ficam de fora.
+- Páginas de índice/navegação (listas de links, sumários, redirecionamentos) são
+  usadas para descobrir links, mas não entram na base textual.
+- Snapshot atual: **22.272 documentos**, **21,1 milhões de palavras**, 2 idiomas,
+  autores `marx`, `engels`, `marx-engels`, `lenin` e um pequeno bucket `unknown`.
 
 ## Como funciona
 
 ```
-mia/
-  config.py    caminhos, seeds, regras de escopo e limites
-  urls.py      normalização de URLs e classificação (idioma/coleção)
-  fetch.py     cliente HTTP com retry/backoff e User-Agent identificado
-  extract.py   decodificação, limpeza de boilerplate, metadados e links
-  chunking.py  divisão em chunks por parágrafo (~600 palavras, com overlap)
-  db.py        schema SQLite (páginas, documentos, FTS5, chunks)
-  build.py     pipeline retomável: descobre → baixa → extrai → indexa
-  query.py     busca full-text, estatísticas e exportação JSONL
-  __main__.py  interface de linha de comando
+mia/                  crawler Python (SQLite local)
+  config.py           caminhos, seeds, regras de escopo e limites
+  urls.py             normalização de URLs e classificação (idioma/coleção)
+  fetch.py            cliente HTTP com retry/backoff e User-Agent identificado
+  extract.py          decodificação, limpeza de boilerplate, metadados e links
+  chunking.py         divisão em chunks por parágrafo (~600 palavras, com overlap)
+  db.py               schema SQLite (páginas, documentos, FTS5, chunks)
+  build.py            pipeline retomável: descobre → baixa → extrai → indexa
+  query.py            busca full-text, estatísticas e exportação JSONL
+  __main__.py         interface de linha de comando
 ```
 
-### Banco (`data/db/mia.db`)
+O banco local `data/db/mia.db` (SQLite + FTS5, ~437 MB) e o cache HTML em `data/raw/`
+**não vão para o Git** (veja `.gitignore`). O que vai para o repositório é o corpus
+exportado em arquivos estáticos individuais (um por documento, todos bem abaixo de
+100 MB) — veja a seção do site.
 
-- `pages` — fila/registro de URLs (status `queued`/`done`/`error`), cache e metadados do crawl.
-- `documents` — um registro por documento de conteúdo: `url`, `lang`, `collection`,
-  `author` (`marx`, `engels`, `marx-engels`, `lenin`, `unknown`), `title`,
-  `heading`, `year`, `source_info`, `body`, `word_count`, `content_hash`.
-- `documents_fts` — índice FTS5 (`title`, `heading`, `body`) com
-  `unicode61 remove_diacritics 2` (busca sem acento: `revolucao` acha `revolução`).
-- `chunks` — pedaços de ~600 palavras (legado; não usados pelo site).
-
-Armazenamento em disco: HTML bruto em `data/raw/<lang>/<collection>/...`,
-banco em `data/db/`, exportações em `data/export/`.
-
-## Uso
+### Uso do crawler
 
 Requisitos: Python 3.12+.
 
@@ -70,112 +64,137 @@ python -m venv .venv
 # Busca
 .venv\Scripts\python.exe -m mia search "luta de classes" --lang pt
 .venv\Scripts\python.exe -m mia search "spectre communism" --author marx-engels --lang en
-.venv\Scripts\python.exe -m mia search "acumulacao capital" --author marx --any
 
-# Estatísticas
+# Estatísticas / testes
 .venv\Scripts\python.exe -m mia stats
-
-# Exportar chunks em JSONL (opcional)
-.venv\Scripts\python.exe -m mia export --lang pt
-
-# Testes
 .venv\Scripts\python.exe -m pytest -q
 ```
 
-O `build` pode ser interrompido a qualquer momento (Ctrl+C): o estado fica no
-próprio SQLite e a próxima execução continua da fila. O log fica em
-`data/build.log`.
+O `build` pode ser interrompido a qualquer momento (Ctrl+C): o estado fica no próprio
+SQLite e a próxima execução continua da fila. O log fica em `data/build.log`.
 
-## Ética, limites e licenças
+## Site estático (`web/`)
 
-- **Politeness:** respeita `robots.txt` (Crawl-delay: 1) com atraso padrão de
-  1 s entre requisições, User-Agent identificado, retries com backoff e cache
-  local para não baixar a mesma página duas vezes.
-- **Escopo:** apenas as quatro coleções acima; o acervo inteiro do MIA tem
-  mais de 1 TB e o próprio arquivo desaconselha o download completo.
-- **Licenças:** cada documento guarda `url` e `source_info` (créditos da
-  transcrição). Boa parte do acervo é domínio público; material produzido pelo
-  MIA é CC BY-SA e algumas traduções/edições têm direitos reservados. Use a
-  base para pesquisa pessoal e não redistribua o dump coletado.
+Aplicação **Next.js 16** com exportação estática (`output: 'export'`,
+`trailingSlash: true`) publicada oficialmente no **GitHub Pages** em
+https://wapsyed.github.io/marxistAI/ (subpasta `basePath: /marxistAI`) e espelhada na
+Vercel (raiz do domínio). Bilíngue (`/pt` e `/en`, com `/` redirecionando para `/pt`),
+em paleta vermelha + terrosa. Tipografia: Barlow Condensed (títulos), Inter (texto),
+JetBrains Mono (dados) e Source Serif 4 (leitura). Não há banco de dados nem segredo
+em tempo de build ou execução: tudo é gerado a partir de arquivos versionados.
 
-## Site (`web/`)
+### Páginas (PT/EN)
 
-Aplicação **Next.js 16** publicada na Vercel (projeto `akc-lab/marxistai`),
-bilíngue (`/pt` e `/en`, com `/` redirecionando para `/pt`), em paleta
-vermelha + terrosa (vermelho, terracota, ocre, oliva, umber, areia). Tipografia:
-Barlow Condensed (títulos), Inter (texto), JetBrains Mono (dados) e Source
-Serif 4 (leitura).
+- **Home** (`/pt`, `/en`): busca, KPIs do acervo, prévia interativa do Gapminder,
+  obras em destaque, autores, faixa da skill.
+- **Referências & acervo** (`/referencias`): catálogo completo e busca full-text em
+  todos os autores e fontes. Busca no cliente com **Pagefind** (índice estático,
+  sem acento: `revolucao` acha `revolução`) e filtros por autor, fonte, idioma, coleção
+  e ano; sem termo de busca, explora o catálogo com os mesmos filtros. Inclui os
+  cartões “Para ler mais” (Oxfam, ILOSTAT, OCDE/AIAS ICTWSS, WID, DIEESE, EPI).
+  `/busca` redireciona para cá mantendo a query.
+- **Leitor** (`/obra/?id=<id>`): metadados, créditos, texto integral e obras
+  relacionadas, carregados do arquivo JSON do documento. URLs antigas `/obra/<id>`
+  continuam funcionando via stubs de redirecionamento.
+- **Estatísticas** (`/estatisticas`): 7 figuras socioeconômicas (renda × esperança
+  de vida, IDH × renda, escolaridade, gasto em saúde × longevidade, emprego por setor,
+  sindicalização × negociação coletiva + parcela do trabalho, Gini), com 3 gráficos de
+  bolhas interativos, cartões “Para ler mais” e bloco de fontes e método.
+- **Exemplos** (`/pt/exemplos`, `/en/examples`): galeria de peças feitas com a skill.
+- **Skill** (`/skill`): guia de instalação, prompt copiável, downloads públicos em
+  `/skills/...` e a seção recolhível **Sobre o acervo** com as 5 figuras bibliográficas.
 
-Páginas (em ambos os idiomas): home (com prévia interativa do Gapminder),
-busca full-text com filtros, leitor (`/obra/[id]`), referências, estatísticas
-socioeconômicas (7 figuras: renda × esperança de vida, IDH × renda,
-escolaridade, gasto em saúde × longevidade, emprego por setor, sindicalização ×
-negociação coletiva + parcela do trabalho e Gini), `/exemplos` + `/examples`
-(galeria de peças feitas com a skill: panfleto A5, cartaz A3, figura 600 DPI,
-carrossel 4:5, ficha de estudo e animação 9:16) e `/skill` (guia de instalação
-e uso das skills, com prompt copiável, downloads públicos em `/skills/...` e a
-seção recolhível **Sobre o acervo** com as 5 figuras bibliográficas). O
-dicionário da interface fica em `web/lib/i18n.ts`.
+Os indicadores sociais vêm de Gapminder, Our World in Data, PNUD, Banco Mundial, OMS,
+ILO e OCDE; os dados ficam em `web/lib/indicators-data.json`, gerados por
+`npm run fetch-indicators` (`web/scripts/fetch-indicators.mjs`, proveniência em
+`web/data/indicators/SOURCES.md`).
 
-Os indicadores sociais vêm de Gapminder, Our World in Data, PNUD, Banco
-Mundial, OMS, ILO e OCDE; os dados ficam em `web/lib/indicators-data.json`,
-gerados por `npm run fetch-indicators` (script `web/scripts/fetch-indicators.mjs`,
-proveniência em `web/data/indicators/SOURCES.md`).
+### Dados estáticos do corpus
 
-### Arquitetura
+- `web/public/corpus/docs/<bucket>/<id>.json` — **um arquivo por texto/obra** (corpo +
+  metadados + `source`, o domínio de origem; hoje `marxists.org`). O maior tem ~425 KB.
+- `web/public/corpus/catalog.json` — catálogo compacto para navegar sem busca.
+- `web/data/corpus-stats.json` — totais, facetas (autores, fontes, idiomas, coleções)
+  e dados das figuras do acervo.
 
-- **Neon Postgres** (Marketplace da Vercel) guarda `documents` (com coluna
-  `tsvector` gerada + índice GIN, busca sem acento via `unaccent`), `chunks`
-  e `refs`. Não há chat, RAG nem embeddings.
-- **`web/scripts/sync.mjs`** lê um snapshot consistente do SQLite local
-  (`../data/db/mia.db`) e faz upsert idempotente de documentos e chunks no
-  Postgres, removendo linhas obsoletas.
-- **`web/scripts/sync-skills.mjs`** espelha `skills/` em `web/public/skills/`
-  para os downloads públicos do guia.
+Tudo isso é gerado a partir do SQLite local por `npm run export-corpus`
+(`web/scripts/export-corpus.mjs`) e **versionado no Git**. Para compilar textos de
+outras fontes, basta inseri-los no SQLite com `author`/`collection` próprios: a fonte
+é derivada da URL e vira uma nova faceta automaticamente.
 
-### Skills (`skills/`)
+### Busca e build estático
 
-- **`skills/aesthetic-science/`** — cópia enxuta (~6 MB) da skill Aesthetic
-  Science / Nature News & Views Style (do repo `nature-news-and-views-style`),
-  usada como base visual, editorial e de vídeo. Inclui `SKILL.md`, scripts,
-  assets e as 11 pranchas Nature; os exemplos pesados ficam no repo original.
-- **`skills/marxistai/`** — skill nova do arquivo: pesquisa e citação no corpus,
-  síntese comparativa, 5 figuras estilo Gapminder/Banco Mundial em estética
-  Nature, design editorial PT/EN, vídeos explicativos 9:16 e 16:9, referências
-  de coletivos/organizações, publicação, **W8 ensino interativo** (na IA onde a
-  skill está instalada) e **W9 materiais** (panfletos, cartazes, carrosséis e
-  fichas gerados na própria IA). Veja `skills/marxistai/SKILL.md` e
-  `references/`.
+`npm run build` roda `next build` e depois `web/scripts/build-static.mjs`, que:
 
-Instalação: copie `skills/marxistai` e `skills/aesthetic-science` para o
-diretório de skills do seu agente (ex.: `~/.config/opencode/skills/`) ou use o
-prompt pronto em `skills/INSTALL_PROMPT.md` (também exibido com botão de copiar
-em `/pt/skill` e `/en/skill` e servido em `/skills/INSTALL_PROMPT.md`). O prompt
-instala pelo GitHub público e usa o espelho do site como alternativa.
+1. gera uma página HTML estática por documento em `out/<locale>/obra/<id>/index.html`
+   (a versão PT carrega o texto e os metadados de filtro que o Pagefind indexa e
+   redireciona para o leitor; a EN é um stub mínimo);
+2. copia os payloads RSC do segmento `[locale]` para o formato que o Next pede no
+   cliente;
+3. roda o **Pagefind** e grava o índice em `out/pagefind/` (~87 MB, fatiado).
 
-### Rodando o site localmente
+O site final fica em `out/` (~400 MB, bem abaixo do limite de 1 GB do GitHub Pages).
+
+### GitHub Pages (site oficial) e forks
+
+O workflow `.github/workflows/pages.yml` roda a cada push em `main` (ou manualmente)
+e publica `web/out` no GitHub Pages com `NEXT_PUBLIC_BASE_PATH=/marxistAI`.
+Para fazer fork e publicar o seu:
+
+1. Faça fork do repositório no GitHub.
+2. Em **Settings → Pages**, escolha **Source: GitHub Actions**.
+3. (Opcional) ajuste `NEXT_PUBLIC_BASE_PATH` no workflow se o nome do seu repositório
+   não for `marxistAI` (ex.: `/meu-repo`), e `NEXT_PUBLIC_SITE_URL`.
+4. Faça push em `main` — o endereço fica `https://<seu-usuario>.github.io/<repo>/`.
+
+Não é preciso configurar banco, segredos nem Vercel. A Vercel é apenas um espelho
+opcional: o mesmo repositório compila sem `NEXT_PUBLIC_BASE_PATH` e serve na raiz.
+
+### Rodando localmente
 
 ```powershell
 cd web
 npm install
-vercel link --yes --project marxistai
-vercel env pull .env.local
-
-# sincronizar SQLite -> Neon
-npm run sync
-
-# atualizar downloads públicos após editar skills/
-npm run sync-skills
-
-npm run dev        # http://localhost:3000
-npm run build      # build de produção
-vercel --prod      # deploy de produção
+npm run dev              # http://localhost:3000 (busca Pagefind só existe após o build)
+$env:NEXT_PUBLIC_BASE_PATH='/marxistAI'; npm run build   # gera out/ + índice de busca
 ```
 
-Observações:
+Depois é só servir `out/` (para simular o Pages, coloque-o em uma pasta `marxistAI/`
+e sirva a pasta pai em http://localhost:3000/marxistAI/).
 
-- `web/.env.local` e `web/.vercel/` ficam fora do Git (veja `web/.gitignore`).
-- `npm run sync` pode ser repetido a qualquer momento (inclusive com o
-  crawler rodando): ele lê um snapshot consistente e reenvia só o que mudou.
-- `web/public/skills/` é gerado por `npm run sync-skills` e versionado para o
-  deploy da Vercel (cujo root é `web/`) servir os downloads.
+Para atualizar o corpus a partir do SQLite local:
+
+```powershell
+cd web
+npm run export-corpus    # public/corpus + data/corpus-stats.json
+npm run sync-skills      # espelha skills/ em public/skills e lib/install-prompt.ts
+npm run build
+```
+
+### Skills (`skills/`)
+
+- **`skills/aesthetic-science/`** — cópia enxuta (~6 MB) da skill Aesthetic
+  Science / Nature News & Views Style, usada como base visual, editorial e de vídeo.
+- **`skills/marxistai/`** — skill do arquivo: pesquisa e citação no corpus, síntese
+  comparativa, figuras, design editorial PT/EN, vídeos explicativos 9:16 e 16:9,
+  referências e catálogo, publicação, **W8 ensino interativo** (na IA onde a skill
+  está instalada) e **W9 materiais** (panfletos, cartazes, carrosséis e fichas gerados
+  na própria IA). Veja `skills/marxistai/SKILL.md` e `references/`.
+
+Instalação: copie `skills/marxistai` e `skills/aesthetic-science` para o diretório de
+skills do seu agente (ex.: `~/.config/opencode/skills/`) ou use o prompt pronto em
+`skills/INSTALL_PROMPT.md` (também exibido com botão de copiar em `/pt/skill` e
+`/en/skill` e servido em `/skills/INSTALL_PROMPT.md`). O prompt instala pelo GitHub
+público e usa o espelho do site (`wapsyed.github.io/marxistAI/skills/...`) como
+alternativa.
+
+## Ética, limites e licenças
+
+- **Politeness:** respeita `robots.txt` (Crawl-delay: 1) com atraso padrão de 1 s
+  entre requisições, User-Agent identificado, retries com backoff e cache local.
+- **Escopo:** apenas as quatro coleções acima; o acervo inteiro do MIA tem mais de
+  1 TB e o próprio arquivo desaconselha o download completo.
+- **Licenças:** cada documento guarda `url` e `source_info` (créditos da transcrição).
+  Boa parte do acervo é domínio público; material produzido pelo MIA é CC BY-SA e
+  algumas traduções/edições têm direitos reservados. O site credita o marxists.org em
+  cada obra e mantém o link para a fonte original.

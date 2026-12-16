@@ -26,8 +26,8 @@ type Props = {
 };
 
 const W = 760;
-const H = 440;
-const M = { l: 58, r: 34, t: 18, b: 46 };
+const H = 456;
+const M = { l: 58, r: 34, t: 18, b: 62 };
 
 function fmtValue(v: number, kind: Fmt, locale: Locale): string {
   const tag = locale === 'pt' ? 'pt-BR' : 'en-US';
@@ -173,7 +173,7 @@ export default function BubbleScatter({
             <line x1={M.l} x2={M.l} y1={M.t} y2={H - M.b} stroke="#241C18" strokeWidth="1" />
             <line x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} stroke="#241C18" strokeWidth="1" />
             <text x={M.l} y={12} className="nsvg-axistitle">{yTitle}</text>
-            <text x={W - M.r} y={12} textAnchor="end" className="nsvg-axistitle">{xTitle}</text>
+            <text x={(M.l + W - M.r) / 2} y={H - 9} textAnchor="middle" className="nsvg-axistitle">{xTitle}</text>
 
             {points
               .filter((p) => !highlightMap.has(p.code))
