@@ -148,7 +148,10 @@ Para fazer fork e publicar o seu:
 4. Faça push em `main` — o endereço fica `https://<seu-usuario>.github.io/<repo>/`.
 
 Não é preciso configurar banco, segredos nem Vercel. A Vercel é apenas um espelho
-opcional: o mesmo repositório compila sem `NEXT_PUBLIC_BASE_PATH` e serve na raiz.
+opcional: o mesmo repositório compila sem `NEXT_PUBLIC_BASE_PATH` e serve na raiz
+(`web/vercel.json` usa `framework: null` + `outputDirectory: "out"` para publicar os
+arquivos gerados pelo `build-static`; pelo CLI, use `vercel --prod --yes --archive=tgz`
+por causa do limite de arquivos do upload).
 
 ### Rodando localmente
 
