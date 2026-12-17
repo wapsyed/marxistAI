@@ -207,7 +207,7 @@ npm run build
 - **`skills/aesthetic-science/`** — cópia enxuta (~6 MB) da skill Aesthetic
   Science / Nature News & Views Style, usada como base visual, editorial e de vídeo.
 - **`skills/marxistai/`** — skill do arquivo: pesquisa e citação no corpus, síntese
-  comparativa, figuras, design editorial PT/EN, vídeos explicativos 9:16 e 16:9,
+  comparativa, figuras, design editorial PT/EN, vídeos explicativos 9:16 e 16:9 (só narração, sem música de fundo),
   referências e catálogo, publicação, **W8 ensino interativo** (na IA onde a skill
   está instalada) e **W9 materiais** (panfletos, cartazes, carrosséis e fichas gerados
   na própria IA). Veja `skills/marxistai/SKILL.md` e `references/`.

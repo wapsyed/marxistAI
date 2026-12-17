@@ -63,7 +63,7 @@ citations verified, PT + EN parity, short copy, red + earth tokens.
 3. Script in verbatim caption chunks (3–5 words for primary, 44 px) synced to pauses;
    verify every fact/quote/number against the corpus.
 4. Build the HTML/Canvas/SVG project, render frames with headless Chrome or HyperFrames,
-   add narration/music, encode H.264/AAC MP4.
+   add narration only (no background music; optional subtle non-musical SFX), encode H.264/AAC MP4.
 5. QA: 3×3 contact sheet, `ffprobe` specs, captions legible on phone, no watermark,
    red + earth palette, archive credits in end card.
 

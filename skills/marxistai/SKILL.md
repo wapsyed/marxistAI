@@ -111,6 +111,10 @@ clickable menu** (`ask_question`) placing **"Criar um kit para militar"** first:
      everyday hooks, autonomy ("decida com base em fatos e evidências"), live chart
      reading with the pamphlet in hand, and non-condescending media/science literacy
      against fake news.
+9. **No background music in videos.** Every video (`W6` / `W9` / `W10`) uses **voice
+   narration only** — never add a music bed, score, synth arpeggio, song or soundtrack.
+   Optional subtle non-musical sound effects are allowed, but this rule overrides any
+   music/score defaults from `aesthetic-science`.
 
 ## Files in this skill
 

@@ -46,8 +46,10 @@ Export H.264 MP4 + AAC audio, `+faststart`; keep a lossless master or project fo
 - Use the five canonical figures only with real data; animate bars/points from zero to
   their true values and keep axes/labels visible at rest.
 - Transitions: hard cuts or 4–8 frame cross-dissolves; nothing bouncy or attention-seeking.
-- Sound: optional 112 BPM synth bed + subtle SFX from the base workflow; if used, duck
-  under narration and end with a 1 s fade. Never let music overpower speech.
+- **Sound: no background music.** Never add a music bed, score, synth arpeggio, song or
+  soundtrack to any MarxistAI video — this overrides the `aesthetic-science` Mode 5C
+  audio default. Use voice narration only; optional subtle non-musical SFX (e.g. a soft
+  transition tick) are allowed but must never be musical or compete with speech.
 
 ## Suggested 60 s vertical script (example structure)
 
@@ -65,7 +67,7 @@ explanations.
 - [ ] Numbers match a fresh database query; quotation verbatim; citation + year present.
 - [ ] Captions verbatim, PT/EN, sizes 44/24 px, inside safe zones, no overlap with faces/figures.
 - [ ] Palette tokens only; no old navy/crimson; no watermark.
-- [ ] Audio levels normalised (voice ≈ −16 LUFS, music bed ≥ 12 dB below).
+- [ ] **No background music at all** (voice narration only; optional subtle non-musical SFX); voice levels normalised (≈ −16 LUFS).
 - [ ] 3×3 contact sheet inspected at mobile and desktop sizes; text legible on a phone.
 - [ ] Output specs verified (`ffprobe`: resolution, fps, codec, duration, audio stream).
 - [ ] Store working files under `data/videos/<slug>/` (ignored by Git) and final MP4

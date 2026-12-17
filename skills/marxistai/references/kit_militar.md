@@ -62,6 +62,8 @@ dado usado nas peças à sua fonte primária verificável:
   gráficos animados, `5C` Cinema Contínuo, `5B` UI-Cinético ou `5A` Creme Minimalista) +
   formato (`9:16` / `16:9`) e legendas (`PT` ou bilíngue `PT+EN`).
 - Envio do roteiro ato a ato para aprovação antes de gerar áudio, recortes e MP4.
+- **Sem música de fundo:** apenas narração — nunca trilha, score, synth ou soundtrack;
+  efeitos sonoros discretos e não musicais são opcionais (vale para todos os vídeos).
 
 ### Etapa 4 — Panfleto Editável no Canva (2 ou 4 páginas A5 + opção A4 frente e verso)
 - Segue o padrão oficial em `references/materiais.md`: capa e contracapa em vermelho

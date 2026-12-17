@@ -125,6 +125,8 @@ red circular chart badges, period-banded data charts, and crisp action steps):
   script (in the lean, conversational, Socratic style with concrete analogies and zero
   heavy book quotes on screen; sources listed only in the script notes) and wait for
   explicit user approval before generating TTS, illustrations, or video frames.
+- **No background music:** narrate only — never add a music bed, score, synth, song or
+  soundtrack to any video (W6/W9/W10). Optional subtle non-musical SFX are allowed.
 
 ## 6. Graphical Abstracts & Editorial Workflow Illustrations (16:9, 4K PNG, PT & EN)
 
