@@ -19,9 +19,12 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
   const locale: Locale = isLocale(raw) ? raw : 'pt';
   const dict = getDict(locale);
   const isPt = locale === 'pt';
+  const siteTitle = isPt
+    ? 'MarxistAI — IA para a classe trabalhadora'
+    : 'MarxistAI — AI for the Working Class';
   return {
     title: {
-      default: isPt ? 'MarxistAI — Arquivo Marx, Engels & Lenin' : 'MarxistAI — Marx, Engels & Lenin Archive',
+      default: siteTitle,
       template: '%s · MarxistAI',
     },
     description: dict.home.lede,
@@ -30,10 +33,16 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
       languages: { 'pt-BR': '/pt', en: '/en' },
     },
     openGraph: {
-      title: 'MarxistAI',
+      title: siteTitle,
       description: dict.home.lede,
+      siteName: 'MarxistAI',
       locale: isPt ? 'pt_BR' : 'en_US',
       type: 'website',
+    },
+    twitter: {
+      card: 'summary',
+      title: siteTitle,
+      description: dict.home.lede,
     },
   };
 }

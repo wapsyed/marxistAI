@@ -20,14 +20,25 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = resolveLocale((await params).locale);
   const dict = getDict(locale);
+  const siteTitle =
+    locale === 'pt'
+      ? 'MarxistAI — IA para a classe trabalhadora'
+      : 'MarxistAI — AI for the Working Class';
   return {
-    title: {
-      absolute:
-        locale === 'pt'
-          ? 'MarxistAI — Arquivo Marx, Engels & Lenin'
-          : 'MarxistAI — Marx, Engels & Lenin Archive',
-    },
+    title: { absolute: siteTitle },
     description: dict.home.lede,
+    openGraph: {
+      title: siteTitle,
+      description: dict.home.lede,
+      siteName: 'MarxistAI',
+      locale: locale === 'pt' ? 'pt_BR' : 'en_US',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary',
+      title: siteTitle,
+      description: dict.home.lede,
+    },
   };
 }
 

@@ -1,5 +1,7 @@
 ﻿# marxistAI
 
+**MarxistAI — IA para a classe trabalhadora · AI for the Working Class**
+
 Arquivo digital com busca full-text, leitor, catálogo, estatísticas e figuras sobre
 as obras de **Marx, Engels e Lenin** do [Marxists Internet Archive](https://www.marxists.org)
 (marxists.org), nas seções em **inglês** e **português**, mais o site estático e as

@@ -27,11 +27,25 @@ const serif = Source_Serif_4({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'MarxistAI — Arquivo Marx, Engels & Lenin',
+    default: 'MarxistAI — IA para a classe trabalhadora',
     template: '%s · MarxistAI',
   },
   description:
-    'Arquivo digital com busca full-text, leitor, estatísticas e figuras sobre as obras de Marx, Engels e Lenin em português e inglês.',
+    'MarxistAI é uma IA para a classe trabalhadora: acervo de Marx, Engels e Lenin, dados e figuras, vídeos, panfletos e kits para militar.',
+  openGraph: {
+    title: 'MarxistAI — IA para a classe trabalhadora',
+    description:
+      'MarxistAI é uma IA para a classe trabalhadora: acervo de Marx, Engels e Lenin, dados e figuras, vídeos, panfletos e kits para militar.',
+    siteName: 'MarxistAI',
+    locale: 'pt_BR',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'MarxistAI — IA para a classe trabalhadora',
+    description:
+      'MarxistAI é uma IA para a classe trabalhadora: acervo de Marx, Engels e Lenin, dados e figuras, vídeos, panfletos e kits para militar.',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
