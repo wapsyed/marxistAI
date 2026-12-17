@@ -2,7 +2,7 @@
 name: marxistai
 description: "Use when working with the MarxistAI archive — Marx, Engels and Lenin in Portuguese and English: searching the corpus, close reading and citing works, comparative synthesis, Gapminder/World Bank-style social statistics figures in Nature editorial style, the bilingual PT/EN site design, animated explainer videos, printable pamphlets/posters, or building a complete auditable 'Kit para Militar' (theoretical dossier, carousel, video, Canva-editable pamphlet + worker approach script, poster, and street/social/WhatsApp action plan). Builds on the bundled aesthetic-science skill as its visual, editorial and video base."
 metadata:
-  version: 0.1.5
+  version: 0.1.7
   base: aesthetic-science
 ---
 
@@ -67,7 +67,7 @@ clickable menu** (`ask_question`) placing **"Criar um kit para militar"** first:
 | `W3` | **Comparative synthesis** — themes across authors and languages | `references/workflows.md#w3` |
 | `W4` | **Social-statistics figures** — 5 Gapminder/World Bank-style Nature figures | `references/figuras.md` |
 | `W5` | **Bilingual site design (PT/EN)** — pages, tokens, concise copy | `references/design.md` |
-| `W6` | **Animated explainer videos** — 9:16 and 16:9, Mode 5D Vox collage / 5C / 5B / 5A | `references/videos.md` |
+| `W6` | **Animated explainer videos** — 9:16 and 16:9, Mode 5E Cartaz Cinético Construtivista (default) / 5F Tech Editorial Figma+Manim / 5D Vox collage / 5C / 5B / 5A | `references/videos.md` |
 | `W7` | **References & publishing** — full catalogue/search, sources, export & deploy | `references/referencias.md` |
 | `W8` | **Interactive teaching** — explain from zero, Socratic mode, study plan & quizzes (in the user's AI, not on the site) | `references/ensino.md` |
 | `W9` | **Printable & shareable materials** — Canva-editable street pamphlets, posters, 4:5 carousels, one-page study sheets, vertical explainers, 4K PT/EN graphical abstracts | `references/materiais.md` |
@@ -124,7 +124,7 @@ clickable menu** (`ask_question`) placing **"Criar um kit para militar"** first:
 - `references/citacao.md` — citation formats and verification rules.
 - `references/figuras.md` — the 5 figures, data queries, encodings, captions, palette.
 - `references/design.md` — tokens, typography, components, bilingual copy, accessibility.
-- `references/videos.md` — animated explainers (9:16 & 16:9), captions, narration, QA.
+- `references/videos.md` — animated explainers (9:16 & 16:9), Mode 5E Cartaz Cinético Construtivista (default) / 5F / 5D / 5C / 5B / 5A, captions, narration, QA.
 - `references/referencias.md` — the `/referencias` catalogue (all authors and sources), corpus export and publishing.
 - `references/ensino.md` — W8 interactive teaching playbooks (modes, rhythm, rules).
 - `references/materiais.md` — W9 street pamphlets, posters, carousels, study sheets and vertical explainer specs.

@@ -58,8 +58,8 @@ dado usado nas peças à sua fonte primária verificável:
 - Entrega dos PNGs em alta resolução (ou PDF editável no Canva se pedido) + legenda pronta.
 
 ### Etapa 3 — Vídeo Animado (9:16 Reels/TikTok/Shorts ou 16:9)
-- Pergunta clicável de modo (`5D` Estilo Vox / Colagem Editorial com recortes de jornal e
-  gráficos animados, `5C` Cinema Contínuo, `5B` UI-Cinético ou `5A` Creme Minimalista) +
+- Pergunta clicável de modo (`5E` Cartaz Cinético Construtivista [padrão], `5F` Tech Editorial
+  Canvas Figma + Manim, `5D` Estilo Vox / Colagem Editorial, `5C` Cinema Contínuo ou `5B`/`5A`) +
   formato (`9:16` / `16:9`) e legendas (`PT` ou bilíngue `PT+EN`).
 - Envio do roteiro ato a ato para aprovação antes de gerar áudio, recortes e MP4.
 - **Sem música de fundo:** apenas narração — nunca trilha, score, synth ou soundtrack;
