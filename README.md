@@ -8,7 +8,7 @@ as obras de **Marx, Engels e Lenin** do [Marxists Internet Archive](https://www.
 skills do projeto.
 
 **Site oficial (GitHub Pages):** https://wapsyed.github.io/LevantAI/
-**Espelho (Vercel):** https://levantai.vercel.app
+**Espelho (Vercel):** https://levantai-br.vercel.app
 **Repositório:** https://github.com/wapsyed/LevantAI (público — faça fork e publique o seu)
 
 ## Origem e experiência · Origin and experience

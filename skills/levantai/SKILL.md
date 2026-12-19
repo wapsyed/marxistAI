@@ -52,7 +52,7 @@ clickable menu** (`ask_question`) placing **"Criar um kit para militar"** first:
 
 ## The archive at a glance
 
-- **Site:** https://wapsyed.github.io/LevantAI/ (GitHub Pages; Vercel mirror at https://levantai.vercel.app) — Portuguese routes under `/pt`, English under `/en`; `/` redirects to `/pt`.
+- **Site:** https://wapsyed.github.io/LevantAI/ (GitHub Pages; Vercel mirror at https://levantai-br.vercel.app) — Portuguese routes under `/pt`, English under `/en`; `/` redirects to `/pt`.
 - **Corpus:** 22,272 documents, 21.1 million words, 2 languages (PT + EN), authors `marx`, `engels`, `marx-engels`, `lenin`, plus a small `unknown` bucket (check `web/data/corpus-stats.json` for current numbers — never quote stale figures).
 - **Stack:** local SQLite (`data/db/mia.db`, FTS5) → `npm run export-corpus` → static files per document + `data/corpus-stats.json`; Next.js 16 static export (`output: 'export'`) + Pagefind client-side search in `web/`; deployed to GitHub Pages by GitHub Actions and mirrored on Vercel.
 - **No chat / no RAG:** answers are produced by the agent using search, reading and citations — there is no chat endpoint or embeddings pipeline.
