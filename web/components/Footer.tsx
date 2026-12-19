@@ -17,7 +17,7 @@ export default function Footer({ locale }: { locale: Locale }) {
         <div className="footer-brand">
           <div className="brand footer-logo">
             <span className="brand-mark" aria-hidden="true" />
-            <span className="brand-title">MarxistAI</span>
+            <span className="brand-title">LevantAI</span>
           </div>
           <p>{dict.footer.blurb}</p>
           <p className="footer-mono">{dict.footer.stack}</p>
@@ -43,7 +43,7 @@ export default function Footer({ locale }: { locale: Locale }) {
               </a>
             </li>
             <li>
-              <a href="https://github.com/wapsyed/marxistAI" target="_blank" rel="noreferrer">
+              <a href="https://github.com/wapsyed/LevantAI" target="_blank" rel="noreferrer">
                 {dict.footer.repoLink} <IconExternal size={12} />
               </a>
             </li>
@@ -53,7 +53,7 @@ export default function Footer({ locale }: { locale: Locale }) {
       </div>
 
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} MarxistAI</span>
+        <span>© {new Date().getFullYear()} LevantAI</span>
         <span className="footer-mono">PT · EN</span>
       </div>
     </footer>

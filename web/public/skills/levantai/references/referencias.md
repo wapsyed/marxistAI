@@ -51,8 +51,8 @@ web/app/[locale]/busca/            legacy redirect -> /referencias
    ```
 4. Commit the regenerated corpus files (each document is its own small JSON file,
    well under GitHub's 100 MB per-file limit) and push to `main`. GitHub Actions
-   builds and deploys GitHub Pages at `https://wapsyed.github.io/marxistAI/`
-   (`NEXT_PUBLIC_BASE_PATH=/marxistAI`). The Vercel mirror builds the same repo
+   builds and deploys GitHub Pages at `https://wapsyed.github.io/LevantAI/`
+   (`NEXT_PUBLIC_BASE_PATH=/LevantAI`). The Vercel mirror builds the same repo
    without the base path.
 
 ## Reader URLs

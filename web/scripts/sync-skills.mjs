@@ -1,5 +1,5 @@
 // Mirror ../skills -> ./public/skills so the site can serve public downloads
-// at https://wapsyed.github.io/marxistAI/skills/... (and the Vercel mirror).
+// at https://wapsyed.github.io/LevantAI/skills/... (and the Vercel mirror).
 //
 // Run from web/:  node scripts/sync-skills.mjs   (or: npm run sync-skills)
 // The generated copy in public/skills is committed so static builds

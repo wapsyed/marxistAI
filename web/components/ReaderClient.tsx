@@ -56,7 +56,7 @@ export default function ReaderClient({ locale }: { locale: Locale }) {
         if (cancelled) return;
         setDoc(d);
         setStatus('ready');
-        document.title = `${d.title} · MarxistAI`;
+        document.title = `${d.title} · LevantAI`;
         // Related works (same author, longest first) from the local catalogue.
         loadCatalog().then((rows) => {
           if (cancelled) return;

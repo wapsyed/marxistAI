@@ -35,8 +35,8 @@ jobs:
       - name: Build static site (Next export + HTML stubs + Pagefind)
         working-directory: web
         env:
-          NEXT_PUBLIC_BASE_PATH: /marxistAI
-          NEXT_PUBLIC_SITE_URL: https://wapsyed.github.io/marxistAI
+          NEXT_PUBLIC_BASE_PATH: /LevantAI
+          NEXT_PUBLIC_SITE_URL: https://wapsyed.github.io/LevantAI
         run: npm run build
 
       - name: Configure Pages

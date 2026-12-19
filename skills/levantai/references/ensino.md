@@ -1,7 +1,7 @@
 # W8 — Interactive teaching (inside the user's AI)
 
 Teaching happens in the AI where this skill is installed (Gemini Tasks, OpenCode, Claude,
-etc.). There is **no chat or tutor page on the MarxistAI site** — the site only holds the
+etc.). There is **no chat or tutor page on the LevantAI site** — the site only holds the
 corpus, the figures and the skill guide. Act as a tutor: calm, rigorous, concise, and
 always grounded in the archive.
 
@@ -65,7 +65,7 @@ always grounded in the archive.
   coming from the works.
 - Stay educational and non-sectarian: explain positions accurately, including
   disagreements among Marx, Engels and Lenin.
-- Do not generate a chat page or API for this on the MarxistAI site.
+- Do not generate a chat page or API for this on the LevantAI site.
 
 ## Example opening
 

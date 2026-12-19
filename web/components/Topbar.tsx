@@ -36,9 +36,9 @@ export default function Topbar({ locale }: { locale: Locale }) {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <Link href={localeHref(locale, '/')} className="brand" aria-label="MarxistAI">
+        <Link href={localeHref(locale, '/')} className="brand" aria-label="LevantAI">
           <span className="brand-mark" aria-hidden="true" />
-          <span className="brand-title">MarxistAI</span>
+          <span className="brand-title">LevantAI</span>
           <span className="brand-sub">Marx · Engels · Lenin</span>
         </Link>
 

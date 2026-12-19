@@ -2,7 +2,7 @@
 
 Pamphlets, posters, carousels and one-page study sheets are produced **inside the AI where
 the skill is installed**, using this skill + the `aesthetic-science` base. They are not
-built by a page on the MarxistAI site; the site's **Examples** gallery only shows
+built by a page on the LevantAI site; the site's **Examples** gallery only shows
 finished pieces generated this way.
 
 ## Core Editorial & Sourcing Rule (Script vs. Final Piece)
@@ -24,7 +24,7 @@ finished pieces generated this way.
 
 ## Shared design rules
 
-- **Palette:** MarxistAI red + earth tokens (`references/design.md`): `#B3261E` primary
+- **Palette:** LevantAI red + earth tokens (`references/design.md`): `#B3261E` primary
   crimson red (poster cover & back cover ground), `#8A1C1C` deep oxblood (action panels),
   `#FAD6CA` warm blush (two-tone headline emphasis & mono chrome on red), `#F6DDD6` soft
   warm cream (regular body text on red), `#FFFFFF` pure white (bold emphasis on red,
@@ -32,7 +32,7 @@ finished pieces generated this way.
   `#F6EFE6` sand, `#E3D7C8` hairline dividers, `#241C18` espresso ink, `#3A2E27` soft ink,
   `#5A4C43` muted, `#C8583E` terracotta, `#C28E3C` ochre, `#6E7B4B` olive.
 - **No Brazilian flag graphics:** Never place Brazilian flag triangles or
-  green/yellow/blue flag stripes on MarxistAI pamphlets or posters.
+  green/yellow/blue flag stripes on LevantAI pamphlets or posters.
 - **Typography (Poster × Pamphlet Fusion):**
   - **Display Headlines:** `Anton` / `Barlow Condensed` 800, ALL CAPS, `line-height: 1.05`
     (prevents Portuguese uppercase accent collision), two-tone emphasis (`#FFFFFF` +
@@ -54,7 +54,7 @@ finished pieces generated this way.
 
 ## 1. Street Pamphlet & Poster Structure (Default W9 Pamphlet/Poster Template)
 
-Fuses the bold **MarxistAI crimson poster aesthetic** (full-bleed red cover/back cover,
+Fuses the bold **LevantAI crimson poster aesthetic** (full-bleed red cover/back cover,
 chunky condensed uppercase display, short white rule, serif italic lead, legible mono
 chrome) with the **Socratic street-outreach organization** (direct worker hooks, numbered
 red circular chart badges, period-banded data charts, and crisp action steps):
@@ -69,7 +69,7 @@ red circular chart badges, period-banded data charts, and crisp action steps):
     bold** for key figures/impacts).
   - High-contrast warm ivory (`#FFFDF9`) callout box near the bottom with a bold closing
     Socratic question in primary red (`#B3261E`).
-  - Legible mono bottom bar (`9 pt`) with `VIRE A PÁGINA` and `WAPSYED.GITHUB.IO/MARXISTAI`.
+  - Legible mono bottom bar (`9 pt`) with `VIRE A PÁGINA` and `WAPSYED.GITHUB.IO/LEVANTAI`.
 - **Inner Data / Chart Pages (Pages 2–3 in a 4-page pamphlet, or back of a 2-page flyer — Warm Ivory `#FFFDF9`):**
   - Legible mono top bar + two-tone ALL-CAPS section headline (`#241C18` + `#B3261E`) +
     short crimson divider bar (`4 px × 48 px`).
@@ -131,7 +131,7 @@ red circular chart badges, period-banded data charts, and crisp action steps):
 ## 6. Graphical Abstracts & Editorial Workflow Illustrations (16:9, 4K PNG, PT & EN)
 
 - **Two supported visual modes:**
-  1. **Warm-Ivory Editorial Narrative (default for public communication):** ink-and-watercolor editorial style on `#FFFDF9`, warm earth + MarxistAI crimson (`#B3261E`) accents, 3-stage flow (everyday issue → AI + auditable archive → organizing kit in streets & social media).
+  1. **Warm-Ivory Editorial Narrative (default for public communication):** ink-and-watercolor editorial style on `#FFFDF9`, warm earth + LevantAI crimson (`#B3261E`) accents, 3-stage flow (everyday issue → AI + auditable archive → organizing kit in streets & social media).
   2. **Conceptual Scientific Style (*Nature News & Views* override):** pure white `#FFFFFF` background, **zero human characters**, clean lettered panels (`a`, `b`, `c`), conceptual icons/diagrams/curves only, inheriting `aesthetic-science`.
 - **High-resolution delivery:** Always deliver as a lossless **4K UHD PNG (`3840 × 2160 px`, 300 DPI)** using Lanczos upscaling + subtle unsharp mask (`radius=1.1, percent=65, threshold=2`), visually verified so every PT or EN label is 100% spotless with zero brand watermarks.
 - **Bilingual parity:** Support 1-click translation between Portuguese (`PT-BR`) and English (`EN`) while preserving exact layout, icons, and illustration style.

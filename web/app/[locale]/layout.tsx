@@ -20,12 +20,12 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
   const dict = getDict(locale);
   const isPt = locale === 'pt';
   const siteTitle = isPt
-    ? 'MarxistAI — IA para a classe trabalhadora'
-    : 'MarxistAI — AI for the Working Class';
+    ? 'LevantAI — IA para a classe trabalhadora'
+    : 'LevantAI — AI for the Working Class';
   return {
     title: {
       default: siteTitle,
-      template: '%s · MarxistAI',
+      template: '%s · LevantAI',
     },
     description: dict.home.lede,
     alternates: {
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     openGraph: {
       title: siteTitle,
       description: dict.home.lede,
-      siteName: 'MarxistAI',
+      siteName: 'LevantAI',
       locale: isPt ? 'pt_BR' : 'en_US',
       type: 'website',
     },

@@ -56,7 +56,7 @@ function redirectStub(locale, id, title) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · MarxistAI</title>
+<title>${esc(title)} · LevantAI</title>
 <meta http-equiv="refresh" content="0; url=${href}">
 <link rel="canonical" href="${href}">
 </head>
@@ -75,7 +75,7 @@ function indexedStub(doc) {
   const head = [
     `<meta charset="utf-8">`,
     `<meta name="viewport" content="width=device-width, initial-scale=1">`,
-    `<title>${esc(doc.title)} · MarxistAI</title>`,
+    `<title>${esc(doc.title)} · LevantAI</title>`,
     `<meta http-equiv="refresh" content="0; url=${href}">`,
     `<link rel="canonical" href="${href}">`,
     `<meta data-pagefind-meta="id[content]" content="${id}">`,

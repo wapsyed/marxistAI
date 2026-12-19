@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t.titleAttr, description: t.lede };
 }
 
-const MARXIST_REFS = [
+const LEVANTAI_REFS = [
   'corpus.md',
   'citacao.md',
   'figuras.md',
@@ -146,16 +146,16 @@ export default async function SkillPage({ params }: Props) {
                 </div>
                 <p className="skill-desc">{t.mDesc}</p>
                 <div className="skill-actions">
-                  <a className="btn btn-primary btn-sm" href={assetPath('/skills/marxistai/SKILL.md')} download>
+                  <a className="btn btn-primary btn-sm" href={assetPath('/skills/levantai/SKILL.md')} download>
                     {t.mDownload}
                   </a>
                 </div>
                 <details className="skill-files">
                   <summary>{t.mRefs}</summary>
                   <ul>
-                    {MARXIST_REFS.map((file) => (
+                    {LEVANTAI_REFS.map((file) => (
                       <li key={file}>
-                        <a href={assetPath(`/skills/marxistai/references/${file}`)} download>{file}</a>
+                        <a href={assetPath(`/skills/levantai/references/${file}`)} download>{file}</a>
                       </li>
                     ))}
                   </ul>

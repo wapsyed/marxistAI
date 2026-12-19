@@ -79,7 +79,7 @@ citations verified, PT + EN parity, short copy, red + earth tokens.
    to refresh `web/public/skills/` (downloads at `/skills/...`) and `lib/install-prompt.ts`.
 4. **Publish:** `npx tsc --noEmit`, `npm run build` (static export + HTML stubs +
    Pagefind in `out/`), commit and push to `main` → GitHub Actions deploys GitHub
-   Pages at `/marxistAI/`; Vercel mirror builds the same repo without base path.
+   Pages at `/LevantAI/`; Vercel mirror builds the same repo without base path.
    Smoke-test `/`, `/pt`, `/en`, `/referencias` (search + filters + browse), reader,
    `/estatisticas`, `/exemplos`, `/skill` and downloads.
 

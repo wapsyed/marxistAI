@@ -27,24 +27,24 @@ const serif = Source_Serif_4({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'MarxistAI — IA para a classe trabalhadora',
-    template: '%s · MarxistAI',
+    default: 'LevantAI — IA para a classe trabalhadora',
+    template: '%s · LevantAI',
   },
   description:
-    'MarxistAI é uma IA para a classe trabalhadora: acervo de Marx, Engels e Lenin, dados e figuras, vídeos, panfletos e kits para militar.',
+    'LevantAI é uma IA para a classe trabalhadora: acervo de Marx, Engels e Lenin, dados e figuras, vídeos, panfletos e kits para militar.',
   openGraph: {
-    title: 'MarxistAI — IA para a classe trabalhadora',
+    title: 'LevantAI — IA para a classe trabalhadora',
     description:
-      'MarxistAI é uma IA para a classe trabalhadora: acervo de Marx, Engels e Lenin, dados e figuras, vídeos, panfletos e kits para militar.',
-    siteName: 'MarxistAI',
+      'LevantAI é uma IA para a classe trabalhadora: acervo de Marx, Engels e Lenin, dados e figuras, vídeos, panfletos e kits para militar.',
+    siteName: 'LevantAI',
     locale: 'pt_BR',
     type: 'website',
   },
   twitter: {
     card: 'summary',
-    title: 'MarxistAI — IA para a classe trabalhadora',
+    title: 'LevantAI — IA para a classe trabalhadora',
     description:
-      'MarxistAI é uma IA para a classe trabalhadora: acervo de Marx, Engels e Lenin, dados e figuras, vídeos, panfletos e kits para militar.',
+      'LevantAI é uma IA para a classe trabalhadora: acervo de Marx, Engels e Lenin, dados e figuras, vídeos, panfletos e kits para militar.',
   },
 };
 

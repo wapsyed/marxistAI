@@ -22,15 +22,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const dict = getDict(locale);
   const siteTitle =
     locale === 'pt'
-      ? 'MarxistAI — IA para a classe trabalhadora'
-      : 'MarxistAI — AI for the Working Class';
+      ? 'LevantAI — IA para a classe trabalhadora'
+      : 'LevantAI — AI for the Working Class';
   return {
     title: { absolute: siteTitle },
     description: dict.home.lede,
     openGraph: {
       title: siteTitle,
       description: dict.home.lede,
-      siteName: 'MarxistAI',
+      siteName: 'LevantAI',
       locale: locale === 'pt' ? 'pt_BR' : 'en_US',
       type: 'website',
     },
@@ -65,7 +65,7 @@ export default async function HomePage({ params }: Props) {
       <div className="wrap">
         <section className="hero">
           <h1 className="hero-title hero-title-ai">
-            MarxistAI,
+            LevantAI,
             <br />
             <span className="accent">{dict.home.heroAccent}</span>
           </h1>
@@ -89,7 +89,7 @@ export default async function HomePage({ params }: Props) {
           </div>
         </section>
 
-        <section className="kpi-band" aria-label="MarxistAI">
+        <section className="kpi-band" aria-label="LevantAI">
           <div className="kpi">
             <span className="kpi-num">{fmt(stats.documents)}</span>
             <span className="kpi-label">{dict.home.kpiDocuments}</span>

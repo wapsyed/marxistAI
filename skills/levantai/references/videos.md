@@ -3,7 +3,7 @@
 Video production uses the **same pipeline as `aesthetic-science` Workflow 5** (Animated
 Scientific Explainer Videos: HTML5/Canvas/SVG rendered with headless Chrome, Python/Pillow
 frame renderers, or HyperFrames). Read `../aesthetic-science/SKILL.md` → Workflow 5 first;
-this file lists the MarxistAI-specific modes, overrides, and deliverables.
+this file lists the LevantAI-specific modes, overrides, and deliverables.
 
 ## Formats
 
@@ -14,11 +14,11 @@ this file lists the MarxistAI-specific modes, overrides, and deliverables.
 
 Export H.264 MP4 + AAC audio, `+faststart`; keep a lossless master or project folder.
 
-## Available MarxistAI Video Modes (offer via clickable menu)
+## Available LevantAI Video Modes (offer via clickable menu)
 
 Always let the user pick a video style via `ask_question` before rendering:
 
-1. **Mode 5E — Cartaz Cinético Construtivista (Default / 1ª opção — MarxistAI Manifesto Poster)** — bold
+1. **Mode 5E — Cartaz Cinético Construtivista (Default / 1ª opção — LevantAI Manifesto Poster)** — bold
    poster-first kinetic motion with Anton + Lora Italic + Roboto Mono, alternating
    Vermelho Manifesto / Marfim / Carvão surfaces, subtle animated Constructivist geometry
    (diagonal wedges, concentric rings, hairlines, registration marks, fine screenprint
@@ -34,7 +34,7 @@ Always let the user pick a video style via `ask_question` before rendering:
 
 ## Mode 5E — Cartaz Cinético Construtivista (Specification)
 
-Use this mode whenever the user wants the iconic MarxistAI poster aesthetic in motion:
+Use this mode whenever the user wants the iconic LevantAI poster aesthetic in motion:
 
 - **Palette & Act Alternation:** alternate surfaces across acts for strong visual rhythm:
   - **Vermelho Manifesto:** `#A9221A` (primary poster red, acts 0/1/3/5)
@@ -52,11 +52,11 @@ Use this mode whenever the user wants the iconic MarxistAI poster aesthetic in m
   slow-moving diagonal Constructivist wedges, concentric architectural rings, fine
   registration hairlines, and deterministic analog screenprint grain (~4–6% opacity).
 - **Frame Chrome:**
-  - Top bar: `MARXISTAI` + hairline progress bar + live `MM:SS` timecode in `Roboto Mono`.
+  - Top bar: `LEVANTAI` + hairline progress bar + live `MM:SS` timecode in `Roboto Mono`.
   - Top caption strip (inside safe zone): high-contrast pill/bar with primary PT verbatim
     caption (bold) + smaller EN sub-caption directly beneath.
   - Bottom ivory strip (clean, uncluttered): `@handle` + site URL on the left, crimson
-    vertical bar + `MARXISTAI` lockup on the right.
+    vertical bar + `LEVANTAI` lockup on the right.
 - **Visual Focal Stages:**
   - **Cover (`00:00`):** giant stacked Anton headline (white + peach accent), crisp white
     horizontal rule, Lora Italic subtitle.
@@ -99,7 +99,7 @@ combining Figma-like canvas chrome with 3Blue1Brown/Manim visual clarity:
   Manim/3Blue1Brown node-and-arrow diagrams, continuous micro-motion (animated progress
   bars, waveforms, dashed connectors), and gentle virtual camera zoom/pan.
 
-## MarxistAI universal overrides
+## LevantAI universal overrides
 
 - **Palette:** red + earth tokens (`references/design.md`), never the crimson + navy
   science palette of the base.
@@ -130,7 +130,7 @@ combining Figma-like canvas chrome with 3Blue1Brown/Manim visual clarity:
 - Transitions: hard cuts or 4–8 frame cross-dissolves; nothing bouncy or attention-seeking.
 - Sound: **voice narration + subtle non-musical tactile SFX only ? never background
   music** (no music bed, score, synth arpeggio, song or soundtrack), even if the base
-  skill suggests one. This rule is absolute for all MarxistAI videos.
+  skill suggests one. This rule is absolute for all LevantAI videos.
 
 ## QA checklist
 

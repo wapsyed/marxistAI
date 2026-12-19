@@ -66,7 +66,7 @@ BINARY_EXTENSIONS = {
 PAGE_EXTENSIONS = {".htm", ".html"}
 
 USER_AGENT = (
-    "marxistAI-corpus-builder/0.1 (personal research corpus; "
+    "levantAI-corpus-builder/0.1 (personal research corpus; "
     "respects robots.txt; contact: wasimvacinas@gmail.com)"
 )
 

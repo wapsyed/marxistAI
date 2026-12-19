@@ -1,15 +1,15 @@
-﻿# marxistAI
+﻿# LevantAI
 
-**MarxistAI — IA para a classe trabalhadora · AI for the Working Class**
+**LevantAI — IA para a classe trabalhadora · AI for the Working Class**
 
 Arquivo digital com busca full-text, leitor, catálogo, estatísticas e figuras sobre
 as obras de **Marx, Engels e Lenin** do [Marxists Internet Archive](https://www.marxists.org)
 (marxists.org), nas seções em **inglês** e **português**, mais o site estático e as
 skills do projeto.
 
-**Site oficial (GitHub Pages):** https://wapsyed.github.io/marxistAI/
-**Espelho (Vercel):** https://marxistai.vercel.app
-**Repositório:** https://github.com/wapsyed/marxistAI (público — faça fork e publique o seu)
+**Site oficial (GitHub Pages):** https://wapsyed.github.io/LevantAI/
+**Espelho (Vercel):** https://levantai.vercel.app
+**Repositório:** https://github.com/wapsyed/LevantAI (público — faça fork e publique o seu)
 
 ## Origem e experiência · Origin and experience
 
@@ -17,7 +17,7 @@ skills do projeto.
 ruas e nas redes sociais durante a virada histórica contra Bolsonaro nas eleições
 brasileiras de 2026. A experiência mostrou que essas abordagens funcionam muito bem:
 linguagem direta, dados verificáveis, figuras claras e materiais prontos para circular.
-Tudo aqui é baseado em experiência concreta. A IA marxista foi concebida por
+Tudo aqui é baseado em experiência concreta. O LevantAI foi concebido por
 **Wasim A. Prates-Syed**, mas só foi possível com a colaboração de pesquisadores e
 militantes de esquerda — marxistas ou não — com o mesmo objetivo: derrotar a
 extrema-direita e suscitar mais debates sobre o papel do trabalhador no governo e do
@@ -29,7 +29,7 @@ governo para o trabalhador.
 streets and on social media during the historic turn against Bolsonaro in the 2026
 Brazilian elections. The experience showed that these approaches work very well:
 direct language, verifiable data, clear figures and materials ready to circulate.
-Everything here is grounded in concrete experience. The Marxist AI was conceived by
+Everything here is grounded in concrete experience. LevantAI was conceived by
 **Wasim A. Prates-Syed**, but it was only possible with the collaboration of
 researchers and left-wing militants — Marxist or not — with the same goal: defeating
 the far right and opening more debate about the role of the worker in government and
@@ -105,7 +105,7 @@ SQLite e a próxima execução continua da fila. O log fica em `data/build.log`.
 
 Aplicação **Next.js 16** com exportação estática (`output: 'export'`,
 `trailingSlash: true`) publicada oficialmente no **GitHub Pages** em
-https://wapsyed.github.io/marxistAI/ (subpasta `basePath: /marxistAI`) e espelhada na
+https://wapsyed.github.io/LevantAI/ (subpasta `basePath: /LevantAI`) e espelhada na
 Vercel (raiz do domínio). Bilíngue (`/pt` e `/en`, com `/` redirecionando para `/pt`),
 em paleta vermelha + terrosa. Tipografia: Barlow Condensed (títulos), Inter (texto),
 JetBrains Mono (dados) e Source Serif 4 (leitura). Não há banco de dados nem segredo
@@ -166,13 +166,13 @@ O site final fica em `out/` (~400 MB, bem abaixo do limite de 1 GB do GitHub Pag
 ### GitHub Pages (site oficial) e forks
 
 O workflow `.github/workflows/pages.yml` roda a cada push em `main` (ou manualmente)
-e publica `web/out` no GitHub Pages com `NEXT_PUBLIC_BASE_PATH=/marxistAI`.
+e publica `web/out` no GitHub Pages com `NEXT_PUBLIC_BASE_PATH=/LevantAI`.
 Para fazer fork e publicar o seu:
 
 1. Faça fork do repositório no GitHub.
 2. Em **Settings → Pages**, escolha **Source: GitHub Actions**.
 3. (Opcional) ajuste `NEXT_PUBLIC_BASE_PATH` no workflow se o nome do seu repositório
-   não for `marxistAI` (ex.: `/meu-repo`), e `NEXT_PUBLIC_SITE_URL`.
+   não for `levantAI` (ex.: `/meu-repo`), e `NEXT_PUBLIC_SITE_URL`.
 4. Faça push em `main` — o endereço fica `https://<seu-usuario>.github.io/<repo>/`.
 
 Não é preciso configurar banco, segredos nem Vercel. A Vercel é apenas um espelho
@@ -187,11 +187,11 @@ por causa do limite de arquivos do upload).
 cd web
 npm install
 npm run dev              # http://localhost:3000 (busca Pagefind só existe após o build)
-$env:NEXT_PUBLIC_BASE_PATH='/marxistAI'; npm run build   # gera out/ + índice de busca
+$env:NEXT_PUBLIC_BASE_PATH='/LevantAI'; npm run build   # gera out/ + índice de busca
 ```
 
-Depois é só servir `out/` (para simular o Pages, coloque-o em uma pasta `marxistAI/`
-e sirva a pasta pai em http://localhost:3000/marxistAI/).
+Depois é só servir `out/` (para simular o Pages, coloque-o em uma pasta `levantAI/`
+e sirva a pasta pai em http://localhost:3000/LevantAI/).
 
 Para atualizar o corpus a partir do SQLite local:
 
@@ -206,24 +206,24 @@ npm run build
 
 - **`skills/aesthetic-science/`** — cópia enxuta (~6 MB) da skill Aesthetic
   Science / Nature News & Views Style, usada como base visual, editorial e de vídeo.
-- **`skills/marxistai/`** — skill do arquivo: pesquisa e citação no corpus, síntese
+- **`skills/levantai/`** — skill do arquivo: pesquisa e citação no corpus, síntese
   comparativa, figuras, design editorial PT/EN, vídeos explicativos 9:16 e 16:9 (modo 5E Cartaz Cinético Construtivista por padrão; só narração, sem música de fundo),
   referências e catálogo, publicação, **W8 ensino interativo** (na IA onde a skill
   está instalada) e **W9 materiais** (panfletos, cartazes, carrosséis e fichas gerados
-  na própria IA). Veja `skills/marxistai/SKILL.md` e `references/`.
+  na própria IA). Veja `skills/levantai/SKILL.md` e `references/`.
 
 **Instalação em 1 passo:** copie o prompt em `/pt/skill` (ou `/en/skill`, ou
 `skills/INSTALL_PROMPT.md`, também servido em `/skills/INSTALL_PROMPT.md`), cole na sua
 IA e envie. A própria IA baixa o repositório público, copia as duas skills para o
 diretório do agente, confere os arquivos e confirma — o usuário não precisa rodar
 comandos nem baixar nada. Se o GitHub falhar, o prompt manda a IA usar o espelho do
-site (`wapsyed.github.io/marxistAI/skills/...`).
+site (`wapsyed.github.io/LevantAI/skills/...`).
 
 **One-step install:** copy the prompt at `/pt/skill` (or `/en/skill`, or
 `skills/INSTALL_PROMPT.md`), paste it into your AI and send it. The AI itself downloads
 the public repository, copies both skills into your agent's skills directory, verifies
 the files and confirms — no commands or manual downloads needed. The manual path
-(downloading the folders `skills/marxistai` and `skills/aesthetic-science` yourself)
+(downloading the folders `skills/levantai` and `skills/aesthetic-science` yourself)
 is kept as a collapsible fallback on the Skill page.
 
 ## Ética, limites e licenças

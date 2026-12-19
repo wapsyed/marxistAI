@@ -1,7 +1,7 @@
 # Editorial design system — red + earth, bilingual PT/EN
 
 The layout, typography and craft floor come from `../aesthetic-science/SKILL.md`; this
-file records the MarxistAI overrides that live in `web/app/globals.css`.
+file records the LevantAI overrides that live in `web/app/globals.css`.
 
 ## Colour tokens
 
@@ -25,7 +25,7 @@ file records the MarxistAI overrides that live in `web/app/globals.css`.
 | `--umber` | `#5A4636` | EN series, medians |
 | `--coffee` | `#2B1D18` | Dark band (skill CTA) |
 
-Never use the old crimson + navy Aesthetic Science tokens on MarxistAI surfaces;
+Never use the old crimson + navy Aesthetic Science tokens on LevantAI surfaces;
 never introduce pure black (`#000`) or cool grey text.
 
 ## Typography

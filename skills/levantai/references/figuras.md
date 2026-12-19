@@ -1,7 +1,7 @@
 # Figures — Gapminder / World Bank social statistics in Nature style
 
 Load `../aesthetic-science/SKILL.md` (Workflow 3, charts) for the general editorial
-chart system. This file defines the **five canonical MarxistAI figures**, their data
+chart system. This file defines the **five canonical LevantAI figures**, their data
 contracts, encodings and red + earth palette. Never invent values: query the database
 at build/run time (`web/lib/queries.ts`, `web/lib/charts-data.ts`) or offline SQLite.
 

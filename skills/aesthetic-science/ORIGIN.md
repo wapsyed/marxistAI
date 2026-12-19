@@ -1,7 +1,7 @@
 # Origin & attribution
 
 This folder is a lightweight copy of the **Aesthetic Science / Nature News & Views Style**
-skill, bundled as the visual, editorial and video base for the `marxistai` skill.
+skill, bundled as the visual, editorial and video base for the `levantai` skill.
 
 - Source repository: `wapsyed/nature-news-and-views-style` (https://github.com/wapsyed/nature-news-and-views-style)
 - Live guide: https://wapsyed.github.io/aesthetic-science/

@@ -8,7 +8,7 @@ com aprovação do usuário em cada etapa**.
 ## 1. Primeira pergunta interativa (sempre clicável)
 
 Sempre que o usuário iniciar um tema novo ou pedir ajuda para produzir material na skill
-`marxistai`, comece oferecendo opções clicáveis (`ask_question`) com **Criar um kit para
+`levantai`, comece oferecendo opções clicáveis (`ask_question`) com **Criar um kit para
 militar** como primeira opção:
 
 1. **Criar um kit para militar (completo, passo a passo)** *(W10)*
@@ -30,7 +30,7 @@ dado usado nas peças à sua fonte primária verificável:
 
 | Afirmação / Dado usado nas peças | Tipo | Fonte verificada, data e link |
 | --- | --- | --- |
-| Conceito ou passagem teórica | Acervo MarxistAI / marxists.org | Autor, Obra, Ano, URL verificada |
+| Conceito ou passagem teórica | Acervo LevantAI / marxists.org | Autor, Obra, Ano, URL verificada |
 | Estatística / denúncia empírica | Órgão oficial / Imprensa | Instituição ou veículo, data exata, URL |
 
 - **Zero dado solto ou inventado:** se um número não puder ser confirmado em fonte
@@ -48,7 +48,7 @@ dado usado nas peças à sua fonte primária verificável:
 - Texto estruturado explicando a raiz estrutural do tema pela perspectiva marxista ou
   anticapitalista (valor, trabalho, lucro vs. necessidade social, privatização, Estado,
   luta de classes).
-- Citações literais verificadas do acervo (`wapsyed.github.io/marxistAI` / `marxists.org`) com
+- Citações literais verificadas do acervo (`wapsyed.github.io/LevantAI` / `marxists.org`) com
   autor, obra, ano e link.
 - Levantamento de dados oficiais e reportagens recentes + **Tabela de Rastreabilidade**.
 
@@ -67,7 +67,7 @@ dado usado nas peças à sua fonte primária verificável:
 
 ### Etapa 4 — Panfleto Editável no Canva (2 ou 4 páginas A5 + opção A4 frente e verso)
 - Segue o padrão oficial em `references/materiais.md`: capa e contracapa em vermelho
-  MarxistAI (`#B3261E`, corpo `#F6DDD6` com **negrito em branco puro `#FFFFFF`**), miolo
+  LevantAI (`#B3261E`, corpo `#F6DDD6` com **negrito em branco puro `#FFFFFF`**), miolo
   em marfim quente (`#FFFDF9`), tipografia `Anton` + `Lora` itálico + `Inter` + `Roboto
   Mono` (`>= 9 pt` em todos os subelementos), gráficos vetoriais SVG editáveis no Canva e
   **zero bandeira do Brasil**.
@@ -114,7 +114,7 @@ Toda abordagem segue **3 princípios obrigatórios**:
   família/trabalho e convidar para a rede/grupo local ou próxima atividade.
 
 ### Etapa 6 — Cartaz A3/A4 (PDF editável no Canva)
-- Mesma identidade do pôster vermelho MarxistAI (`#B3261E`, `Anton` duas cores, barra
+- Mesma identidade do pôster vermelho LevantAI (`#B3261E`, `Anton` duas cores, barra
   branca, subtítulo em `Lora` itálico, 1 dado/gráfico vetorial focal, `@handle` e `FONTES`
   legíveis `>= 9 pt`), pronto para imprimir e colar em murais, sindicatos, escolas,
   universidades, UBS e bairros.

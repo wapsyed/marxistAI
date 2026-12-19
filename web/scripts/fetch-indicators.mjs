@@ -15,7 +15,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = path.resolve(__dirname, '..');
 const OUT_JSON = path.join(WEB_ROOT, 'lib', 'indicators-data.json');
 const OUT_SOURCES = path.join(WEB_ROOT, 'data', 'indicators', 'SOURCES.md');
-const UA = 'marxistAI-indicators/1.0 (educational archive; https://marxistai.vercel.app)';
+const UA = 'levantAI-indicators/1.0 (educational archive; https://levantai.vercel.app)';
 const GM = 'https://raw.githubusercontent.com/open-numbers/ddf--gapminder--systema_globalis/master';
 
 const HIGHLIGHTS = ['cub', 'chn', 'vnm', 'kor', 'bra', 'usa', 'ind', 'rus'];

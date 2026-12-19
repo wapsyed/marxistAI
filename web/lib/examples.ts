@@ -18,7 +18,7 @@ export type ExampleItem = {
   prompt: Localized;
 };
 
-/** Finished pieces generated with the marxistai skill from verified corpus excerpts. */
+/** Finished pieces generated with the levantai skill from verified corpus excerpts. */
 export const EXAMPLES: ExampleItem[] = [
   {
     slug: 'panfleto-trabalho-mais-valia',
@@ -42,8 +42,8 @@ export const EXAMPLES: ExampleItem[] = [
       },
     ],
     prompt: {
-      pt: 'Use a skill marxistai, W9, para criar um panfleto A5 dobrado sobre trabalho e mais-valia, com trechos verificados de O Capital, Trabalho Assalariado e Capital e Salário, Preço e Lucro.',
-      en: 'Use the marxistai skill, W9, to create a folded A5 pamphlet on labour and surplus value with verified excerpts from Capital, Wage-Labour and Capital and Value, Price and Profit.',
+      pt: 'Use a skill levantai, W9, para criar um panfleto A5 dobrado sobre trabalho e mais-valia, com trechos verificados de O Capital, Trabalho Assalariado e Capital e Salário, Preço e Lucro.',
+      en: 'Use the levantai skill, W9, to create a folded A5 pamphlet on labour and surplus value with verified excerpts from Capital, Wage-Labour and Capital and Value, Price and Profit.',
     },
   },
   {
@@ -68,8 +68,8 @@ export const EXAMPLES: ExampleItem[] = [
       },
     ],
     prompt: {
-      pt: 'Use a skill marxistai, W9, para criar um cartaz A3 com uma citação verificada do Manifesto Comunista e QR para a obra.',
-      en: 'Use the marxistai skill, W9, to create an A3 poster with a verified Communist Manifesto quote and a QR code to the work.',
+      pt: 'Use a skill levantai, W9, para criar um cartaz A3 com uma citação verificada do Manifesto Comunista e QR para a obra.',
+      en: 'Use the levantai skill, W9, to create an A3 poster with a verified Communist Manifesto quote and a QR code to the work.',
     },
   },
   {
@@ -99,8 +99,8 @@ export const EXAMPLES: ExampleItem[] = [
       },
     ],
     prompt: {
-      pt: 'Use a skill marxistai, W4, para gerar uma figura 600 DPI de “autores no tempo” a partir do banco (ano médio × documentos × palavras).',
-      en: 'Use the marxistai skill, W4, to generate a 600 DPI “authors over time” figure from the database (average year × documents × words).',
+      pt: 'Use a skill levantai, W4, para gerar uma figura 600 DPI de “autores no tempo” a partir do banco (ano médio × documentos × palavras).',
+      en: 'Use the levantai skill, W4, to generate a 600 DPI “authors over time” figure from the database (average year × documents × words).',
     },
   },
   {
@@ -130,8 +130,8 @@ export const EXAMPLES: ExampleItem[] = [
       },
     ],
     prompt: {
-      pt: 'Use a skill marxistai, W9, para criar um carrossel 4:5 de 6 lâminas com o Manifesto Comunista em citações verificadas.',
-      en: 'Use the marxistai skill, W9, to create a 4:5 carousel of 6 slides with verified Communist Manifesto excerpts.',
+      pt: 'Use a skill levantai, W9, para criar um carrossel 4:5 de 6 lâminas com o Manifesto Comunista em citações verificadas.',
+      en: 'Use the levantai skill, W9, to create a 4:5 carousel of 6 slides with verified Communist Manifesto excerpts.',
     },
   },
   {
@@ -156,8 +156,8 @@ export const EXAMPLES: ExampleItem[] = [
       },
     ],
     prompt: {
-      pt: 'Use a skill marxistai, W8 + W9, para montar uma ficha de estudo de uma página de “Como ler O Capital”, com quiz e plano de leitura.',
-      en: 'Use the marxistai skill, W8 + W9, to build a one-page “How to read Capital” study sheet with a quiz and reading plan.',
+      pt: 'Use a skill levantai, W8 + W9, para montar uma ficha de estudo de uma página de “Como ler O Capital”, com quiz e plano de leitura.',
+      en: 'Use the levantai skill, W8 + W9, to build a one-page “How to read Capital” study sheet with a quiz and reading plan.',
     },
   },
   {
@@ -183,8 +183,8 @@ export const EXAMPLES: ExampleItem[] = [
       },
     ],
     prompt: {
-      pt: 'Use a skill marxistai, W6, para criar um vídeo vertical 9:16 de 30 s sobre o Manifesto Comunista, com legendas PT/EN e cena final de leitura.',
-      en: 'Use the marxistai skill, W6, to create a 30 s vertical 9:16 video about the Communist Manifesto with PT/EN captions and an end card.',
+      pt: 'Use a skill levantai, W6, para criar um vídeo vertical 9:16 de 30 s sobre o Manifesto Comunista, com legendas PT/EN e cena final de leitura.',
+      en: 'Use the levantai skill, W6, to create a 30 s vertical 9:16 video about the Communist Manifesto with PT/EN captions and an end card.',
     },
   },
 ];

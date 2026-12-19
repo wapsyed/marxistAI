@@ -1,14 +1,14 @@
 ---
-name: marxistai
-description: "Use when working with the MarxistAI archive — Marx, Engels and Lenin in Portuguese and English: searching the corpus, close reading and citing works, comparative synthesis, Gapminder/World Bank-style social statistics figures in Nature editorial style, the bilingual PT/EN site design, animated explainer videos, printable pamphlets/posters, or building a complete auditable 'Kit para Militar' (theoretical dossier, carousel, video, Canva-editable pamphlet + worker approach script, poster, and street/social/WhatsApp action plan). Builds on the bundled aesthetic-science skill as its visual, editorial and video base."
+name: levantai
+description: "Use when working with the LevantAI archive — Marx, Engels and Lenin in Portuguese and English: searching the corpus, close reading and citing works, comparative synthesis, Gapminder/World Bank-style social statistics figures in Nature editorial style, the bilingual PT/EN site design, animated explainer videos, printable pamphlets/posters, or building a complete auditable 'Kit para Militar' (theoretical dossier, carousel, video, Canva-editable pamphlet + worker approach script, poster, and street/social/WhatsApp action plan). Builds on the bundled aesthetic-science skill as its visual, editorial and video base."
 metadata:
   version: 0.1.7
   base: aesthetic-science
 ---
 
-# MarxistAI — Archive Research, Figures, Campaign Kits & Bilingual Site Skill
+# LevantAI — Archive Research, Figures, Campaign Kits & Bilingual Site Skill
 
-Skill for agents working with the **MarxistAI** corpus and site: the works of
+Skill for agents working with the **LevantAI** corpus and site: the works of
 Karl Marx, Friedrich Engels and V. I. Lenin in **Portuguese and English**
 (collected from marxists.org), plus reference texts from collectives and
 organizations in English, and end-to-end auditable militant communication kits.
@@ -24,9 +24,9 @@ posters — load and follow:
 - Its chart/theme scripts in `../aesthetic-science/scripts/` and `assets/`
 
 Where this skill and `aesthetic-science` differ, **this skill wins for
-MarxistAI work**:
+LevantAI work**:
 
-| Topic | Aesthetic Science default | MarxistAI override |
+| Topic | Aesthetic Science default | LevantAI override |
 | --- | --- | --- |
 | Palette | Crimson + navy + sky/blue | **Red + earth tones** (see `references/design.md`) |
 | Copy | Editorial English | **Portuguese + English**, always short |
@@ -40,7 +40,7 @@ never fabricate data or citations, verify every deliverable, respect
 
 ## First-Interaction Menu (Always Clickable)
 
-Whenever starting a new topic or open-ended MarxistAI session, **lead with a
+Whenever starting a new topic or open-ended LevantAI session, **lead with a
 clickable menu** (`ask_question`) placing **"Criar um kit para militar"** first:
 
 1. **Criar um kit para militar (completo, passo a passo)** (`W10`) — auditable
@@ -52,7 +52,7 @@ clickable menu** (`ask_question`) placing **"Criar um kit para militar"** first:
 
 ## The archive at a glance
 
-- **Site:** https://wapsyed.github.io/marxistAI/ (GitHub Pages; Vercel mirror at https://marxistai.vercel.app) — Portuguese routes under `/pt`, English under `/en`; `/` redirects to `/pt`.
+- **Site:** https://wapsyed.github.io/LevantAI/ (GitHub Pages; Vercel mirror at https://levantai.vercel.app) — Portuguese routes under `/pt`, English under `/en`; `/` redirects to `/pt`.
 - **Corpus:** 22,272 documents, 21.1 million words, 2 languages (PT + EN), authors `marx`, `engels`, `marx-engels`, `lenin`, plus a small `unknown` bucket (check `web/data/corpus-stats.json` for current numbers — never quote stale figures).
 - **Stack:** local SQLite (`data/db/mia.db`, FTS5) → `npm run export-corpus` → static files per document + `data/corpus-stats.json`; Next.js 16 static export (`output: 'export'`) + Pagefind client-side search in `web/`; deployed to GitHub Pages by GitHub Actions and mirrored on Vercel.
 - **No chat / no RAG:** answers are produced by the agent using search, reading and citations — there is no chat endpoint or embeddings pipeline.
@@ -84,7 +84,7 @@ clickable menu** (`ask_question`) placing **"Criar um kit para militar"** first:
 3. **Short copy.** Headlines, labels and captions are concise in both languages. No
    filler paragraphs, no marketing jargon, no numbered kickers, no em/en dashes in
    social or street copy.
-4. **Red + earth visual world (no Brazilian flag).** Use the MarxistAI crimson poster
+4. **Red + earth visual world (no Brazilian flag).** Use the LevantAI crimson poster
    (`#B3261E`, `#F6DDD6` body + `#FFFFFF` bold words on red) + warm ivory (`#FFFDF9`)
    data pages in `references/design.md` and `references/materiais.md`; never add
    Brazilian flag triangles or green/yellow/blue stripes, and keep all sub-elements

@@ -132,6 +132,6 @@ Check `heading` and the marxists.org URL before describing something as a comple
 npm run export-corpus     # SQLite -> public/corpus + data/corpus-stats.json
 npm run sync-skills       # mirror skills/ -> public/skills + lib/install-prompt.ts
 npm run dev               # local dev
-$env:NEXT_PUBLIC_BASE_PATH='/marxistAI'; npm run build   # static export + Pagefind in out/
+$env:NEXT_PUBLIC_BASE_PATH='/LevantAI'; npm run build   # static export + Pagefind in out/
 # push to main -> GitHub Actions deploys GitHub Pages; Vercel mirror builds without base path
 ```

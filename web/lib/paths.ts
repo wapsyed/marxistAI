@@ -1,9 +1,9 @@
 // Static-export helpers. The site can be built for a subpath (GitHub Pages
-// project site: NEXT_PUBLIC_BASE_PATH=/marxistAI) or for the domain root
+// project site: NEXT_PUBLIC_BASE_PATH=/LevantAI) or for the domain root
 // (Vercel mirror / local preview: unset).
 
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://wapsyed.github.io/marxistAI').replace(/\/$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://wapsyed.github.io/LevantAI').replace(/\/$/, '');
 
 /** Prefix a root-relative asset path with the configured base path. */
 export function assetPath(p: string): string {
